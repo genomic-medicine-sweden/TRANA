@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added porechop_abi options `--custom_adapters`, `--discard_database` and `--adapter_threshold`
 - `--save_preprocessed_reads` now also publishes the porechop_abi trimmed reads ([#17](https://github.com/genomic-medicine-sweden/TRANA/issues/17))
 - Added a timestamped copy of `software_versions.yml` to `pipeline_info`, alongside the existing file ([#142](https://github.com/genomic-medicine-sweden/TRANA/issues/142))
+- Added `params.its`, ITS profile `its.config`, UNITE fungi database `unite_database` and processes `KRONA_KTIMPORTTEXT` and `REORDER_FOR_KRONA` for ITS compatibility ([#8](https://github.com/genomic-medicine-sweden/TRANA/issues/8))
+- Added `--emuse_config` for customisation of emuse reports
 
 ### Changed
 
