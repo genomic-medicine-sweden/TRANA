@@ -108,7 +108,7 @@ workflow PIPELINE_INITIALISATION {
     } else if ( !merge_fastq_pass && !barcodes_samplesheet && samplesheet ) {
         channel.value(samplesheet)
             .flatMap { samplesheet_path ->
-                samplesheetToList(samplesheet_path, "${projectDir}/assets/schema_input.json")
+                def samples = samplesheetToList(samplesheet_path, "${projectDir}/assets/schema_input.json")
                 validateNegativeControlSamples(samples)
             }
             .map {

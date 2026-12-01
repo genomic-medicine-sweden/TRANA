@@ -22,6 +22,7 @@ include { PORECHOP_ABI                           } from '../modules/nf-core/pore
 include { SEQTK_SAMPLE                           } from '../modules/nf-core/seqtk/sample/main.nf'
 include { FILTLONG                               } from '../modules/nf-core/filtlong/main.nf'
 include { EMU_COMBINE_OUTPUTS                    } from '../modules/local/emu/combine_outputs/main.nf'
+include { EMUSE                                   } from '../modules/local/emuse/main.nf'
 include { COMBINE_REPORTS                        } from '../modules/local/phyloseq/main.nf'
 include { PHYLOSEQ_OBJECT                        } from '../modules/local/phyloseq/main.nf'
 include { ASSIGNMENT_HEATMAP                     } from '../modules/local/assignment_heatmap/main.nf'
@@ -174,6 +175,19 @@ workflow TRANA {
     EMU_COMBINE_OUTPUTS(collected_files)
     ch_versions = ch_versions.mix(EMU_COMBINE_OUTPUTS.out.versions)
 
+    // MODULE: run emuse to generate per-sample html reports
+    // Gate on the full collection of EMU abundance reports so each sample's
+    // own files and its negative control's files are already published to
+    // outdir/results before emuse runs.
+    ch_reads
+        .map { meta, reads -> meta }
+        .combine(collected_files.map { [it] })
+        .map { meta, reports -> [ meta, file(outdir).toAbsolutePath().toString() ] }
+        .set { ch_emuse_input }
+
+    EMUSE(ch_emuse_input)
+    ch_versions = ch_versions.mix(EMUSE.out.versions)
+
     // MODULE: run ctrl_comparison
     if (params.ctrl_1) {
         CTRL_COMPARISON(EMU_COMBINE_OUTPUTS.out.combined_report,EMU_COMBINE_OUTPUTS.out.combined_counts_report)
@@ -263,6 +277,7 @@ workflow TRANA {
 
     emit:
     master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
+    emuse_html              = EMUSE.out.html                     // channel: [ meta, path(*.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
     nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]

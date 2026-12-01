@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documented negative-control sample rows, shared controls, and metadata mapping in the README and usage guide.
 - Added samplesheet validation requiring the same negative-control assignment across all rows of a sample, rejecting different controls and mixed assigned/blank entries while allowing all-blank or missing assignments.
 - Added samplesheet validation requiring every named negative control to be present as a sample in the same run, regardless of row order.
+- Added the `EMUSE` module to `workflows/trana.nf`, generating a per-sample HTML report from EMU abundance results once all samples' results are published, using each sample's `meta.neg_control` for negative-control comparisons.
 
 ### Fixed
 
