@@ -175,18 +175,7 @@ workflow TRANA {
     EMU_COMBINE_OUTPUTS(collected_files)
     ch_versions = ch_versions.mix(EMU_COMBINE_OUTPUTS.out.versions)
 
-    // MODULE: run emuse to generate per-sample html reports
-    // Gate on the full collection of EMU abundance reports so each sample's
-    // own files and its negative control's files are already published to
-    // outdir/results before emuse runs.
-    ch_reads
-        .map { meta, reads -> meta }
-        .combine(collected_files.map { [it] })
-        .map { meta, reports -> [ meta, file(outdir).toAbsolutePath().toString() ] }
-        .set { ch_emuse_input }
 
-    EMUSE(ch_emuse_input)
-    ch_versions = ch_versions.mix(EMUSE.out.versions)
 
     // MODULE: run ctrl_comparison
     if (params.ctrl_1) {
@@ -274,6 +263,12 @@ workflow TRANA {
         }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
+
+    ch_reads
+        .map { meta, reads -> [ meta, file(outdir).toAbsolutePath().toString() ] }
+        .set { ch_emuse_input }
+    EMUSE(ch_emuse_input, CUSTOM_DUMPSOFTWAREVERSIONS.out.yml, MULTIQC.out.report)
+    ch_versions = ch_versions.mix(EMUSE.out.versions)
 
     emit:
     master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
