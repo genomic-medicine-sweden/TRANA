@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
+- Pinned nf-test to 0.9.5 in CI
 
 ### Removed
 
