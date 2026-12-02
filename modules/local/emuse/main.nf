@@ -8,12 +8,13 @@ process EMUSE {
             'community.wave.seqera.io/library/emuse:1.3.0--86961790df10abcb' }"
 
     input:
-    tuple val(meta), path(input_dir)
-    path(yml)
-    path(mqc_report)
+    tuple val(meta), path(emu_files, stageAs: 'trana/results/*'), val(neg_controls), path(neg_control_files, stageAs: 'trana/results/*')
+    path multiqc_data, stageAs: 'trana/multiqc/multiqc_data'
+    path software_versions, stageAs: 'trana/pipeline_info/software_versions.yml'
+    val run_name
 
     output:
-    tuple val(meta), path("*.html"), emit: html
+    tuple val(meta), path("*_emuse_report.html"), emit: html
     path "versions.yml", emit: versions
 
     when:
@@ -22,14 +23,18 @@ process EMUSE {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def neg_control_args = neg_controls ? "--neg-control ${neg_controls.join(' ')}" : ''
 
     """
+    mkdir run
+    ln -s ../trana "run/${run_name}"
+
     emuse \\
         ${args} \\
-        --input-dir "${input_dir}" \\
+        --input-dir "run/${run_name}" \\
         --output-file "${prefix}_emuse_report.html" \\
         --sample-name "${meta.id}" \\
-        --neg-control "${meta.neg_control}"
+        ${neg_control_args}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
@@ -40,7 +45,7 @@ process EMUSE {
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
-    touch ${prefix}.html
+    touch ${prefix}_emuse_report.html
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

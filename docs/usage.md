@@ -64,6 +64,12 @@ NEG_01,/data/neg_01.fastq.gz,,
 
 The control name identifies another sample, not a file path. Blank entries do not assign a control; samplesheets without the column are still accepted.
 
+### emuse reports
+
+An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample. Samples with a `neg_control` are compared against that control. If the control has no reads left after filtering, the report is made without the comparison and a warning is logged.
+
+Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
+
 ## Running the pipeline
 
 Run from a local checkout with your samplesheet, EMU database directory, and Krona taxonomy file:

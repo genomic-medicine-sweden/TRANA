@@ -22,7 +22,7 @@ include { PORECHOP_ABI                           } from '../modules/nf-core/pore
 include { SEQTK_SAMPLE                           } from '../modules/nf-core/seqtk/sample/main.nf'
 include { FILTLONG                               } from '../modules/nf-core/filtlong/main.nf'
 include { EMU_COMBINE_OUTPUTS                    } from '../modules/local/emu/combine_outputs/main.nf'
-include { EMUSE                                   } from '../modules/local/emuse/main.nf'
+include { EMUSE                                  } from '../modules/local/emuse/main.nf'
 include { COMBINE_REPORTS                        } from '../modules/local/phyloseq/main.nf'
 include { PHYLOSEQ_OBJECT                        } from '../modules/local/phyloseq/main.nf'
 include { ASSIGNMENT_HEATMAP                     } from '../modules/local/assignment_heatmap/main.nf'
@@ -175,8 +175,6 @@ workflow TRANA {
     EMU_COMBINE_OUTPUTS(collected_files)
     ch_versions = ch_versions.mix(EMU_COMBINE_OUTPUTS.out.versions)
 
-
-
     // MODULE: run ctrl_comparison
     if (params.ctrl_1) {
         CTRL_COMPARISON(EMU_COMBINE_OUTPUTS.out.combined_report,EMU_COMBINE_OUTPUTS.out.combined_counts_report)
@@ -264,15 +262,46 @@ workflow TRANA {
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
 
-    ch_reads
-        .map { meta, reads -> [ meta, file(outdir).toAbsolutePath().toString() ] }
-        .set { ch_emuse_input }
-    EMUSE(ch_emuse_input, CUSTOM_DUMPSOFTWAREVERSIONS.out.yml, MULTIQC.out.report)
-    ch_versions = ch_versions.mix(EMUSE.out.versions)
+    // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    ch_emuse_html = channel.empty()
+    if (
+        params.keep_read_assignments
+        && params.seqtype in ["map-ont", "lr:hq"]
+        && (params.quality_filtering || params.downsample_n_reads)
+    ) {
+        ch_emuse_tables = EMU_ABUNDANCE.out.report.join(EMU_ABUNDANCE.out.assignment_report)
+        ch_emuse_results = params.emuse_alignment_metrics ? ch_emuse_tables.join(EMU_ABUNDANCE.out.samfile) : ch_emuse_tables
+        ch_emuse_samples = ch_emuse_results.map { row -> [ row[0], row.drop(1) ] }
+
+        ch_emuse_samples
+            .toList()
+            .map { samples -> [ samples.collectEntries { meta, emu_files -> [ (meta.id): emu_files ] } ] }
+            .set { ch_emu_files_by_sample }
+
+        ch_emuse_samples
+            .combine(ch_emu_files_by_sample)
+            .map { meta, emu_files, emu_files_by_sample ->
+                def neg_control_files = meta.neg_control ? emu_files_by_sample[meta.neg_control] : null
+                if (meta.neg_control && !neg_control_files) {
+                    log.warn("Negative control '${meta.neg_control}' has no EMU results, so the emuse report for sample '${meta.id}' is made without a negative-control comparison")
+                }
+                [ meta, emu_files, neg_control_files ? [ meta.neg_control ] : [], neg_control_files ?: [] ]
+            }
+            .set { ch_emuse_input }
+
+        EMUSE(
+            ch_emuse_input,
+            MULTIQC.out.data.first(),
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first(),
+            file(outdir).name
+        )
+        ch_emuse_html = EMUSE.out.html
+        ch_versions = ch_versions.mix(EMUSE.out.versions.first())
+    }
 
     emit:
     master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
-    emuse_html              = EMUSE.out.html                     // channel: [ meta, path(*.html) ]
+    emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
     nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]

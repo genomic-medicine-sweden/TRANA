@@ -1,8 +1,0 @@
-Dec-01 13:09:05.353 [main] INFO  com.askimed.nf.test.App - nf-test 0.9.5
-Dec-01 13:09:05.360 [main] INFO  com.askimed.nf.test.App - Arguments: [test, modules/local/flag_taxpasta/tests/main.nf.test]
-Dec-01 13:09:05.844 [main] INFO  com.askimed.nf.test.App - Nextflow Version: 26.04.6
-Dec-01 13:09:05.845 [main] INFO  com.askimed.nf.test.commands.RunTestsCommand - Load config from file /Users/annickrenevey/Projects/TRANA/nf-test.config...
-Dec-01 13:09:06.088 [main] INFO  com.askimed.nf.test.lang.dependencies.DependencyResolver - Loaded 56 files from directory /Users/annickrenevey/Projects/TRANA in 0.045 sec
-Dec-01 13:09:06.089 [main] INFO  com.askimed.nf.test.lang.dependencies.DependencyResolver - Found 0 files containing tests.
-Dec-01 13:09:06.089 [main] DEBUG com.askimed.nf.test.lang.dependencies.DependencyResolver - Found files: []
-Dec-01 13:09:06.090 [main] INFO  com.askimed.nf.test.commands.RunTestsCommand - Found 0 tests to execute.
