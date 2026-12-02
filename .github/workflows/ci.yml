@@ -44,6 +44,12 @@ jobs:
       - name: Check out pipeline code
         uses: actions/checkout@v3
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Install Nextflow
         # For running (locally) with ACT, we use a docker image with Nextflow pre-installed
         if: "${{ ! github.event.act }}"
