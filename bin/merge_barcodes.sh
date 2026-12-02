@@ -1,6 +1,6 @@
 # quit script if any of the commands fails. Note that && commands should be in paranthesis for this to work.
 set -eo pipefail
-trap 'exit_status="$?" && echo Failed on line: $LINENO at command: $BASH_COMMAND && echo "exit status $exit_status" && exit' ERR
+trap 'exit_status="$?" && echo Failed on line: $LINENO at command: $BASH_COMMAND && echo "exit status $exit_status" && exit "$exit_status"' ERR
 # if not 2 arguments passed, quit
 
 version="0.0.1"

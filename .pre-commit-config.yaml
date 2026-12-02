@@ -11,3 +11,12 @@ repos:
     hooks:
       - id: editorconfig-checker
         alias: ec
+
+  - repo: local
+    hooks:
+      - id: ci-context
+        name: ci context
+        entry: bash scripts/ci-context.sh
+        language: system
+        always_run: true
+        pass_filenames: false
