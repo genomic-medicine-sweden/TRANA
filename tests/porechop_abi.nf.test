@@ -26,6 +26,8 @@ nextflow_pipeline {
             // Ensure that Porechop ABI has ran
             assert path("${params.outdir}/porechop_abi/barcode01.porechop_abi.log").exists()
             assert path("${params.outdir}/porechop_abi/barcode02.porechop_abi.log").exists()
+            assert path("${params.outdir}/porechop_abi/barcode01.porechop_abi.fastq.gz").exists()
+            assert path("${params.outdir}/porechop_abi/barcode02.porechop_abi.fastq.gz").exists()
 
             // Ensure that Filtlong has run and that processed reads were copied to the results
             assert path("${params.outdir}/filtlong/barcode01_filtered.log").exists()
@@ -59,6 +61,8 @@ nextflow_pipeline {
             // Ensure that Porechop ABI has ran
             assert path("${params.outdir}/porechop_abi/barcode01.porechop_abi.log").exists()
             assert path("${params.outdir}/porechop_abi/barcode02.porechop_abi.log").exists()
+            assert path("${params.outdir}/porechop_abi/barcode01.porechop_abi.fastq.gz").exists()
+            assert path("${params.outdir}/porechop_abi/barcode02.porechop_abi.fastq.gz").exists()
 
             // Ensure that Filtlong has run and that processed reads were copied to the results
             assert path("${params.outdir}/filtlong/barcode01_filtered.log").exists()

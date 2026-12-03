@@ -192,9 +192,20 @@ There are two types of sample sheets that can be used:
    requires a barcode sample sheet which is comma separated. See example file
    `sample_sheet_merge.csv` in `examples` for a demonstration.
 
-## Porechop abi custom samplesheet
+## Porechop_ABI adapter trimming
 
-The samplesheet is expected to follow this format when applying --custom_adapters:
+Use `--adapter_trimming` to trim adapters from Nanopore reads with Porechop_ABI.
+By default, the Porechop adapter database is used. To change this:
+
+- `--custom_adapters <file>` adds your own adapters.
+- `--ab_initio` infers adapters from the reads.
+- `--only_custom` ignores the Porechop adapter database, and requires
+  `--custom_adapters` or `--ab_initio`.
+- `--adapter_cutoff` sets the minimum percent identity for an adapter to be
+  trimmed (default 90).
+
+The custom adapter file has the adapter name on one line, followed by its start
+and end sequences (see `assets/test_assets/custom_barcodes.txt`):
 
 ```
 name_of_custom_adapter01
@@ -205,9 +216,8 @@ GGGTTTTGTG
 GGGTTAGTGG
 ```
 
-If no custom adapter samplesheet is used i.e., just running with --adapter_trimming,
-then the default porechop adapter database will be used.
---ab_initio can be used to infer the adapters from sequences.
+Use `--save_preprocessed_reads` to publish the trimmed reads to
+`<OUTDIR>/porechop_abi`.
 
 ## Useful env variables
 
