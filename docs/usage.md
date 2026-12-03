@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This Nextflow pipeline utilizes Falco, Porechop_ABI, Longfilt, and EMU for taxonomic profiling of 16S rRNA gene sequences. Built with Nextflow, it ensures portability and reproducibility across different computational infrastructures. Falco performs quality control, Porechop_ABI trims adapters and demultiplexes data, Longfilt filters the fastq-files such that only reads that are close to 1500 bp are used, and EMU assigns taxonomic classifications. The pipeline enables microbial community analysis, offering insights into the diversity in samples.
+This Nextflow pipeline utilizes FastQC, Porechop_ABI, Filtlong, and EMU for taxonomic profiling of 16S rRNA gene sequences. Built with Nextflow, it ensures portability and reproducibility across different computational infrastructures. FastQC performs quality control, Porechop_ABI trims adapters, Filtlong filters reads by length and quality, and EMU assigns taxonomic classifications. The pipeline enables microbial community analysis, offering insights into the diversity in samples.
 
 ## Samplesheet input
 
@@ -51,8 +51,18 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 The typical command for running the pipeline is as follows:
 
 ```bash
-nextflow run main.nf --input assets/samplesheet_medium.csv     --outdir results_emu     --db /aux/db/workdir_fwa010/emu_pipe_project/trana/assets/databases/emu_database/     --seqtype map-ont     -profile singularity,test
+nextflow run main.nf --input assets/samplesheet_medium.csv \
+  --outdir results_emu \
+  --db /aux/db/workdir_fwa010/emu_pipe_project/trana/assets/databases/emu_database/ \
+  --seqtype map-ont \
+  -profile singularity,test
 ```
+
+(Note that `map-ont` can be replaced with `lr:hq` for high accuracy ONT
+reads with error levels at or below ~1%, resulting in faster execution of the
+minimap2 alignment. See [this blog post](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/)
+or and [these release notes](https://github.com/lh3/minimap2/releases/tag/v2.27)
+for some more info).
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
 

@@ -44,6 +44,12 @@ jobs:
       - name: Check out pipeline code
         uses: actions/checkout@v3
 
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Install Nextflow
         # For running (locally) with ACT, we use a docker image with Nextflow pre-installed
         if: "${{ ! github.event.act }}"
@@ -53,6 +59,8 @@ jobs:
 
       - name: Install nf-test
         uses: nf-core/setup-nf-test@v1
+        with:
+          version: "0.9.5"
 
       - name: Install Singularity
         # For running (locally) with ACT, we use a docker image with Singularity already installed
