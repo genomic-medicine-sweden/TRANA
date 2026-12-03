@@ -251,12 +251,12 @@ workflow TRANA {
         }
         .collect()
         .set { ch_sample_ids }
-    GENERATE_MASTER_HTML(ch_meta, ch_sample_ids)
+    GENERATE_MASTER_HTML(ch_meta, ch_sample_ids, file(params.master_template, checkExists: true))
     ch_versions = ch_versions.mix(GENERATE_MASTER_HTML.out.versions)
 
     ASSIGNMENT_HEATMAP.out.assignment_heatmap // Use last process so that GENERATE_YAML runs after everything is finished running
         .map {
-            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath().toString() ]
+            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath() ]
         }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)

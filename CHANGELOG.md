@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
 - Pinned nf-test to 0.9.5 in CI
+- Fixed `GENERATE_YAML` and `GENERATE_MASTER_HTML` failing with the `docker` profile ([#152](https://github.com/genomic-medicine-sweden/TRANA/issues/152))
+- CI now runs the pipeline and nf-test with each job's own container profile instead of always using Singularity
 
 ### Removed
 

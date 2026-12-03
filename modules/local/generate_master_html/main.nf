@@ -9,6 +9,7 @@ process GENERATE_MASTER_HTML {
     input:
     val meta
     val sample_ids
+    path master_template
 
     output:
     path output         , emit: html
@@ -19,7 +20,7 @@ process GENERATE_MASTER_HTML {
     def input_path = params.merge_fastq_pass ?: params.input
     output = "${prefix}_master.html"
     """
-    generate_master_html.py --sample-ids ${sample_ids.join(',')} --path ${input_path} --html ${params.master_template} --timestamp ${params.trace_timestamp} --output ${output}
+    generate_master_html.py --sample-ids ${sample_ids.join(',')} --path ${input_path} --html ${master_template} --timestamp ${params.trace_timestamp} --output ${output}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

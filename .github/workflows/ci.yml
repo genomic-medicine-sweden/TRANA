@@ -86,7 +86,7 @@ jobs:
           nextflow  \
             -log $(pwd)/nextflow.log \
             run main.nf \
-            -profile singularity,test \
+            -profile ${{ matrix.profile }},test \
             --outdir results \
             --db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
@@ -97,7 +97,7 @@ jobs:
           nextflow  \
             -log $(pwd)/nextflow.log \
             run main.nf \
-            -profile singularity,test \
+            -profile ${{ matrix.profile }},test \
             --outdir results \
             --db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
@@ -106,4 +106,4 @@ jobs:
       # Run via nf-test for more detailed checking
       - name: Run nf-test
         run: |
-          nf-test test tests/
+          nf-test test tests/ --profile ${{ matrix.profile }},test

@@ -23,6 +23,10 @@ input:
   - sample_ids:
       type: list
       description: List of sample ids to link to in the master html file
+  - master_template:
+      type: file
+      description: HTML template for the master html file
+      pattern: "*.html"
 
 output:
   - meta:
