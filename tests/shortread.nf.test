@@ -5,7 +5,7 @@ nextflow_pipeline {
     test("Should run pipeline with test profile for shortread data") {
         when {
             params {
-                db = "$projectDir/assets/databases/emu_database"
+                emu_db = "$projectDir/assets/databases/emu_database"
                 seqtype = "sr"
                 retain_untrimmed = true
                 pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"

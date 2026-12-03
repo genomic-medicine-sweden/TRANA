@@ -88,7 +88,7 @@ jobs:
             run main.nf \
             -profile ${{ matrix.profile }},test \
             --outdir results \
-            --db $(pwd)/assets/databases/emu_database \
+            --emu_db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
             --merge_fastq_pass $(pwd)/assets/test_assets/ci
 
@@ -99,7 +99,7 @@ jobs:
             run main.nf \
             -profile ${{ matrix.profile }},test \
             --outdir results \
-            --db $(pwd)/assets/databases/emu_database \
+            --emu_db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
             --input https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/samplesheet.csv
 

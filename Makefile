@@ -185,7 +185,7 @@ test-cli-fastq:
 		run main.nf \
 		-profile singularity,test \
 		--outdir results \
-		--db $$(pwd)/assets/databases/emu_database \
+		--emu_db $$(pwd)/assets/databases/emu_database \
 		--merge_fastq_pass $$(pwd)/assets/test_assets/ci
 
 test-cli-samplesheet:
@@ -194,7 +194,7 @@ test-cli-samplesheet:
 		run main.nf \
 		-profile singularity,test \
 		--outdir results \
-		--db $$(pwd)/assets/databases/emu_database \
+		--emu_db $$(pwd)/assets/databases/emu_database \
 		--input https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/samplesheet.csv
 
 test-cli-samplesheet-docker:
@@ -203,7 +203,7 @@ test-cli-samplesheet-docker:
 		run main.nf \
 		-profile docker,test \
 		--outdir results \
-		--db $$(pwd)/assets/databases/emu_database \
+		--emu_db $$(pwd)/assets/databases/emu_database \
 		--input https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/samplesheet.csv
 
 test: nf-test test-cli-fastq test-cli-samplesheet

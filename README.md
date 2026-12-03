@@ -80,7 +80,7 @@ Relative abundance comparison to controls
 nextflow run main.nf \
   --input sample_sheet.csv
   --outdir [absolute path]/trana/results \
-  --db /[absolute path]/trana/assets/databases/emu_database \
+  --emu_db /[absolute path]/trana/assets/databases/emu_database \
   --seqtype map-ont \
    -profile singularity,test \
   --quality_filtering \
@@ -106,7 +106,7 @@ Run without barcode sample sheet:
 ```bash
 nextflow run main.nf \
   --outdir [absolute path]/trana/results \
-  --db /[absolute path]/trana/assets/databases/emu_database \
+  --emu_db /[absolute path]/trana/assets/databases/emu_database \
   --seqtype map-ont \
    -profile singularity,test \
   --quality_filtering \
@@ -120,7 +120,7 @@ Run with barcode sample sheet:
 ```bash
 nextflow run main.nf \
   --outdir /[absolute path to]/trana/results \
-  --db /[absolute path to database]/trana/assets/databases/emu_database \
+  --emu_db /[absolute path to database]/trana/assets/databases/emu_database \
   --seqtype map-ont \
    -profile singularity,test \
   --quality_filtering \
@@ -152,7 +152,7 @@ SAMPLE,/absolute_path/trana/Sample_R1_001.fastq.gz,/absolute_path/trana/Sample_R
 nextflow run main.nf \
   --input sample_sheet.csv
   --outdir [absolute path]/trana/results \
-  --db /[absolute path]/trana/assets/databases/emu_database \
+  --emu_db /[absolute path]/trana/assets/databases/emu_database \
   --seqtype sr \
    -profile singularity
 ```
@@ -161,7 +161,7 @@ nextflow run main.nf \
 nextflow run main.nf \
   --input sample_sheet.csv
   --outdir [absolute path]/trana/results \
-  --db /[absolute path]/trana/assets/databases/emu_database \
+  --emu_db /[absolute path]/trana/assets/databases/emu_database \
   --seqtype sr \
    -profile singularity \
   --FW_primer AGCTGNCCTG\

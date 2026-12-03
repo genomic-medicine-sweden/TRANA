@@ -42,6 +42,11 @@ workflow TRANA {
 
     main:
 
+    if (params.db) {
+        log.warn("--db is deprecated and will be removed in a future release, use --emu_db instead")
+    }
+    def emu_db = params.db ?: params.emu_db
+
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
 
@@ -140,7 +145,7 @@ workflow TRANA {
     // MODULE: run EMU abundance calculation
     EMU_ABUNDANCE(
         ch_processed_optionally_sampled_reads,
-        file(params.db, checkExists: true)
+        file(emu_db, checkExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
     if (params.run_krona) {
@@ -156,7 +161,7 @@ workflow TRANA {
     if (params.make_heatmap) {
         TRANSLATE_TAXIDS(
             EMU_ABUNDANCE.out.assignment_report,
-            file(params.db, checkExists: true)
+            file(emu_db, checkExists: true)
         )
         ch_versions = ch_versions.mix(TRANSLATE_TAXIDS.out.versions)
 

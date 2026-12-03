@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a timestamped copy of `software_versions.yml` to `pipeline_info`, alongside the existing file ([#142](https://github.com/genomic-medicine-sweden/TRANA/issues/142))
+
 ### Changed
 
+- Renamed `--db` to `--emu_db`. `--db` still works but is deprecated ([#163](https://github.com/genomic-medicine-sweden/TRANA/issues/163))
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
@@ -20,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pinned nf-test to 0.9.5 in CI
 - Fixed `GENERATE_YAML` and `GENERATE_MASTER_HTML` failing with the `docker` profile ([#152](https://github.com/genomic-medicine-sweden/TRANA/issues/152))
 - CI now runs the pipeline and nf-test with each job's own container profile instead of always using Singularity
+- Clarified that `--downsample_n_reads` is the number of reads to subsample to ([#119](https://github.com/genomic-medicine-sweden/TRANA/issues/119))
+- `GENERATE_MASTER_HTML` no longer publishes a stray `versions.yml` to the top of the output directory
 
 ### Removed
 
