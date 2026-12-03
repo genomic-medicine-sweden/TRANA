@@ -211,8 +211,8 @@ There are two types of sample sheets that can be used:
 
 ```config
 NXF_WORK = working directory. # work directory,
-                           # set this to a shared place.
-                           # export NXF_WORK=/path/to/your/working/dir
+                              # set this to a shared place.
+                              # export NXF_WORK=/path/to/your/working/dir
 APPTAINER_TMPDIR
 NXF_SINGULARITY_CACHEDIR
 APPTAINER_CACHEDIR
