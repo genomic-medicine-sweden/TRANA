@@ -9,17 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added optional `neg_control` samplesheet column after `fastq_1` and `fastq_2`, mapped to `meta.neg_control` for per-sample negative-control assignments. Blank entries are allowed for negative controls, and existing three-column samplesheets remain valid.
-- Documented negative-control sample rows, shared controls, and metadata mapping in the README and usage guide.
-- Added samplesheet validation requiring the same negative-control assignment across all rows of a sample, rejecting different controls and mixed assigned/blank entries while allowing all-blank or missing assignments.
-- Added samplesheet validation requiring every named negative control to be present as a sample in the same run, regardless of row order.
-- Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, using each sample's `meta.neg_control` for negative-control comparisons.
+- Added optional `control_type` column to the samplesheet and barcodes samplesheet to mark negative controls. Existing samplesheets without the column remain valid.
+- Added samplesheet validation requiring the same control type across all rows of a sample.
+- Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, comparing each sample against all negative controls in the samplesheet.
 - Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
 
 ### Fixed
 
 - Fixed samplesheet primers being ignored by CUTADAPT by mapping optional `FW_primer` and `RV_primer` columns to `meta.fw_primer` and `meta.rv_primer`.
 - Nonempty samplesheet primers take precedence independently over `--FW_primer` and `--RV_primer`. Blank or omitted columns fall back to the corresponding parameter; if neither value is set, that primer argument is omitted.
+- Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
+- Pinned nf-test to 0.9.5 in CI
 
 ### Changed
 
@@ -27,11 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
-
-### Fixed
-
-- Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
-- Pinned nf-test to 0.9.5 in CI
 
 ### Removed
 

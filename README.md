@@ -150,7 +150,7 @@ samplesheet value takes precedence over the corresponding `--FW_primer` or
 parameter; if neither is set, that primer argument is omitted.
 
 ```bash
-sample,fastq_1,fastq_2,neg_control,FW_primer,RV_primer
+sample,fastq_1,fastq_2,control_type,FW_primer,RV_primer
 SAMPLE,/absolute_path/trana/Sample_R1_001.fastq.gz,/absolute_path/trana/Sample_R2_001.fastq.gz,,GTGCCAGCMGCCGCGGTAA,GGACTACNVGGGTWTCTAAT
 ```
 
@@ -181,18 +181,19 @@ There are two types of sample sheets that can be used:
 1. If the fastq files are already concatenated/merged i.e., the fastq-files in
    Nanopore barcode directories have been concatenated already, the `--input` can
    be used. `--input` expects a `.csv` sample sheet starting with `sample`,
-   `fastq_1`, and `fastq_2`. An optional fourth column, `neg_control`, names
-   each sample's negative control. Leave this field empty for the controls
-   themselves, which must have their own sample rows and read files:
+   `fastq_1`, and `fastq_2`. Set the optional fourth column, `control_type`,
+   to `negative` for negative controls and leave it empty for all other samples.
+   Use one sample sheet per sequencing run, since every other sample is compared
+   against all negative controls in the sample sheet:
 
-```csv
-sample,fastq_1,fastq_2,neg_control
-SAMPLE_1,/absolute_path/trana/assets/test_assets/medium_Mock_dil_1_2_BC1.fastq.gz,,NEG_1
-SAMPLE_2,/absolute_path/trana/assets/test_assets/medium_Mock_dil_1_2_BC3.fastq.gz,,NEG_1
-NEG_1,/absolute_path/trana/negative_control.fastq.gz,,
-```
+   ```csv
+   sample,fastq_1,fastq_2,control_type
+   SAMPLE_1,/absolute_path/trana/assets/test_assets/medium_Mock_dil_1_2_BC1.fastq.gz,,
+   SAMPLE_2,/absolute_path/trana/assets/test_assets/medium_Mock_dil_1_2_BC3.fastq.gz,,
+   NEG_1,/absolute_path/trana/negative_control.fastq.gz,,negative
+   ```
 
-Three-column sample sheets remain valid.
+   Three-column sample sheets remain valid.
 
 2. If the fastq files are separated in their respective barcode folder i.e., you
    have several fastq files for each sample and they are organized in barcode
@@ -203,7 +204,8 @@ Three-column sample sheets remain valid.
    b) If you want your own sample names on the results, then use
    `--merge_fastq_pass` in combination with `--barcodes_samplesheet`. This
    requires a barcode sample sheet which is comma separated. See example file
-   `sample_sheet_merge.csv` in `examples` for a demonstration.
+   `sample_sheet_merge.csv` in `examples` for a demonstration. An optional third
+   column, `control_type`, can be set to `negative` for negative controls.
 
 ## Useful env variables
 

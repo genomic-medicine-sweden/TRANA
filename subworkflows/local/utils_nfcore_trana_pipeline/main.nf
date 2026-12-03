@@ -93,7 +93,7 @@ workflow PIPELINE_INITIALISATION {
         // map each barcode directory to the sample id given in the barcodes samplesheet
         Channel
             .fromPath(barcodes_samplesheet)
-            .splitCsv(header: ['barcode', 'sample_id'])
+            .splitCsv(header: ['barcode', 'sample_id', 'control_type'])
             .filter { row -> row.barcode != 'barcode' }
             .filter { row ->
                 if ( !file("${merge_fastq_pass}/${row.barcode}").exists() ) {
@@ -102,14 +102,13 @@ workflow PIPELINE_INITIALISATION {
                 }
                 return true
             }
-            .map { row -> [ [ id: row.sample_id, single_end: true ], file("${merge_fastq_pass}/${row.barcode}/*.fastq.gz") ] }
+            .map { row -> [ [ id: row.sample_id, single_end: true, control_type: validateControlType(row) ], file("${merge_fastq_pass}/${row.barcode}/*.fastq.gz") ] }
             .set { ch_cat_fastq_input }
 
     } else if ( !merge_fastq_pass && !barcodes_samplesheet && samplesheet ) {
         channel.value(samplesheet)
             .flatMap { samplesheet_path ->
-                def samples = samplesheetToList(samplesheet_path, "${projectDir}/assets/schema_input.json")
-                validateNegativeControlSamples(samples)
+                samplesheetToList(samplesheet_path, "${projectDir}/assets/schema_input.json")
             }
             .map {
                 meta, fastq_1, fastq_2 ->
@@ -188,15 +187,12 @@ workflow PIPELINE_COMPLETION {
 //
 // Validate channels from input samplesheet
 //
-def validateNegativeControlSamples(samples) {
-    def sample_ids = samples.collect{ sample -> sample[0].id }.toSet()
-    samples.each { sample ->
-        def meta = sample[0]
-        if (meta.neg_control && !sample_ids.contains(meta.neg_control)) {
-            error("Please check input samplesheet -> Negative control '${meta.neg_control}' for sample '${meta.id}' must be present as a sample in the same run")
-        }
+def validateControlType(row) {
+    def control_type = row.control_type ?: ''
+    if (!(control_type in ['', 'negative'])) {
+        error("Please check barcodes samplesheet -> Control type must be 'negative', or empty for all other samples: ${row.sample_id}")
     }
-    return samples
+    return control_type
 }
 
 def validateInputSamplesheet(input) {
@@ -208,9 +204,9 @@ def validateInputSamplesheet(input) {
         error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
     }
 
-    def negative_controls = metas.collect{ meta -> meta.neg_control ?: '' }.unique()
-    if (negative_controls.size() != 1) {
-        error("Please check input samplesheet -> Multiple runs of a sample must use the same negative control (including blank assignments): ${metas[0].id}")
+    def control_types = metas.collect{ meta -> meta.control_type ?: '' }.unique()
+    if (control_types.size() != 1) {
+        error("Please check input samplesheet -> Multiple runs of a sample must have the same control type: ${metas[0].id}")
     }
 
     // Flatten fastqs from all runs so CAT_FASTQ can merge them per sample

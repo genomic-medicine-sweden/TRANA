@@ -6,7 +6,7 @@ TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences 
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with a header row. The first three columns are `sample`, `fastq_1`, and `fastq_2`; add the optional fourth column `neg_control` to associate samples with negative controls. Existing three-column samplesheets remain valid.
+You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with a header row. The first three columns are `sample`, `fastq_1`, and `fastq_2`; set the optional fourth column `control_type` to mark negative controls. Existing three-column samplesheets remain valid.
 
 ```bash
 --input '[path to samplesheet file]'
@@ -40,33 +40,34 @@ TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
 TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
 ```
 
-| Column        | Description                                                                                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`      | Custom sample name without spaces. Use the same name for multiple sequencing libraries/runs from the same sample.                                    |
-| `fastq_1`     | Path to single-end reads or the first file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`.                          |
-| `fastq_2`     | Path to the second file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`. Leave empty for single-end reads.           |
-| `neg_control` | Optional fourth column. Exact `sample` name of the associated negative control, without spaces. Leave empty for negative-control samples.            |
-| `FW_primer`   | Optional forward primer, mapped to `meta.fw_primer`. A nonempty value overrides `--FW_primer`; a blank or omitted column uses the parameter instead. |
-| `RV_primer`   | Optional reverse primer, mapped to `meta.rv_primer`. A nonempty value overrides `--RV_primer`; a blank or omitted column uses the parameter instead. |
+| Column         | Description                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`       | Custom sample name without spaces. Use the same name for multiple sequencing libraries/runs from the same sample.                                    |
+| `fastq_1`      | Path to single-end reads or the first file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`.                          |
+| `fastq_2`      | Path to the second file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`. Leave empty for single-end reads.           |
+| `control_type` | Optional fourth column. Set to `negative` for negative controls and leave empty for all other samples.                                               |
+| `FW_primer`    | Optional forward primer, mapped to `meta.fw_primer`. A nonempty value overrides `--FW_primer`; a blank or omitted column uses the parameter instead. |
+| `RV_primer`    | Optional reverse primer, mapped to `meta.rv_primer`. A nonempty value overrides `--RV_primer`; a blank or omitted column uses the parameter instead. |
 
 An [example samplesheet](../assets/examples/samplesheet_medium.csv) has been provided with the pipeline.
 
-### Per-sample negative controls
+### Negative controls
 
-Place `neg_control` after `fastq_1` and `fastq_2`. Include each negative control as its own sample row with read files, but leave its `neg_control` cell empty. Each named control must exactly match a `sample` entry in the same run's samplesheet; the pipeline rejects missing controls before emitting reads to downstream processes. Controls can appear anywhere in the samplesheet, and several samples can share a control. For samples sequenced more than once, use the same control assignment on every row. The pipeline rejects different controls or a mix of assigned and blank controls for the same sample. Repeated rows with all assignments blank or missing remain valid.
+Set `control_type` to `negative` for each negative control and leave it empty for all other samples, including positive controls. Each samplesheet must contain a single sequencing run, since every other sample is compared against all negative controls in the samplesheet. For samples sequenced more than once, use the same control type on every row. Samplesheets without the column are still accepted.
 
 ```csv
-sample,fastq_1,fastq_2,neg_control
-SAMPLE_01,/data/sample_01_R1.fastq.gz,/data/sample_01_R2.fastq.gz,NEG_01
-SAMPLE_02,/data/sample_02.fastq.gz,,NEG_01
-NEG_01,/data/neg_01.fastq.gz,,
+sample,fastq_1,fastq_2,control_type
+SAMPLE_01,/data/sample_01.fastq.gz,,
+SAMPLE_02,/data/sample_02.fastq.gz,,
+NEG_01,/data/neg_01.fastq.gz,,negative
+NEG_02,/data/neg_02.fastq.gz,,negative
 ```
 
-The control name identifies another sample, not a file path. Blank entries do not assign a control; samplesheets without the column are still accepted.
+When using `--merge_fastq_pass`, add `control_type` as the third column of the `--barcodes_samplesheet` file. Without a barcodes samplesheet, no samples are treated as negative controls.
 
 ### emuse reports
 
-An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample. Samples with a `neg_control` are compared against that control. If the control has no reads left after filtering, the report is made without the comparison and a warning is logged.
+An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample that is not a negative control. Negative controls with no reads left after filtering are not included in the comparison.
 
 Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
 

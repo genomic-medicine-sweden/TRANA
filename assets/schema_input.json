@@ -33,12 +33,12 @@
                     }
                 ]
             },
-            "neg_control": {
+            "control_type": {
                 "type": "string",
-                "pattern": "^\\S*$",
-                "description": "Sample name of the associated negative control; leave empty for negative-control samples",
-                "errorMessage": "Negative control must be a sample name without spaces, or empty for negative-control samples",
-                "meta": ["neg_control"]
+                "enum": ["", "negative"],
+                "description": "Set to 'negative' for negative controls; every other sample is compared against all negative controls in the samplesheet",
+                "errorMessage": "Control type must be 'negative', or empty for all other samples",
+                "meta": ["control_type"]
             },
             "FW_primer": {
                 "type": "string",

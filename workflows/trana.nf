@@ -274,19 +274,19 @@ workflow TRANA {
         ch_emuse_samples = ch_emuse_results.map { row -> [ row[0], row.drop(1) ] }
 
         ch_emuse_samples
-            .toList()
-            .map { samples -> [ samples.collectEntries { meta, emu_files -> [ (meta.id): emu_files ] } ] }
-            .set { ch_emu_files_by_sample }
-
-        ch_emuse_samples
-            .combine(ch_emu_files_by_sample)
-            .map { meta, emu_files, emu_files_by_sample ->
-                def neg_control_files = meta.neg_control ? emu_files_by_sample[meta.neg_control] : null
-                if (meta.neg_control && !neg_control_files) {
-                    log.warn("Negative control '${meta.neg_control}' has no EMU results, so the emuse report for sample '${meta.id}' is made without a negative-control comparison")
-                }
-                [ meta, emu_files, neg_control_files ? [ meta.neg_control ] : [], neg_control_files ?: [] ]
+            .branch { meta, _emu_files ->
+                negative_control: meta.control_type == 'negative'
+                other: true
             }
+            .set { ch_emuse_branched }
+
+        ch_emuse_branched.negative_control
+            .toSortedList { a, b -> a[0].id <=> b[0].id }
+            .map { controls -> [ controls.collect { control -> control[0].id }, controls.collectMany { control -> control[1] } ] }
+            .set { ch_negative_controls }
+
+        ch_emuse_branched.other
+            .combine(ch_negative_controls)
             .set { ch_emuse_input }
 
         EMUSE(
