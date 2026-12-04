@@ -25,16 +25,16 @@ input:
         type: file
         description: Same files as `emu_files` for the negative controls, or an empty list
         pattern: "*.{tsv,sam}"
-  - - multiqc_data:
-        type: directory
-        description: MultiQC data directory containing `multiqc_data.json`
-  - - software_versions:
-        type: file
-        description: Software versions collated by CUSTOM_DUMPSOFTWAREVERSIONS
-        pattern: "software_versions.yml"
-  - - run_name:
-        type: string
-        description: Run name displayed in the report
+  - multiqc_data:
+      type: directory
+      description: MultiQC data directory containing `multiqc_data.json`
+  - software_versions:
+      type: file
+      description: Software versions collated by CUSTOM_DUMPSOFTWAREVERSIONS
+      pattern: "software_versions.yml"
+  - run_name:
+      type: string
+      description: Run name displayed in the report
 
 output:
   html:
