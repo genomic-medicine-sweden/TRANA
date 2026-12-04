@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
+- Rebuilt the metro map with nf-metro, with the source in `docs/images/trana_metromap.mmd`, and moved seqtk downsampling before the second NanoPlot ([#161](https://github.com/genomic-medicine-sweden/TRANA/issues/161))
 
 ### Fixed
 

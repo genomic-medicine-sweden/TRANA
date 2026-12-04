@@ -33,7 +33,7 @@ and update software dependencies.
 
 ## Pipeline summary
 
-![Pipeline overview image](docs/images/emu_workflow_20251010_300dpi.png)
+![TRANA metro map](docs/images/trana_metromap.svg)
 
 The Nanopore and shortread workflow is available.
 Minor testing has been done for PacBio and it seems to work.
