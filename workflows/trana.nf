@@ -64,7 +64,10 @@ workflow TRANA {
         // Optional adapter trimming
         if (params.adapter_trimming) {
             // MODULE: Run Porechop to trim ONT adapters
-            PORECHOP_ABI(ch_reads, [])
+            PORECHOP_ABI(
+                ch_reads,
+                params.custom_adapters ? file(params.custom_adapters, checkExists: true) : []
+            )
 
             PORECHOP_ABI.out.reads.map {
                 meta, reads -> [meta + [single_end: 1], reads]

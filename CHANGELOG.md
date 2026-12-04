@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added porechop_abi options `--custom_adapters`, `--ab_initio`, `--only_custom` and `--adapter_cutoff`, with nf-tests
+- `--save_preprocessed_reads` now also publishes the porechop_abi trimmed reads ([#17](https://github.com/genomic-medicine-sweden/TRANA/issues/17))
+
 ### Changed
 
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample

@@ -78,6 +78,10 @@ workflow PIPELINE_INITIALISATION {
         }
     }
 
+    if (params.adapter_trimming && params.only_custom && !params.custom_adapters && !params.ab_initio) {
+        error("--only_custom requires --custom_adapters or --ab_initio")
+    }
+
     //
     // Build the channel of reads to concatenate: one sample per barcode/barcode-samplesheet
     // entry, or one sample per group of samplesheet runs

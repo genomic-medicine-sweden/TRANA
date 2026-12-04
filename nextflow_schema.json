@@ -310,6 +310,39 @@
                 }
             }
         },
+        "porechop_abi_options": {
+            "title": "porechop_abi options",
+            "type": "object",
+            "description": "Adapter trimming of long reads with porechop_abi. Without custom adapters or ab initio inference, the default Porechop adapter database is used.",
+            "default": "",
+            "properties": {
+                "adapter_trimming": {
+                    "type": "boolean",
+                    "description": "Trim adapters from long reads with porechop_abi."
+                },
+                "custom_adapters": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to a custom adapter file: one adapter name per line, followed by its start sequence and end sequence on the next two lines."
+                },
+                "ab_initio": {
+                    "type": "boolean",
+                    "description": "Infer adapters from the reads instead of only using the Porechop adapter database."
+                },
+                "adapter_cutoff": {
+                    "type": "number",
+                    "description": "Minimum percent identity for an adapter set to be considered present and trimmed (0 to 100).",
+                    "default": 90,
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "only_custom": {
+                    "type": "boolean",
+                    "description": "Ignore the Porechop adapter database. Requires --custom_adapters or --ab_initio."
+                }
+            }
+        },
         "krona_options": {
             "title": "krona options",
             "type": "object",
@@ -325,18 +358,6 @@
                     "type": "string",
                     "default": "assets/databases/krona/taxonomy/taxonomy.tab",
                     "description": "Path to the taxonomy.tab used by Krona"
-                }
-            }
-        },
-        "porechop_abi_options": {
-            "title": "porechop_abi options",
-            "type": "object",
-            "description": "Adapter trimming for long read data",
-            "default": "",
-            "properties": {
-                "adapter_trimming": {
-                    "type": "boolean",
-                    "description": "Adapter trimming for long read data. Requires a list with adapters to trim"
                 }
             }
         },
@@ -450,10 +471,10 @@
             "$ref": "#/$defs/preprocessing_long_reads"
         },
         {
-            "$ref": "#/$defs/krona_options"
+            "$ref": "#/$defs/porechop_abi_options"
         },
         {
-            "$ref": "#/$defs/porechop_abi_options"
+            "$ref": "#/$defs/krona_options"
         },
         {
             "$ref": "#/$defs/phyloseq_options"
