@@ -9,7 +9,6 @@ include { softwareVersionsToYAML                 } from '../subworkflows/nf-core
 include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
-include { GENERATE_MASTER_HTML                   } from '../modules/local/generate_master_html/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
@@ -242,23 +241,6 @@ workflow TRANA {
     )
     multiqc_report = MULTIQC.out.report.toList()
 
-    // MODULE: Generate master.html from reports
-
-    ch_reads
-        .map {
-            meta, reads -> meta
-        }
-        .first()
-        .set { ch_meta }
-    ch_reads
-        .map {
-            meta, reads -> meta.id
-        }
-        .collect()
-        .set { ch_sample_ids }
-    GENERATE_MASTER_HTML(ch_meta, ch_sample_ids, file(params.master_template, checkExists: true))
-    ch_versions = ch_versions.mix(GENERATE_MASTER_HTML.out.versions)
-
     ASSIGNMENT_HEATMAP.out.assignment_heatmap // Use last process so that GENERATE_YAML runs after everything is finished running
         .map {
             meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath() ]
@@ -267,7 +249,6 @@ workflow TRANA {
     GENERATE_YAML(generate_yaml_input)
 
     emit:
-    master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
     nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]

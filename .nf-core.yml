@@ -30,7 +30,6 @@ lint:
     - config_defaults:
         - params.emu_db
         - params.krona_taxonomy_tab
-        - params.master_template
         - params.trace_timestamp
         - params.genomes
     - manifest.name
@@ -42,8 +41,6 @@ lint:
     - validation.help.afterText
     - validation.summary.beforeText
     - validation.summary.afterText
-  template_strings:
-    - assets/master_template.html
   actions_ci: False
 nf_core_version: 3.2.0
 org_path: null

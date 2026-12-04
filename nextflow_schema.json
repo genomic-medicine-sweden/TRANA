@@ -478,11 +478,6 @@
             "type": "string",
             "hidden": true
         },
-        "master_template": {
-            "type": "string",
-            "default": "assets/master_template.html",
-            "hidden": true
-        },
         "igenomes_ignore": {
             "type": "boolean",
             "default": true,
