@@ -7,15 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added optional `control_type` column to the samplesheet and barcodes samplesheet to mark negative controls. Existing samplesheets without the column remain valid.
+- Added samplesheet validation requiring the same control type across all rows of a sample.
+- Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, including negative controls. Every other sample is compared against all negative controls in the samplesheet.
+- Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
+
 ### Changed
 
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
+- Rebuilt the metro map with nf-metro, with the source in `docs/images/trana_metromap.mmd`, and moved seqtk downsampling before the second NanoPlot ([#161](https://github.com/genomic-medicine-sweden/TRANA/issues/161))
 
 ### Fixed
 
+- Fixed samplesheet primers being ignored by CUTADAPT by mapping optional `FW_primer` and `RV_primer` columns to `meta.fw_primer` and `meta.rv_primer`.
+- Nonempty samplesheet primers take precedence independently over `--FW_primer` and `--RV_primer`. Blank or omitted columns fall back to the corresponding parameter; if neither value is set, that primer argument is omitted.
 - Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
 - Pinned nf-test to 0.9.5 in CI
 
