@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added optional `control_type` column to the samplesheet and barcodes samplesheet to mark negative controls. Existing samplesheets without the column remain valid.
 - Added samplesheet validation requiring the same control type across all rows of a sample.
-- Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, comparing each sample against all negative controls in the samplesheet.
+- Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, including negative controls. Every other sample is compared against all negative controls in the samplesheet.
 - Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
 
 ### Changed

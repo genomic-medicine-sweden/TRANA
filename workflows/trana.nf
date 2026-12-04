@@ -287,6 +287,7 @@ workflow TRANA {
 
         ch_emuse_branched.other
             .combine(ch_negative_controls)
+            .mix(ch_emuse_branched.negative_control.map { meta, emu_files -> [ meta, emu_files, [], [] ] })
             .set { ch_emuse_input }
 
         EMUSE(

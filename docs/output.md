@@ -44,7 +44,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 <summary>Output files</summary>
 
 - `emuse/`
-  - `<sample>_emuse_report.html`: a standalone HTML report for each sample that is not a negative control.
+  - `<sample>_emuse_report.html`: a standalone HTML report for each sample, including negative controls.
 
 </details>
 

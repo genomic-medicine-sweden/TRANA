@@ -53,7 +53,7 @@ An [example samplesheet](../assets/examples/samplesheet_medium.csv) has been pro
 
 ### Negative controls
 
-Set `control_type` to `negative` for each negative control and leave it empty for all other samples, including positive controls. Each samplesheet must contain a single sequencing run, since every other sample is compared against all negative controls in the samplesheet. For samples sequenced more than once, use the same control type on every row. Samplesheets without the column are still accepted.
+Set `control_type` to `negative` for each negative control and leave it empty for all other samples, including positive controls. Each samplesheet must contain a single sequencing run, since every other sample is compared against all negative controls in the samplesheet. If multiple fastq files are present for the same sample (multiple rows), the `control_type` has to be the same on each of the rows. Samplesheets without the column are still accepted.
 
 ```csv
 sample,fastq_1,fastq_2,control_type
@@ -67,16 +67,16 @@ When using `--merge_fastq_pass`, add `control_type` as the third column of the `
 
 ### emuse reports
 
-An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample that is not a negative control. Negative controls with no reads left after filtering are not included in the comparison.
+An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
 
 Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
 
 ## Running the pipeline
 
-Run from a local checkout with your samplesheet, EMU database directory, and Krona taxonomy file:
+Run with your samplesheet, EMU database directory, and Krona taxonomy file:
 
 ```bash
-nextflow run main.nf \
+nextflow run genomic-medicine-sweden/TRANA \
   --input /data/samplesheet.csv \
   --outdir results_emu \
   --db /data/emu_database \
