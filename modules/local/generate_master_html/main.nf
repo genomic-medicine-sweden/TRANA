@@ -1,8 +1,8 @@
 process GENERATE_MASTER_HTML {
     //               Software MUST be pinned to channel (i.e. "bioconda"), version (i.e. "1.10").
     //               For Conda, the build (i.e. "pyhdfd78af_1") must be EXCLUDED to support installation on different operating systems.
-    conda 'modules/local/generate_master_html/env.yaml'
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    conda "${moduleDir}/env.yaml"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'https://depot.galaxyproject.org/singularity/nf-core:3.0.2--pyhdfd78af_1':
         'quay.io/biocontainers/nf-core:3.0.2--pyhdfd78af_1' }"
 
@@ -16,11 +16,15 @@ process GENERATE_MASTER_HTML {
     path "versions.yml" , emit: versions
 
     script:
-    def prefix = meta.sequencing_run ?: "${params.trace_timestamp}"
-    def input_path = params.merge_fastq_pass ?: params.input
+    def args = task.ext.args ?: ''
+    def prefix = task.ext.prefix ?: meta.id
     output = "${prefix}_master.html"
     """
-    generate_master_html.py --sample-ids ${sample_ids.join(',')} --path ${input_path} --html ${master_template} --timestamp ${params.trace_timestamp} --output ${output}
+    generate_master_html.py \\
+        ${args} \\
+        --sample-ids ${sample_ids.join(',')} \\
+        --html ${master_template} \\
+        --output ${output}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
@@ -29,7 +33,7 @@ process GENERATE_MASTER_HTML {
     """
 
     stub:
-    def prefix = meta.sequencing_run ?: "${params.trace_timestamp}"
+    def prefix = task.ext.prefix ?: meta.id
     output = "${prefix}_master.html"
     """
     touch ${output}

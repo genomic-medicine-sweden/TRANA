@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
+- `GENERATE_MASTER_HTML` gets its input path, timestamp and file prefix from `conf/modules.config` instead of reading `params` in the module
 
 ### Fixed
 
@@ -27,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI now runs the pipeline and nf-test with each job's own container profile instead of always using Singularity
 - Clarified that `--downsample_n_reads` is the number of reads to subsample to ([#119](https://github.com/genomic-medicine-sweden/TRANA/issues/119))
 - `GENERATE_MASTER_HTML` no longer publishes a stray `versions.yml` to the top of the output directory
+- The default `--emu_db` now resolves relative to the pipeline directory instead of the launch directory
+- `GENERATE_YAML` and `GENERATE_MASTER_HTML` now find their conda environment files when the pipeline is launched from another directory
 
 ### Removed
 
