@@ -1,5 +1,5 @@
 nextflow_pipeline {
-    name "Test Main Pipeline"
+    name "Test main pipeline with porechop_abi adapter trimming"
     script "main.nf"
 
     test("Should run pipeline WITH porechop_abi ab_initio") {
@@ -11,7 +11,7 @@ nextflow_pipeline {
                 longread_qc_qualityfilter_maxlength = 1800
                 merge_fastq_pass = "$projectDir/assets/test_assets/ci"
                 pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"
-                outdir = outputDir
+                outdir = "$outputDir"
                 adapter_trimming        = true
                 quality_filtering       = true
                 save_preprocessed_reads = true
@@ -44,7 +44,7 @@ nextflow_pipeline {
                 longread_qc_qualityfilter_maxlength = 1800
                 merge_fastq_pass = "$projectDir/assets/test_assets/ci"
                 pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"
-                outdir = outputDir
+                outdir = "$outputDir"
                 adapter_trimming  = true
                 quality_filtering = true
                 save_preprocessed_reads = true

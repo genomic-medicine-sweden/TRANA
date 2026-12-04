@@ -63,9 +63,6 @@ workflow TRANA {
 
         // Optional adapter trimming
         if (params.adapter_trimming) {
-            if (params.only_custom && !params.custom_adapters && !params.ab_initio) {
-                error("--only_custom requires --custom_adapters or --ab_initio")
-            }
             // MODULE: Run Porechop to trim ONT adapters
             PORECHOP_ABI(
                 ch_reads,
