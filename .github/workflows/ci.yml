@@ -86,9 +86,9 @@ jobs:
           nextflow  \
             -log $(pwd)/nextflow.log \
             run main.nf \
-            -profile singularity,test \
+            -profile ${{ matrix.profile }},test \
             --outdir results \
-            --db $(pwd)/assets/databases/emu_database \
+            --emu_db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
             --merge_fastq_pass $(pwd)/assets/test_assets/ci
 
@@ -97,13 +97,13 @@ jobs:
           nextflow  \
             -log $(pwd)/nextflow.log \
             run main.nf \
-            -profile singularity,test \
+            -profile ${{ matrix.profile }},test \
             --outdir results \
-            --db $(pwd)/assets/databases/emu_database \
+            --emu_db $(pwd)/assets/databases/emu_database \
             --seqtype map-ont \
             --input https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/samplesheet.csv
 
       # Run via nf-test for more detailed checking
       - name: Run nf-test
         run: |
-          nf-test test tests/
+          nf-test test tests/ --profile ${{ matrix.profile }},test

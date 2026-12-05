@@ -53,7 +53,7 @@ The typical command for running the pipeline is as follows:
 ```bash
 nextflow run main.nf --input assets/samplesheet_medium.csv \
   --outdir results_emu \
-  --db /aux/db/workdir_fwa010/emu_pipe_project/trana/assets/databases/emu_database/ \
+  --emu_db /aux/db/workdir_fwa010/emu_pipe_project/trana/assets/databases/emu_database/ \
   --seqtype map-ont \
   -profile singularity,test
 ```
