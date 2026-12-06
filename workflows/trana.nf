@@ -293,8 +293,7 @@ workflow TRANA {
         EMUSE(
             ch_emuse_input,
             MULTIQC.out.data.first(),
-            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first(),
-            file(outdir).name
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
         )
         ch_emuse_html = EMUSE.out.html
         ch_versions = ch_versions.mix(EMUSE.out.versions.first())

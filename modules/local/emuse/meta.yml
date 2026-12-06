@@ -32,9 +32,6 @@ input:
       type: file
       description: Software versions collated by CUSTOM_DUMPSOFTWAREVERSIONS
       pattern: "software_versions.yml"
-  - run_name:
-      type: string
-      description: Run name displayed in the report
 
 output:
   html:

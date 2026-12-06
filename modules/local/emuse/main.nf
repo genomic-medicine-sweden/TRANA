@@ -11,7 +11,6 @@ process EMUSE {
     tuple val(meta), path(emu_files, stageAs: 'trana/results/*'), val(neg_controls), path(neg_control_files, stageAs: 'trana/results/*')
     path multiqc_data, stageAs: 'trana/multiqc/multiqc_data'
     path software_versions, stageAs: 'trana/pipeline_info/software_versions.yml'
-    val run_name
 
     output:
     tuple val(meta), path("*_emuse_report.html"), emit: html
@@ -26,12 +25,9 @@ process EMUSE {
     def neg_control_args = neg_controls ? "--neg-control ${neg_controls.join(' ')}" : ''
 
     """
-    mkdir run
-    ln -s ../trana "run/${run_name}"
-
     emuse \\
         ${args} \\
-        --input-dir "run/${run_name}" \\
+        --input-dir trana \\
         --output-file "${prefix}_emuse_report.html" \\
         --sample-name "${meta.id}" \\
         ${neg_control_args}
