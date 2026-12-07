@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed samplesheet primers being ignored by CUTADAPT by mapping optional `FW_primer` and `RV_primer` columns to `meta.fw_primer` and `meta.rv_primer`.
-- Nonempty samplesheet primers take precedence independently over `--FW_primer` and `--RV_primer`. Blank or omitted columns fall back to the corresponding parameter; if neither value is set, that primer argument is omitted.
+- Nonempty samplesheet primers take precedence independently over CLI arguments `--FW_primer` and `--RV_primer`. Blank or omitted columns fall back to the corresponding parameter; if neither value is set, that primer argument is omitted.
 - Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
 - Pinned nf-test to 0.9.5 in CI
 
