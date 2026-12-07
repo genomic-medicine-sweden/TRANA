@@ -22,6 +22,8 @@ nextflow_pipeline {
                 assert workflow.success
                 assert path("${params.outdir}/results/barcode01_filtered.fastq_rel-abundance.tsv").exists()
                 assert path("${params.outdir}/results/barcode02_filtered.fastq_rel-abundance.tsv").exists()
+                assert path("${params.outdir}/emuse/barcode01_emuse_report.html").exists()
+                assert path("${params.outdir}/emuse/barcode02_emuse_report.html").exists()
             }
         }
     }

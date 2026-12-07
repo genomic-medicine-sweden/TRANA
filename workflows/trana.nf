@@ -22,6 +22,7 @@ include { PORECHOP_ABI                           } from '../modules/nf-core/pore
 include { SEQTK_SAMPLE                           } from '../modules/nf-core/seqtk/sample/main.nf'
 include { FILTLONG                               } from '../modules/nf-core/filtlong/main.nf'
 include { EMU_COMBINE_OUTPUTS                    } from '../modules/local/emu/combine_outputs/main.nf'
+include { EMUSE                                  } from '../modules/local/emuse/main.nf'
 include { COMBINE_REPORTS                        } from '../modules/local/phyloseq/main.nf'
 include { PHYLOSEQ_OBJECT                        } from '../modules/local/phyloseq/main.nf'
 include { ASSIGNMENT_HEATMAP                     } from '../modules/local/assignment_heatmap/main.nf'
@@ -261,8 +262,46 @@ workflow TRANA {
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
 
+    // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    ch_emuse_html = channel.empty()
+    if (
+        params.keep_read_assignments
+        && params.seqtype in ["map-ont", "lr:hq"]
+        && (params.quality_filtering || params.downsample_n_reads)
+    ) {
+        ch_emuse_tables = EMU_ABUNDANCE.out.report.join(EMU_ABUNDANCE.out.assignment_report)
+        ch_emuse_results = params.emuse_alignment_metrics ? ch_emuse_tables.join(EMU_ABUNDANCE.out.samfile) : ch_emuse_tables
+        ch_emuse_samples = ch_emuse_results.map { row -> [ row[0], row.drop(1) ] }
+
+        ch_emuse_samples
+            .branch { meta, _emu_files ->
+                negative_control: meta.control_type == 'negative'
+                other: true
+            }
+            .set { ch_emuse_branched }
+
+        ch_emuse_branched.negative_control
+            .toSortedList { a, b -> a[0].id <=> b[0].id }
+            .map { controls -> [ controls.collect { control -> control[0].id }, controls.collectMany { control -> control[1] } ] }
+            .set { ch_negative_controls }
+
+        ch_emuse_branched.other
+            .combine(ch_negative_controls)
+            .mix(ch_emuse_branched.negative_control.map { meta, emu_files -> [ meta, emu_files, [], [] ] })
+            .set { ch_emuse_input }
+
+        EMUSE(
+            ch_emuse_input,
+            MULTIQC.out.data.first(),
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
+        )
+        ch_emuse_html = EMUSE.out.html
+        ch_versions = ch_versions.mix(EMUSE.out.versions.first())
+    }
+
     emit:
     master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
+    emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
     nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]

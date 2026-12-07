@@ -13,6 +13,7 @@ The directories listed below will be created in the results directory after the 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
 - [FastQC](#fastqc) - Raw read QC
+- [emuse](#emuse) - Per-sample HTML report of the EMU results, compared against negative controls
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -36,6 +37,18 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 ![MultiQC - FastQC adapter content plot](images/mqc_fastqc_adapter.png)
 
 > **NB:** The FastQC plots displayed in the MultiQC report shows _untrimmed_ reads. They may contain adapter sequence and potentially regions with low quality.
+
+### emuse
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `emuse/`
+  - `<sample>_emuse_report.html`: a standalone HTML report for each sample, including negative controls.
+
+</details>
+
+[emuse](https://github.com/kclinmicro/emuse) summarises the EMU abundance and read assignment results for a sample and compares them against all negative controls in the samplesheet. Reports are only made for Nanopore reads with `--keep_read_assignments` and either `--quality_filtering` or `--downsample_n_reads`. With `--emuse_alignment_metrics`, the report also includes alignment identity and coverage. See [usage](usage.md#emuse-reports) for how to mark negative controls.
 
 ### MultiQC
 
