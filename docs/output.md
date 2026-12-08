@@ -136,6 +136,8 @@ The fastq files of each sample are concatenated before any other step: all files
   - `<reads>_rel-abundance.tsv`: relative abundance and estimated read counts per taxon, with the full lineage of each taxon.
   - `<reads>_read-assignment-distributions.tsv`: the likelihood of each read belonging to each taxon, with `--keep_read_assignments` (default).
   - `<reads>_emu_alignments.sam`: minimap2 alignments, only with `--keep_files`.
+  - `<reads>_unmapped.fastq`: reads that did not map to the database, with `--output_unclassified` (default).
+  - `<reads>_unclassified_mapped.fastq`: reads that mapped to the database but to taxa EMU estimated not to be in the sample, with `--output_unclassified` (default).
   - `emu_logs/<sample>_emu_log.log`: EMU log.
 
 </details>

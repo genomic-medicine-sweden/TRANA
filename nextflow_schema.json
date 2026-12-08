@@ -220,11 +220,6 @@
                     "default": "family",
                     "description": "Taxonomic level which emu combine-output will make results for. Choose between species,genus,family,order,class,phylum,clade,superkingdom,subspecies,species subgroup,species group"
                 },
-                "combine_counts": {
-                    "type": "boolean",
-                    "description": "Estimated read counts instead of relative abundance",
-                    "default": true
-                },
                 "combine_split_tables": {
                     "type": "boolean",
                     "description": "Two output tables:abundances and taxonomy lineages"

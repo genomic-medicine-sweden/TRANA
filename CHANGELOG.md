@@ -38,10 +38,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The default `--emu_db` now resolves relative to the pipeline directory instead of the launch directory
 - `GENERATE_YAML` now finds its conda environment file when the pipeline is launched from another directory
 - The Emu database and Krona taxonomy paths are now checked at start-up, since `file()` was given `checkExists` instead of `checkIfExists`
+- `--output_unclassified` now publishes the unmapped and unclassified reads, which Emu writes as `.fastq` while the module expected `.fasta` ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
+- The `test` profile now uses the bundled Emu database, since Emu cannot read the `emu.tar.gz` archive it pointed to ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
+- `--make_heatmap false` no longer fails, since `GENERATE_YAML` now waits for MultiQC instead of `ASSIGNMENT_HEATMAP` ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
+- `--phyloseq` now uses the taxonomy of `--emu_db` instead of always the bundled database ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - Rewrote `docs/output.md` to cover every output directory, and documented barcode directory input and the EMU and reporting options in `docs/usage.md` ([#164](https://github.com/genomic-medicine-sweden/TRANA/issues/164))
 
 ### Removed
 
+- Removed the unused `--combine_counts` parameter, since both the abundance and the count tables are always written ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - Removed `GENERATE_MASTER_HTML`, its `*_master.html` run overview and the hidden `--master_template` parameter. Eyrie and the emuse reports cover what it linked to
 - Removed the `ch_samplesheet`/`ch_samplesheet_path` channel, since it was only used to feed `GENERATE_MASTER_HTML`
 - Removed the unused `MERGE_BARCODES`, `MERGE_BARCODES_SAMPLESHEET`, and `GENERATE_INPUT` modules and their helper scripts

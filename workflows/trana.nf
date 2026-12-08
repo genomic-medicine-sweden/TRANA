@@ -189,7 +189,6 @@ workflow TRANA {
     }
     // MODULE: Generate PHYLOSEQ object
     if (params.phyloseq) {
-        ch_tax_file = channel.fromPath("$projectDir/assets/databases/emu_database/taxonomy.tsv", checkIfExists: true)
         report_ch = EMU_ABUNDANCE.out.report
         all_reports_ch = report_ch
             .map { meta, path -> path }
@@ -198,13 +197,9 @@ workflow TRANA {
             all_reports_ch
         )
 
-        ch_tax_file = channel.fromPath(
-            "$projectDir/assets/databases/emu_database/taxonomy.tsv",
-            checkIfExists: true
-        )
         PHYLOSEQ_OBJECT (
             COMBINE_REPORTS.out.combinedreport,
-            ch_tax_file
+            file("${emu_db}/taxonomy.tsv", checkIfExists: true)
         )
 
         ch_versions = ch_versions.mix(PHYLOSEQ_OBJECT.out.versions)
@@ -245,10 +240,10 @@ workflow TRANA {
     )
     multiqc_report = MULTIQC.out.report.toList()
 
-    ASSIGNMENT_HEATMAP.out.assignment_heatmap // Use last process so that GENERATE_YAML runs after everything is finished running
-        .map {
-            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath() ]
-        }
+    // MultiQC waits for the versions of every other process, so GENERATE_YAML runs once the results are complete
+    EMU_ABUNDANCE.out.report
+        .combine(MULTIQC.out.report)
+        .map { meta, _report, _multiqc_report -> [ meta, file(outdir).toAbsolutePath() ] }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
 

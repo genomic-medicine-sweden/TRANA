@@ -104,11 +104,12 @@ nextflow run genomic-medicine-sweden/TRANA \
 
 The EMU database directory must contain `species_taxid.fasta` and `taxonomy.tsv`. Use `--run_krona false` if Krona plots are not needed; in that case, omit `--krona_taxonomy_tab`.
 
-This command uses the `singularity` profile. Replace it with `docker` to run with Docker. Do not add the `test` profile to a production run, since it supplies test inputs and a test database.
+This command uses the `singularity` profile. Replace it with `docker` to run with Docker. Do not add the `test` profile to a production run, since it supplies test inputs.
 
-To run the bundled test configuration from a local checkout:
+To run the bundled test configuration from a local checkout, first unpack the bundled databases with `make install`:
 
 ```bash
+make install
 nextflow run main.nf -profile test,docker --outdir results_test
 ```
 
