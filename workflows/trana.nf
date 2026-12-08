@@ -46,6 +46,12 @@ workflow TRANA {
         log.warn("--db is deprecated and will be removed in a future release, use --emu_db instead")
     }
     def emu_db = params.db ?: params.emu_db
+    if (params.combine_counts != null) {
+        log.warn("--combine_counts is deprecated and ignored, since both the abundance and the count tables are always written. It will be removed in a future release")
+    }
+    if (params.master_template) {
+        log.warn("--master_template is deprecated and ignored, since the master HTML report has been removed. It will be removed in a future release")
+    }
 
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
