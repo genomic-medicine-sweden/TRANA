@@ -41,14 +41,14 @@ output:
       type: file
       description: File containing alignment data
       pattern: "*{.sam}"
-  - unclassified_fa:
+  - unclassified_mapped_fq:
       type: file
       description: File containing reads that mapped to the database but was presumed to be not in the sample by EMU´s algorithm.
-      pattern: "*{.fastq_unclassified_mapped.fasta}"
-  - unclassified_unmapped_fa:
+      pattern: "*_unclassified_mapped.fastq"
+  - unclassified_unmapped_fq:
       type: file
       description: File containing reads that was not mapped to the database.
-      pattern: "*{.fastq_unmapped.fasta}"
+      pattern: "*_unmapped.fastq"
   - emu_log:
       type: file
       description: standard out for emu
