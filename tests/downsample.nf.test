@@ -5,7 +5,7 @@ nextflow_pipeline {
     test("Should run pipeline WITH the downsample_n_reads parameter set") {
         when {
             params {
-                db = "$projectDir/assets/databases/emu_database"
+                emu_db = "$projectDir/assets/databases/emu_database"
                 seqtype = "map-ont"
                 longread_qc_qualityfilter_minlength = 1200
                 longread_qc_qualityfilter_maxlength = 1800

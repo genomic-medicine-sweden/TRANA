@@ -13,14 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added samplesheet validation requiring the same control type across all rows of a sample.
 - Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, including negative controls. Every other sample is compared against all negative controls in the samplesheet.
 - Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
+- Added a timestamped copy of `software_versions.yml` to `pipeline_info`, alongside the existing file ([#142](https://github.com/genomic-medicine-sweden/TRANA/issues/142))
 
 ### Changed
 
+- Renamed `--db` to `--emu_db`. `--db` still works but is deprecated ([#163](https://github.com/genomic-medicine-sweden/TRANA/issues/163))
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
-- `GENERATE_MASTER_HTML` now receives sample ids directly from `ch_reads` instead of a samplesheet csv; the run date is detected from `--merge_fastq_pass`/`--input` instead of the generated samplesheet path
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
 - Rebuilt the metro map with nf-metro, with the source in `docs/images/trana_metromap.mmd`, and moved seqtk downsampling before the second NanoPlot ([#161](https://github.com/genomic-medicine-sweden/TRANA/issues/161))
+- Pinned `GENERATE_YAML` to the eyrie-popup 0.3.0 release, for both the container and the conda environment
 
 ### Fixed
 
@@ -28,9 +30,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nonempty samplesheet primers take precedence independently over CLI arguments `--FW_primer` and `--RV_primer`. Blank or omitted columns fall back to the corresponding parameter; if neither value is set, that primer argument is omitted.
 - Pinned Java 17 in CI with `actions/setup-java` so nf-test no longer fails on runners that default to Java 25
 - Pinned nf-test to 0.9.5 in CI
+- Fixed `GENERATE_YAML` failing with the `docker` profile ([#152](https://github.com/genomic-medicine-sweden/TRANA/issues/152))
+- CI now runs the pipeline and nf-test with each job's own container profile instead of always using Singularity
+- Clarified that `--downsample_n_reads` is the number of reads to subsample to ([#119](https://github.com/genomic-medicine-sweden/TRANA/issues/119))
+- The default `--emu_db` now resolves relative to the pipeline directory instead of the launch directory
+- `GENERATE_YAML` now finds its conda environment file when the pipeline is launched from another directory
 
 ### Removed
 
+- Removed `GENERATE_MASTER_HTML`, its `*_master.html` run overview and the hidden `--master_template` parameter. Eyrie and the emuse reports cover what it linked to
 - Removed the `ch_samplesheet`/`ch_samplesheet_path` channel, since it was only used to feed `GENERATE_MASTER_HTML`
 - Removed the unused `MERGE_BARCODES`, `MERGE_BARCODES_SAMPLESHEET`, and `GENERATE_INPUT` modules and their helper scripts
 - Removed the unused nf-core `falco` and `porechop/porechop` modules
