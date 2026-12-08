@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Renamed `--db` to `--emu_db`. `--db` still works but is deprecated ([#163](https://github.com/genomic-medicine-sweden/TRANA/issues/163))
+- Deprecated `--master_template` and `--combine_counts`. Both are ignored with a warning: the master HTML report has been removed, and both the abundance and the count tables are always written ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample
 - Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
@@ -46,8 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- Removed the unused `--combine_counts` parameter, since both the abundance and the count tables are always written ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
-- Removed `GENERATE_MASTER_HTML`, its `*_master.html` run overview and the hidden `--master_template` parameter. Eyrie and the emuse reports cover what it linked to
+- Removed `GENERATE_MASTER_HTML` and its `*_master.html` run overview. Eyrie and the emuse reports cover what it linked to
 - Removed the `ch_samplesheet`/`ch_samplesheet_path` channel, since it was only used to feed `GENERATE_MASTER_HTML`
 - Removed the unused `MERGE_BARCODES`, `MERGE_BARCODES_SAMPLESHEET`, and `GENERATE_INPUT` modules and their helper scripts
 - Removed the unused nf-core `falco` and `porechop/porechop` modules
