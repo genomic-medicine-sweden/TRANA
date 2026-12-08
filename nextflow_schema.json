@@ -28,6 +28,11 @@
                     "format": "directory-path",
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
+                },
+                "master_template": {
+                    "type": "string",
+                    "description": "Deprecated and ignored: the master HTML report has been removed",
+                    "hidden": true
                 }
             }
         },
@@ -219,6 +224,11 @@
                     "type": "string",
                     "default": "family",
                     "description": "Taxonomic level which emu combine-output will make results for. Choose between species,genus,family,order,class,phylum,clade,superkingdom,subspecies,species subgroup,species group"
+                },
+                "combine_counts": {
+                    "type": "boolean",
+                    "description": "Deprecated and ignored: both the abundance and the count tables are always written",
+                    "hidden": true
                 },
                 "combine_split_tables": {
                     "type": "boolean",
