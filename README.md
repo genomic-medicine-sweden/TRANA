@@ -207,6 +207,31 @@ There are two types of sample sheets that can be used:
    `sample_sheet_merge.csv` in `examples` for a demonstration. An optional third
    column, `control_type`, can be set to `negative` for negative controls.
 
+## Porechop_ABI adapter trimming
+
+Use `--adapter_trimming` to trim adapters from Nanopore reads with Porechop_ABI.
+This is only needed if the reads were not trimmed during basecalling. By
+default, the Porechop adapter database is used, which includes the ONT 16S
+barcoding kit adapters. To change this:
+
+- `--custom_adapters <file>` adds your own adapters, e.g. for in-house kits.
+- `--discard_database` ignores the Porechop adapter database and only trims the
+  custom adapters.
+- `--adapter_threshold` sets the minimum percent identity for an adapter to be
+  trimmed (default 90).
+
+The custom adapter file has the adapter name on one line, followed by its start
+and end sequences (see `assets/test_assets/custom_adapters.txt`):
+
+```
+16S_barcode01
+ATCGCCTACCGTGACAAGAAAGTTGTCGGTGTCTTTGTG
+CACAAAGACACCGACAACTTTCTTGTCACGGTAGGCGAT
+```
+
+Use `--save_preprocessed_reads` to publish the trimmed reads to
+`<OUTDIR>/porechop_abi`.
+
 ## Useful env variables
 
 ```config

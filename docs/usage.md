@@ -110,6 +110,9 @@ Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximat
 | Parameter                                | Default | Purpose                                                                                              |
 | ---------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
 | `--adapter_trimming`                     | `false` | Enable ONT adapter trimming with Porechop_ABI.                                                       |
+| `--custom_adapters`                      |         | File of extra adapters for Porechop_ABI to trim.                                                     |
+| `--discard_database`                     | `false` | Only trim the custom adapters, ignoring the Porechop adapter database.                               |
+| `--adapter_threshold`                    | `90`    | Minimum percent identity for an adapter to be trimmed.                                               |
 | `--quality_filtering`                    | `true`  | Enable Filtlong length and quality filtering. Set to `false` to bypass filtering.                    |
 | `--longread_qc_qualityfilter_minlength`  | `1200`  | Minimum read length in bases.                                                                        |
 | `--longread_qc_qualityfilter_maxlength`  | `1800`  | Maximum read length in bases.                                                                        |

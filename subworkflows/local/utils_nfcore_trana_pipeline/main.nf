@@ -78,6 +78,10 @@ workflow PIPELINE_INITIALISATION {
         }
     }
 
+    if (params.adapter_trimming && params.discard_database && !params.custom_adapters) {
+        error("--discard_database requires --custom_adapters")
+    }
+
     //
     // Build the channel of reads to concatenate: one sample per barcode/barcode-samplesheet
     // entry, or one sample per group of samplesheet runs
