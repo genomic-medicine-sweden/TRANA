@@ -166,10 +166,15 @@
             "description": "Options for EMU",
             "default": "",
             "properties": {
+                "emu_db": {
+                    "type": "string",
+                    "description": "Path to the Emu database directory",
+                    "default": "assets/databases/emu_database/"
+                },
                 "db": {
                     "type": "string",
-                    "description": "Real path to the database used by emu",
-                    "default": "assets/databases/emu_database/"
+                    "description": "Deprecated: use --emu_db",
+                    "hidden": true
                 },
                 "seqtype": {
                     "type": "string",
@@ -225,7 +230,7 @@
                     "description": "Two output tables:abundances and taxonomy lineages"
                 }
             },
-            "required": ["db"]
+            "required": ["emu_db"]
         },
         "short_read_options": {
             "title": "short read options",
@@ -382,7 +387,7 @@
             "properties": {
                 "downsample_n_reads": {
                     "type": "integer",
-                    "description": "Subsample reads to this size"
+                    "description": "Number of reads to randomly subsample each sample to"
                 }
             }
         },
@@ -493,11 +498,6 @@
     "properties": {
         "fasta": {
             "type": "string",
-            "hidden": true
-        },
-        "master_template": {
-            "type": "string",
-            "default": "assets/master_template.html",
             "hidden": true
         },
         "igenomes_ignore": {

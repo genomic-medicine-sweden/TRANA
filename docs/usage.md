@@ -79,7 +79,7 @@ Run with your samplesheet, EMU database directory, and Krona taxonomy file:
 nextflow run genomic-medicine-sweden/TRANA \
   --input /data/samplesheet.csv \
   --outdir results_emu \
-  --db /data/emu_database \
+  --emu_db /data/emu_database \
   --krona_taxonomy_tab /data/krona/taxonomy.tab \
   --seqtype map-ont \
   -profile singularity
@@ -129,7 +129,7 @@ For short reads, set `--seqtype sr` and provide primers through `--FW_primer` an
 nextflow run main.nf \
   --input /data/shortread_samplesheet.csv \
   --outdir results_shortreads \
-  --db /data/emu_database \
+  --emu_db /data/emu_database \
   --seqtype sr \
   --FW_primer ACTCCTACGGGAGGCAGCAG \
   --RV_primer GGACTACHVGGGTWTCTAAT \
