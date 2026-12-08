@@ -78,8 +78,8 @@ workflow PIPELINE_INITIALISATION {
         }
     }
 
-    if (params.adapter_trimming && params.only_custom && !params.custom_adapters && !params.ab_initio) {
-        error("--only_custom requires --custom_adapters or --ab_initio")
+    if (params.adapter_trimming && params.discard_database && !params.custom_adapters) {
+        error("--discard_database requires --custom_adapters")
     }
 
     //

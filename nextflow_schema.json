@@ -318,7 +318,7 @@
         "porechop_abi_options": {
             "title": "porechop_abi options",
             "type": "object",
-            "description": "Adapter trimming of long reads with porechop_abi. Without custom adapters or ab initio inference, the default Porechop adapter database is used.",
+            "description": "Adapter trimming of long reads with porechop_abi, using the Porechop adapter database and any custom adapters.",
             "default": "",
             "properties": {
                 "adapter_trimming": {
@@ -331,20 +331,16 @@
                     "exists": true,
                     "description": "Path to a custom adapter file: one adapter name per line, followed by its start sequence and end sequence on the next two lines."
                 },
-                "ab_initio": {
-                    "type": "boolean",
-                    "description": "Infer adapters from the reads instead of only using the Porechop adapter database."
-                },
-                "adapter_cutoff": {
+                "adapter_threshold": {
                     "type": "number",
                     "description": "Minimum percent identity for an adapter set to be considered present and trimmed (0 to 100).",
                     "default": 90,
                     "minimum": 0,
                     "maximum": 100
                 },
-                "only_custom": {
+                "discard_database": {
                     "type": "boolean",
-                    "description": "Ignore the Porechop adapter database. Requires --custom_adapters or --ab_initio."
+                    "description": "Ignore the Porechop adapter database and only trim the custom adapters. Requires --custom_adapters."
                 }
             }
         },

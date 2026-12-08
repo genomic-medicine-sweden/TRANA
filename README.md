@@ -210,25 +210,23 @@ There are two types of sample sheets that can be used:
 ## Porechop_ABI adapter trimming
 
 Use `--adapter_trimming` to trim adapters from Nanopore reads with Porechop_ABI.
-By default, the Porechop adapter database is used. To change this:
+This is only needed if the reads were not trimmed during basecalling. By
+default, the Porechop adapter database is used, which includes the ONT 16S
+barcoding kit adapters. To change this:
 
-- `--custom_adapters <file>` adds your own adapters.
-- `--ab_initio` infers adapters from the reads.
-- `--only_custom` ignores the Porechop adapter database, and requires
-  `--custom_adapters` or `--ab_initio`.
-- `--adapter_cutoff` sets the minimum percent identity for an adapter to be
+- `--custom_adapters <file>` adds your own adapters, e.g. for in-house kits.
+- `--discard_database` ignores the Porechop adapter database and only trims the
+  custom adapters.
+- `--adapter_threshold` sets the minimum percent identity for an adapter to be
   trimmed (default 90).
 
 The custom adapter file has the adapter name on one line, followed by its start
-and end sequences (see `assets/test_assets/custom_barcodes.txt`):
+and end sequences (see `assets/test_assets/custom_adapters.txt`):
 
 ```
-name_of_custom_adapter01
-ATGTGTCGTATGCATGCATGCA
-ATGTGACACAGTGTCACAGTTG
-name_of_custom_adapter02
-GGGTTTTGTG
-GGGTTAGTGG
+16S_barcode01
+ATCGCCTACCGTGACAAGAAAGTTGTCGGTGTCTTTGTG
+CACAAAGACACCGACAACTTTCTTGTCACGGTAGGCGAT
 ```
 
 Use `--save_preprocessed_reads` to publish the trimmed reads to
