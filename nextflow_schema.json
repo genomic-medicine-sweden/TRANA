@@ -205,6 +205,11 @@
                     "type": "boolean",
                     "description": "Keep sam file"
                 },
+                "emuse_alignment_metrics": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Include alignment identity and coverage in the emuse reports"
+                },
                 "output_unclassified": {
                     "type": "boolean",
                     "default": true,

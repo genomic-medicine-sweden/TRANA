@@ -93,7 +93,7 @@ workflow PIPELINE_INITIALISATION {
         // map each barcode directory to the sample id given in the barcodes samplesheet
         Channel
             .fromPath(barcodes_samplesheet)
-            .splitCsv(header: ['barcode', 'sample_id'])
+            .splitCsv(header: ['barcode', 'sample_id', 'control_type'])
             .filter { row -> row.barcode != 'barcode' }
             .filter { row ->
                 if ( !file("${merge_fastq_pass}/${row.barcode}").exists() ) {
@@ -102,7 +102,7 @@ workflow PIPELINE_INITIALISATION {
                 }
                 return true
             }
-            .map { row -> [ [ id: row.sample_id, single_end: true ], file("${merge_fastq_pass}/${row.barcode}/*.fastq.gz") ] }
+            .map { row -> [ [ id: row.sample_id, single_end: true, control_type: validateControlType(row) ], file("${merge_fastq_pass}/${row.barcode}/*.fastq.gz") ] }
             .set { ch_cat_fastq_input }
 
     } else if ( !merge_fastq_pass && !barcodes_samplesheet && samplesheet ) {
@@ -187,6 +187,14 @@ workflow PIPELINE_COMPLETION {
 //
 // Validate channels from input samplesheet
 //
+def validateControlType(row) {
+    def control_type = row.control_type ?: ''
+    if (!(control_type in ['', 'negative'])) {
+        error("Please check barcodes samplesheet -> Control type must be 'negative', or empty for all other samples: ${row.sample_id}")
+    }
+    return control_type
+}
+
 def validateInputSamplesheet(input) {
     def (metas, fastqs) = input[1..2]
 
@@ -194,6 +202,11 @@ def validateInputSamplesheet(input) {
     def endedness_ok = metas.collect{ meta -> meta.single_end }.unique().size == 1
     if (!endedness_ok) {
         error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
+    }
+
+    def control_types = metas.collect{ meta -> meta.control_type ?: '' }.unique()
+    if (control_types.size() != 1) {
+        error("Please check input samplesheet -> Multiple runs of a sample must have the same control type: ${metas[0].id}")
     }
 
     // Flatten fastqs from all runs so CAT_FASTQ can merge them per sample

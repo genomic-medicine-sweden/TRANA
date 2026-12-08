@@ -2,11 +2,11 @@
 
 ## Introduction
 
-This Nextflow pipeline utilizes FastQC, Porechop_ABI, Filtlong, and EMU for taxonomic profiling of 16S rRNA gene sequences. Built with Nextflow, it ensures portability and reproducibility across different computational infrastructures. FastQC performs quality control, Porechop_ABI trims adapters, Filtlong filters reads by length and quality, and EMU assigns taxonomic classifications. The pipeline enables microbial community analysis, offering insights into the diversity in samples.
+TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, and MultiQC summarises quality-control results.
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with a header row. The first three columns are `sample`, `fastq_1`, and `fastq_2`; set the optional fourth column `control_type` to mark negative controls. Existing three-column samplesheets remain valid.
 
 ```bash
 --input '[path to samplesheet file]'
@@ -23,7 +23,9 @@ CONTROL_REP1,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
 
 ### Full samplesheet
 
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
+The pipeline detects whether a sample is single- or paired-end from the presence of `fastq_2`. Leave `fastq_2` empty for single-end reads, including Nanopore reads. Use the column names shown below. Sample names and file paths must not contain spaces.
+
+Set `--seqtype` for the entire run: use separate runs for Nanopore and short-read data. Single- and paired-end short-read samples can share a samplesheet when running with `--seqtype sr`.
 
 A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
 
@@ -38,50 +40,124 @@ TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
 TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
 ```
 
-| Column    | Description                                                                                                                                                                            |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`  | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`). |
-| `fastq_1` | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
-| `fastq_2` | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
+| Column         | Description                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`       | Custom sample name without spaces. Use the same name for multiple sequencing libraries/runs from the same sample.                                    |
+| `fastq_1`      | Path to single-end reads or the first file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`.                          |
+| `fastq_2`      | Path to the second file of paired-end reads. Must be gzipped with the extension `.fastq.gz` or `.fq.gz`. Leave empty for single-end reads.           |
+| `control_type` | Optional fourth column. Set to `negative` for negative controls and leave empty for all other samples.                                               |
+| `FW_primer`    | Optional forward primer, mapped to `meta.fw_primer`. A nonempty value overrides `--FW_primer`; a blank or omitted column uses the parameter instead. |
+| `RV_primer`    | Optional reverse primer, mapped to `meta.rv_primer`. A nonempty value overrides `--RV_primer`; a blank or omitted column uses the parameter instead. |
 
-An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+An [example samplesheet](../assets/examples/samplesheet_medium.csv) has been provided with the pipeline.
+
+### Negative controls
+
+Set `control_type` to `negative` for each negative control and leave it empty for all other samples, including positive controls. Each samplesheet must contain a single sequencing run, since every other sample is compared against all negative controls in the samplesheet. If multiple fastq files are present for the same sample (multiple rows), the `control_type` has to be the same on each of the rows. Samplesheets without the column are still accepted.
+
+```csv
+sample,fastq_1,fastq_2,control_type
+SAMPLE_01,/data/sample_01.fastq.gz,,
+SAMPLE_02,/data/sample_02.fastq.gz,,
+NEG_01,/data/neg_01.fastq.gz,,negative
+NEG_02,/data/neg_02.fastq.gz,,negative
+```
+
+When using `--merge_fastq_pass`, add `control_type` as the third column of the `--barcodes_samplesheet` file. Without a barcodes samplesheet, no samples are treated as negative controls.
+
+### emuse reports
+
+An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
+
+Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
 
 ## Running the pipeline
 
-The typical command for running the pipeline is as follows:
+Run with your samplesheet, EMU database directory, and Krona taxonomy file:
 
 ```bash
-nextflow run main.nf --input assets/samplesheet_medium.csv \
+nextflow run genomic-medicine-sweden/TRANA \
+  --input /data/samplesheet.csv \
   --outdir results_emu \
-  --emu_db /aux/db/workdir_fwa010/emu_pipe_project/trana/assets/databases/emu_database/ \
+  --emu_db /data/emu_database \
+  --krona_taxonomy_tab /data/krona/taxonomy.tab \
   --seqtype map-ont \
-  -profile singularity,test
+  -profile singularity
 ```
 
-(Note that `map-ont` can be replaced with `lr:hq` for high accuracy ONT
-reads with error levels at or below ~1%, resulting in faster execution of the
-minimap2 alignment. See [this blog post](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/)
-or and [these release notes](https://github.com/lh3/minimap2/releases/tag/v2.27)
-for some more info).
+The EMU database directory must contain `species_taxid.fasta` and `taxonomy.tsv`. Use `--run_krona false` if Krona plots are not needed; in that case, omit `--krona_taxonomy_tab`.
 
-This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
+This command uses the `singularity` profile. Replace it with `docker` to run with Docker. Do not add the `test` profile to a production run, since it supplies test inputs and a test database.
+
+To run the bundled test configuration from a local checkout:
+
+```bash
+nextflow run main.nf -profile test,docker --outdir results_test
+```
+
+### Sequencing type
+
+| `--seqtype` | Input                             | Processing                                                                                 |
+| ----------- | --------------------------------- | ------------------------------------------------------------------------------------------ |
+| `map-ont`   | Nanopore reads (default)          | Optional adapter trimming, Filtlong filtering, and EMU with the minimap2 `map-ont` preset. |
+| `lr:hq`     | High-accuracy Nanopore reads      | The same preprocessing as `map-ont`, with the minimap2 `lr:hq` preset.                     |
+| `sr`        | Single- or paired-end short reads | Cutadapt primer trimming and EMU with the minimap2 `sr` preset.                            |
+
+Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximately 1%. See [this preset comparison](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/) and the [minimap2 release notes](https://github.com/lh3/minimap2/releases/tag/v2.27). Other values, including `map-pb`, are not currently accepted by the workflow.
+
+### Long-read preprocessing
+
+| Parameter                                | Default | Purpose                                                                                              |
+| ---------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| `--adapter_trimming`                     | `false` | Enable ONT adapter trimming with Porechop_ABI.                                                       |
+| `--quality_filtering`                    | `true`  | Enable Filtlong length and quality filtering. Set to `false` to bypass filtering.                    |
+| `--longread_qc_qualityfilter_minlength`  | `1200`  | Minimum read length in bases.                                                                        |
+| `--longread_qc_qualityfilter_maxlength`  | `1800`  | Maximum read length in bases.                                                                        |
+| `--longread_qc_qualityfilter_min_mean_q` | `94`    | Filtlong minimum mean quality threshold, expressed as percentage identity rather than a Phred score. |
+| `--save_preprocessed_reads`              | `false` | Publish preprocessed reads.                                                                          |
+
+Use `--downsample_n_reads N` to subsample after preprocessing for either long or short reads. Set `--save_downsampled_reads true` to publish the subsampled reads.
+
+### Short-read primer trimming
+
+For short reads, set `--seqtype sr` and provide primers through `--FW_primer` and `--RV_primer`, or through the corresponding samplesheet columns. Nonempty samplesheet values override the parameter for that sample; blank values fall back to the parameter.
+
+```bash
+nextflow run main.nf \
+  --input /data/shortread_samplesheet.csv \
+  --outdir results_shortreads \
+  --emu_db /data/emu_database \
+  --seqtype sr \
+  --FW_primer ACTCCTACGGGAGGCAGCAG \
+  --RV_primer GGACTACHVGGGTWTCTAAT \
+  --run_krona false \
+  -profile docker
+```
+
+Replace these example primers with those used for your assay. For already primer-trimmed reads, use `--skip_cutadapt true`. Cutadapt defaults to a minimum overlap of 3 bases (`--cutadapt_min_overlap`) and a maximum error rate of 0.1 (`--cutadapt_max_error_rate`). Use `--retain_untrimmed true` to retain reads without primer matches, and `--save_intermediates true` to publish trimmed reads.
+
+### Results and working files
+
+See the [output documentation](output.md) for the reports and abundance tables produced by the pipeline.
 
 Note that the pipeline will create the following files in your working directory:
 
 ```bash
 work                # Directory containing the nextflow working files
 <OUTDIR>            # Finished results in specified location (defined with --outdir)
-.nextflow_log       # Log file from Nextflow
+.nextflow.log       # Log file from Nextflow
 # Other nextflow hidden files, eg. history of pipeline runs and old logs.
 ```
 
 ### Updating the pipeline
 
-When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
+When running `nextflow run genomic-medicine-sweden/TRANA`, Nextflow downloads and caches the pipeline from GitHub. Update that cached copy with:
 
 ```bash
 nextflow pull genomic-medicine-sweden/TRANA
 ```
+
+This does not update a local checkout used with `nextflow run main.nf`; update that checkout separately with Git. For reproducible runs from GitHub, select a release or commit with `-r <revision>`.
 
 ## Core Nextflow arguments
 
@@ -128,8 +204,7 @@ Specify the path to a specific config file (this is a core Nextflow command).
 
 #### memory issues
 
-If you get problems with the memory, you can try to tweak this:
-Increase the amount of CPUs, memory, and time for the whole pipeline. Therefor you can try to increase the resource for the parameters `--max_cpus`, `--max_memory`, and `--max_time`.
+If a process runs out of memory, provide a custom configuration with `-c` and adjust that process's resource request as shown below. Check any `process.resourceLimits` settings in your selected profiles or site configuration, since they can cap CPU, memory, and time requests.
 
 #### Advanced option on process level
 

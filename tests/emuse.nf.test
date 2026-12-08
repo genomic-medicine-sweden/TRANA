@@ -1,0 +1,25 @@
+nextflow_pipeline {
+    name "Test emuse reports with a negative control"
+    script "main.nf"
+
+    test("Should make emuse reports for samples and negative controls") {
+        when {
+            params {
+                emu_db = "$projectDir/assets/databases/emu_database"
+                seqtype = "map-ont"
+                quality_filtering = true
+                longread_qc_qualityfilter_minlength = 1200
+                longread_qc_qualityfilter_maxlength = 1800
+                merge_fastq_pass = "$projectDir/assets/test_assets/ci"
+                barcodes_samplesheet = "$projectDir/assets/test_assets/barcodes_negative_control.csv"
+                pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"
+                outdir = outputDir
+            }
+        }
+        then {
+            assert workflow.success
+            assert path("${params.outdir}/emuse/SAMPLE_01_emuse_report.html").text.contains("NEG_01")
+            assert path("${params.outdir}/emuse/NEG_01_emuse_report.html").exists()
+        }
+    }
+}
