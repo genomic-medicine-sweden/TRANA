@@ -1,0 +1,40 @@
+nextflow_pipeline {
+    name "Test main pipeline with porechop_abi adapter trimming"
+    script "main.nf"
+
+    test("Should trim the custom adapters without the Porechop adapter database") {
+        when {
+            params {
+                db = "$projectDir/assets/databases/emu_database"
+                seqtype = "map-ont"
+                longread_qc_qualityfilter_minlength = 1200
+                longread_qc_qualityfilter_maxlength = 1800
+                merge_fastq_pass = "$projectDir/assets/test_assets/ci"
+                pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"
+                outdir = "$outputDir"
+                adapter_trimming        = true
+                quality_filtering       = true
+                save_preprocessed_reads = true
+                custom_adapters         = "$projectDir/assets/test_assets/custom_adapters.txt"
+                discard_database        = true
+                adapter_threshold       = 90
+            }
+        }
+        then {
+            assert workflow.success
+            assert path("${params.outdir}/results/barcode01_filtered.fastq_rel-abundance.tsv").exists()
+            assert path("${params.outdir}/results/barcode02_filtered.fastq_rel-abundance.tsv").exists()
+            assert path("${params.outdir}/porechop_abi/barcode01.porechop_abi.fastq.gz").exists()
+            assert path("${params.outdir}/porechop_abi/barcode02.porechop_abi.fastq.gz").exists()
+
+            ['barcode01', 'barcode02'].each { sample ->
+                def porechop_log = path("${params.outdir}/porechop_abi/${sample}.porechop_abi.log").text.replaceAll(/\u001B\[[0-9;]*m/, '')
+                def trimmed = porechop_log =~ /([\d,]+) \/ [\d,]+ reads had adapters trimmed from their start/
+                assert trimmed.find()
+                assert trimmed.group(1).replace(',', '').toInteger() > 0
+                assert porechop_log.contains('16S_barcode01_Top')
+                assert !porechop_log.contains('SQK-NSK007')
+            }
+        }
+    }
+}

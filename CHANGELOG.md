@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added samplesheet validation requiring the same control type across all rows of a sample.
 - Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, including negative controls. Every other sample is compared against all negative controls in the samplesheet.
 - Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
+- Added porechop_abi options `--custom_adapters`, `--discard_database` and `--adapter_threshold`
+- `--save_preprocessed_reads` now also publishes the porechop_abi trimmed reads ([#17](https://github.com/genomic-medicine-sweden/TRANA/issues/17))
 - Added a timestamped copy of `software_versions.yml` to `pipeline_info`, alongside the existing file ([#142](https://github.com/genomic-medicine-sweden/TRANA/issues/142))
 
 ### Changed
