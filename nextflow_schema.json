@@ -282,7 +282,7 @@
                 },
                 "barcodes_samplesheet": {
                     "type": "string",
-                    "description": "Path to barcode samplesheet. Tab separated samplesheet where column1 hold the barcode directory e.g., barcode01, and column2 holds the sample id. Headers: barcode sample_id.  Flag is used in combination with \"merge_fastq_pass\".  With this flag , the results files are named after sample id and not barcode directory."
+                    "description": "Path to a comma-separated barcode samplesheet. Column 1 holds the barcode directory, e.g. barcode01, column 2 the sample id and the optional column 3 the control type. Headers: barcode,sample_id,control_type. Used together with \"--merge_fastq_pass\" to name results after the sample id instead of the barcode directory."
                 },
                 "quality_filtering": {
                     "type": "boolean",

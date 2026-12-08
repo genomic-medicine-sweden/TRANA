@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Clarified that `--downsample_n_reads` is the number of reads to subsample to ([#119](https://github.com/genomic-medicine-sweden/TRANA/issues/119))
 - The default `--emu_db` now resolves relative to the pipeline directory instead of the launch directory
 - `GENERATE_YAML` now finds its conda environment file when the pipeline is launched from another directory
+- The Emu database and Krona taxonomy paths are now checked at start-up, since `file()` was given `checkExists` instead of `checkIfExists`
+- Rewrote `docs/output.md` to cover every output directory, and documented barcode directory input and the EMU and reporting options in `docs/usage.md` ([#164](https://github.com/genomic-medicine-sweden/TRANA/issues/164))
 
 ### Removed
 

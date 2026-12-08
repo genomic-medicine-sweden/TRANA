@@ -2,7 +2,7 @@
 
 ## Introduction
 
-TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, and MultiQC summarises quality-control results.
+TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, Krona and emuse report the results, and MultiQC summarises quality-control results.
 
 ## Samplesheet input
 
@@ -65,6 +65,23 @@ NEG_02,/data/neg_02.fastq.gz,,negative
 
 When using `--merge_fastq_pass`, add `control_type` as the third column of the `--barcodes_samplesheet` file. Without a barcodes samplesheet, no samples are treated as negative controls.
 
+### Nanopore barcode directories
+
+Instead of `--input`, point `--merge_fastq_pass` at a MinKNOW `fastq_pass` directory. The fastq files in each `barcode*` directory are concatenated into one sample, named after the barcode directory:
+
+```bash
+--merge_fastq_pass /data/run/fastq_pass
+```
+
+To use your own sample names, add `--barcodes_samplesheet` with a comma-separated file that maps barcode directories to sample names. Only the barcodes listed are analysed. The header row and the `control_type` column are optional:
+
+```csv
+barcode,sample_id,control_type
+barcode01,SAMPLE_01,
+barcode02,SAMPLE_02,
+barcode12,NEG_01,negative
+```
+
 ### emuse reports
 
 An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
@@ -117,7 +134,7 @@ Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximat
 | `--longread_qc_qualityfilter_minlength`  | `1200`  | Minimum read length in bases.                                                                        |
 | `--longread_qc_qualityfilter_maxlength`  | `1800`  | Maximum read length in bases.                                                                        |
 | `--longread_qc_qualityfilter_min_mean_q` | `94`    | Filtlong minimum mean quality threshold, expressed as percentage identity rather than a Phred score. |
-| `--save_preprocessed_reads`              | `false` | Publish preprocessed reads.                                                                          |
+| `--save_preprocessed_reads`              | `false` | Publish the Porechop_ABI and Filtlong reads.                                                         |
 
 Use `--downsample_n_reads N` to subsample after preprocessing for either long or short reads. Set `--save_downsampled_reads true` to publish the subsampled reads.
 
@@ -138,6 +155,22 @@ nextflow run main.nf \
 ```
 
 Replace these example primers with those used for your assay. For already primer-trimmed reads, use `--skip_cutadapt true`. Cutadapt defaults to a minimum overlap of 3 bases (`--cutadapt_min_overlap`) and a maximum error rate of 0.1 (`--cutadapt_max_error_rate`). Use `--retain_untrimmed true` to retain reads without primer matches, and `--save_intermediates true` to publish trimmed reads.
+
+### EMU and reporting options
+
+| Parameter                  | Default  | Purpose                                                                                                      |
+| -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `--min_abundance`          | `0.0001` | Minimum relative abundance for a taxon to be reported.                                                       |
+| `--minimap_max_alignments` | `50`     | Maximum number of minimap2 alignments per read.                                                              |
+| `--keep_read_assignments`  | `true`   | Write the likelihood of each read belonging to each taxon. Needed for the heatmap and emuse reports.         |
+| `--keep_files`             | `false`  | Publish the minimap2 alignments as SAM files.                                                                |
+| `--combine_levels`         | `family` | Taxonomic rank of the tables combining all samples.                                                          |
+| `--combine_split_tables`   | `false`  | Write the abundances and lineages of the combined tables to separate files.                                  |
+| `--make_heatmap`           | `true`   | Make a read assignment heatmap for each sample.                                                              |
+| `--run_krona`              | `true`   | Make a Krona plot for each sample.                                                                           |
+| `--phyloseq`               | `false`  | Make a phyloseq object of all samples. Needs at least two samples.                                           |
+| `--ctrl_1`, `--ctrl_2`     |          | Sample names of up to two controls to plot each sample against. `--ctrl_2` can only be used with `--ctrl_1`. |
+| `--save_merged_reads`      | `true`   | Publish the concatenated input reads of each sample.                                                         |
 
 ### Results and working files
 

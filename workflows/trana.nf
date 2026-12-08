@@ -148,14 +148,14 @@ workflow TRANA {
     // MODULE: run EMU abundance calculation
     EMU_ABUNDANCE(
         ch_processed_optionally_sampled_reads,
-        file(emu_db, checkExists: true)
+        file(emu_db, checkIfExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
     if (params.run_krona) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(
             EMU_ABUNDANCE.out.report,
-            file(params.krona_taxonomy_tab, checkExists: true)
+            file(params.krona_taxonomy_tab, checkIfExists: true)
         )
         ch_versions = ch_versions.mix(KRONA_KTIMPORTTAXONOMY.out.versions.first())
     }
@@ -164,7 +164,7 @@ workflow TRANA {
     if (params.make_heatmap) {
         TRANSLATE_TAXIDS(
             EMU_ABUNDANCE.out.assignment_report,
-            file(emu_db, checkExists: true)
+            file(emu_db, checkIfExists: true)
         )
         ch_versions = ch_versions.mix(TRANSLATE_TAXIDS.out.versions)
 
