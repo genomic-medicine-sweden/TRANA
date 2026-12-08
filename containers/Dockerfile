@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-COPY bin/generate_master_html.py bin/requirements*.txt .
+COPY bin/requirements*.txt .
 
 # install dependancies
 RUN pip install --no-cache-dir -r requirements.txt

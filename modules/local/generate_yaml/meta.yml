@@ -19,7 +19,7 @@ input:
       description: |
         Groovy Map containing sample information
         e.g. [ id:'test', single_end:false ]
-  - str:
+  - input_dir:
       type: directory
       description: |
         Trana `params.outdir` path containing TRANA's output directories such as `fastqc/`, `filtlong/`, `krona/`, `multiqc/`, `nanoplot_processed/`, `nanoplot_unprocessed/`, `pipeline_info/`, `results/`.

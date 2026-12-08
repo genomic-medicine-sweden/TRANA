@@ -5,7 +5,7 @@ nextflow_pipeline {
     test("Should make emuse reports for samples and negative controls") {
         when {
             params {
-                db = "$projectDir/assets/databases/emu_database"
+                emu_db = "$projectDir/assets/databases/emu_database"
                 seqtype = "map-ont"
                 quality_filtering = true
                 longread_qc_qualityfilter_minlength = 1200

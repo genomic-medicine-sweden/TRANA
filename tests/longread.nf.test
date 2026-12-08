@@ -8,7 +8,7 @@ nextflow_pipeline {
         test("Should run pipeline with test profile (seqtype: ${st})") {
             when {
                 params {
-                    db = "$projectDir/assets/databases/emu_database"
+                    emu_db = "$projectDir/assets/databases/emu_database"
                     seqtype = st
                     quality_filtering = true
                     longread_qc_qualityfilter_minlength = 1200

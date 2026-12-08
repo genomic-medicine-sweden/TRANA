@@ -9,7 +9,6 @@ include { softwareVersionsToYAML                 } from '../subworkflows/nf-core
 include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
-include { GENERATE_MASTER_HTML                   } from '../modules/local/generate_master_html/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
@@ -42,6 +41,11 @@ workflow TRANA {
     outdir
 
     main:
+
+    if (params.db) {
+        log.warn("--db is deprecated and will be removed in a future release, use --emu_db instead")
+    }
+    def emu_db = params.db ?: params.emu_db
 
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
@@ -141,7 +145,7 @@ workflow TRANA {
     // MODULE: run EMU abundance calculation
     EMU_ABUNDANCE(
         ch_processed_optionally_sampled_reads,
-        file(params.db, checkExists: true)
+        file(emu_db, checkExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
     if (params.run_krona) {
@@ -157,7 +161,7 @@ workflow TRANA {
     if (params.make_heatmap) {
         TRANSLATE_TAXIDS(
             EMU_ABUNDANCE.out.assignment_report,
-            file(params.db, checkExists: true)
+            file(emu_db, checkExists: true)
         )
         ch_versions = ch_versions.mix(TRANSLATE_TAXIDS.out.versions)
 
@@ -238,26 +242,9 @@ workflow TRANA {
     )
     multiqc_report = MULTIQC.out.report.toList()
 
-    // MODULE: Generate master.html from reports
-
-    ch_reads
-        .map {
-            meta, reads -> meta
-        }
-        .first()
-        .set { ch_meta }
-    ch_reads
-        .map {
-            meta, reads -> meta.id
-        }
-        .collect()
-        .set { ch_sample_ids }
-    GENERATE_MASTER_HTML(ch_meta, ch_sample_ids)
-    ch_versions = ch_versions.mix(GENERATE_MASTER_HTML.out.versions)
-
     ASSIGNMENT_HEATMAP.out.assignment_heatmap // Use last process so that GENERATE_YAML runs after everything is finished running
         .map {
-            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath().toString() ]
+            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath() ]
         }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
@@ -300,7 +287,6 @@ workflow TRANA {
     }
 
     emit:
-    master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
     emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
