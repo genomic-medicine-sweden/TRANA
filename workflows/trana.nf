@@ -11,6 +11,8 @@ include { methodsDescriptionText                 } from '../subworkflows/local/u
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
+include { KRONA_KTIMPORTTEXT                     } from '../modules/nf-core/krona/ktimporttext/main.nf'
+include { REORDER_FOR_KRONA                      } from '../modules/local/reorder_for_krona/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
 include { MULTIQC                                } from '../modules/nf-core/multiqc/main.nf'
 include { FASTQC                                 } from '../modules/nf-core/fastqc/main.nf'
@@ -151,13 +153,23 @@ workflow TRANA {
         file(emu_db, checkExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
-    if (params.run_krona) {
+    if (params.run_krona && !params.its) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(
             EMU_ABUNDANCE.out.report,
             file(params.krona_taxonomy_tab, checkExists: true)
         )
         ch_versions = ch_versions.mix(KRONA_KTIMPORTTAXONOMY.out.versions.first())
+    }
+    if (params.run_krona && params.its) {
+        // MODULE: Run krona plot with text input
+        REORDER_FOR_KRONA(
+            EMU_ABUNDANCE.out.report
+        )
+        KRONA_KTIMPORTTEXT(
+            REORDER_FOR_KRONA.out.reordered
+        )
+        ch_versions = ch_versions.mix(KRONA_KTIMPORTTEXT.out.versions.first())
     }
 
     // MODULE: run translate_taxids
@@ -253,6 +265,7 @@ workflow TRANA {
     GENERATE_YAML(generate_yaml_input)
 
     // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    ch_emuse_config = channel.value(params.emuse_config ? file(params.emuse_config, checkIfExists: true) : [])
     ch_emuse_html = channel.empty()
     if (
         params.keep_read_assignments
@@ -283,7 +296,8 @@ workflow TRANA {
         EMUSE(
             ch_emuse_input,
             MULTIQC.out.data.first(),
-            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first(),
+            ch_emuse_config
         )
         ch_emuse_html = EMUSE.out.html
         ch_versions = ch_versions.mix(EMUSE.out.versions.first())

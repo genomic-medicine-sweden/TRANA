@@ -210,6 +210,12 @@
                     "default": false,
                     "description": "Include alignment identity and coverage in the emuse reports"
                 },
+                "emuse_config": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to a custom emuse config file in TOML format. If not specified, the bundled config in emuse will be used."
+                },
                 "output_unclassified": {
                     "type": "boolean",
                     "default": true,
@@ -364,6 +370,11 @@
                     "type": "string",
                     "default": "assets/databases/krona/taxonomy/taxonomy.tab",
                     "description": "Path to the taxonomy.tab used by Krona"
+                },
+                "its": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "If true, Krona will be generated using ktimporttext instead of ktimporttaxonomy."
                 }
             }
         },
