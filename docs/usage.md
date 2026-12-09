@@ -2,7 +2,7 @@
 
 ## Introduction
 
-TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, and MultiQC summarises quality-control results.
+TRANA is a Nextflow pipeline for taxonomic profiling of 16S and ITS rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, and MultiQC summarises quality-control results.
 
 ## Samplesheet input
 
@@ -69,7 +69,7 @@ When using `--merge_fastq_pass`, add `control_type` as the third column of the `
 
 An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
 
-Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
+Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage. Use `--emuse_config` to supply a custom config with specific spike-in species to the report generation, see the [emuse documentation](https://github.com/kclinmicro/emuse) for the configuration format.
 
 ## Running the pipeline
 
@@ -104,6 +104,44 @@ nextflow run main.nf -profile test,docker --outdir results_test
 | `sr`        | Single- or paired-end short reads | Cutadapt primer trimming and EMU with the minimap2 `sr` preset.                            |
 
 Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximately 1%. See [this preset comparison](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/) and the [minimap2 release notes](https://github.com/lh3/minimap2/releases/tag/v2.27). Other values, including `map-pb`, are not currently accepted by the workflow.
+
+### ITS analysis
+TRANA supports ITS rRNA gene analysis using the UNITE database prepared for EMU. Enable ITS analysis with `--its`. For Oxford Nanopore reads, the recommended length range is 300–900 bp.
+
+Alternatively, use the `its` profile, which provides the ITS-specific settings.
+
+Run with explicit ITS settings:
+
+```bash
+nextflow run genomic-medicine-sweden/TRANA \
+    --input /data/samplesheet.csv \
+    --outdir results_its \
+    --emu_db /data/unite_database \
+    --seqtype map-ont \
+    --its \
+    --emuse_config /data/emuse_config.toml \
+    --longread_qc_qualityfilter_minlength 300 \
+    --longread_qc_qualityfilter_maxlength 900 \
+    -profile singularity
+```
+
+Run using the ITS profile:
+
+```bash
+nextflow run genomic-medicine-sweden/TRANA \
+    --input /data/samplesheet.csv \
+    --outdir results_its \
+    --emu_db /data/unite_database \
+    --seqtype map-ont \
+    --emuse_config /data/emuse_config.toml \
+    -profile singularity,its
+```
+
+The ITS profile provides the recommended length settings, includes quality filtering and enables ITS analysis.
+
+The UNITE database must be prepared for EMU and contain `species_taxid.fasta` and `taxonomy.tsv`. See the Databases section for information about the bundled database.
+
+Emuse reports are by default used with a bundled configuration file defining 16S-specific spike-in species. Supply a custom configuration file to define ITS-specific spike-in species, using `--emuse_config`.
 
 ### Long-read preprocessing
 
@@ -182,6 +220,8 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 - `test`
   - A profile with a complete configuration for automated testing
   - Includes links to test data so needs no other parameters
+- `its`
+  - A profile with parameter configuration for ITS analysis
 - `docker`
   - A generic configuration profile to be used with [Docker](https://docker.com/)
 - `singularity`
