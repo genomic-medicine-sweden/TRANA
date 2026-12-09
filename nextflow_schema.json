@@ -210,6 +210,12 @@
                     "default": false,
                     "description": "Include alignment identity and coverage in the emuse reports"
                 },
+                "emuse_config": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to a custom emuse config file in TOML format. If not specified, the bundled config in emuse will be used."
+                },
                 "output_unclassified": {
                     "type": "boolean",
                     "default": true,

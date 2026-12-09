@@ -265,6 +265,7 @@ workflow TRANA {
     GENERATE_YAML(generate_yaml_input)
 
     // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    ch_emuse_config = channel.value(params.emuse_config ? file(params.emuse_config, checkIfExists: true) : [])
     ch_emuse_html = channel.empty()
     if (
         params.keep_read_assignments
@@ -295,7 +296,8 @@ workflow TRANA {
         EMUSE(
             ch_emuse_input,
             MULTIQC.out.data.first(),
-            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first(),
+            ch_emuse_config
         )
         ch_emuse_html = EMUSE.out.html
         ch_versions = ch_versions.mix(EMUSE.out.versions.first())
