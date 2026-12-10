@@ -158,7 +158,7 @@ nextflow run genomic-medicine-sweden/TRANA \
 
 The ITS profile provides the recommended length settings, includes quality filtering and enables ITS analysis.
 
-The UNITE database must be prepared for EMU and contain `species_taxid.fasta` and `taxonomy.tsv`. See the Databases section for information about the bundled database.
+The UNITE database must be prepared for EMU and contain `species_taxid.fasta` and `taxonomy.tsv`. See the [Databases section](../README.md#databases) for information about the bundled database.
 
 Emuse reports are by default used with a bundled configuration file defining 16S-specific spike-in species, and includes 16S Emuse report as a title. Supply a custom configuration file to define ITS-specific spike-in species, using `--emuse_config`, and change the title to specify ITS with `--emuse_analysis_type "its"`
 
