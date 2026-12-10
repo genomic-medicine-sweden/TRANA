@@ -9,8 +9,12 @@ process REORDER_FOR_KRONA {
 
     script:
     """
-    awk 'BEGIN{FS=OFS="\\t"} {print \$10,\$9,\$8,\$7,\$6,\$5,\$4,\$3}' \
-    ${abundance_file} \
-    > ${meta.id}-reordered.tsv
+    awk 'BEGIN{FS=OFS="\\t"}
+    NR==1 {
+        for (i=1; i<=NF; i++) col[\$i]=i
+    }
+    {
+        print \$(col["estimated counts"]), \$(col["superkingdom"]), \$(col["phylum"]), \$(col["class"]), \$(col["order"]), \$(col["family"]), \$(col["genus"]), \$(col["species"])
+    }' ${abundance_file} > ${meta.id}-reordered.tsv
     """
 }
