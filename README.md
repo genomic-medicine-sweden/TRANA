@@ -237,10 +237,12 @@ Use `--save_preprocessed_reads` to publish the trimmed reads to
 
 The pipeline has been extended to support analysis of ITS rRNA reads.
 
-To analyse ITS, run with the param `--its` and preferably use minimum length 300
-bp and maximum length 900 bp. Alternatively, use the ITS profile, with these
-settings predefined. To define ITS specific spike-in species for the emuse
-report, supply a custom emuse config with `--emuse_config`.
+To analyse ITS, run with the param `--krona_ktimporttext` and preferably use
+minimum length 300 bp and maximum length 900 bp. To render an emuse report
+explicitly stating ITS, set `--emuse_analysis_type = "its"` Alternatively,
+use the ITS profile, with these settings predefined. To define ITS specific
+spike-in species for the emuse report, supply a custom emuse config with
+`--emuse_config`.
 
 Run without barcode sample sheet and without ITS profile:
 
@@ -254,7 +256,8 @@ nextflow run main.nf \
   --longread_qc_qualityfilter_minlength 300 \
   --longread_qc_qualityfilter_maxlength 900 \
   --merge_fastq_pass /absolute/path/trana/fastq_pass/ \
-  --its \
+  --krona_ktimporttext \
+  --emuse_analysis_type "its" \
   --emuse_config /absolute/path/emuse_config.toml
 ```
 

@@ -215,6 +215,11 @@
                     "default": false,
                     "description": "Include alignment identity and coverage in the emuse reports"
                 },
+                "emuse_analysis_type": {
+                    "type": "string",
+                    "default": "16s",
+                    "description": "Analysis type for emuse. Default is '16s'. Use 'its' for ITS analysis."
+                },
                 "emuse_config": {
                     "type": "string",
                     "format": "file-path",
@@ -376,7 +381,7 @@
                     "default": "assets/databases/krona/taxonomy/taxonomy.tab",
                     "description": "Path to the taxonomy.tab used by Krona"
                 },
-                "its": {
+                "krona_ktimporttext": {
                     "type": "boolean",
                     "default": false,
                     "description": "If true, Krona will be generated using ktimporttext instead of ktimporttaxonomy."

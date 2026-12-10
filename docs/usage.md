@@ -86,7 +86,7 @@ barcode12,NEG_01,negative
 
 An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
 
-Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage. Use `--emuse_config` to supply a custom config with specific spike-in species to the report generation, see the [emuse documentation](https://github.com/kclinmicro/emuse) for the configuration format.
+Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage. Use `--emuse_analysis_type "its"` to specify ITS in the report. Use `--emuse_config` to supply a custom config with specific spike-in species to the report generation, see the [emuse documentation](https://github.com/kclinmicro/emuse) for the configuration format.
 
 ## Running the pipeline
 
@@ -124,7 +124,7 @@ nextflow run main.nf -profile test,docker --outdir results_test
 Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximately 1%. See [this preset comparison](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/) and the [minimap2 release notes](https://github.com/lh3/minimap2/releases/tag/v2.27). Other values, including `map-pb`, are not currently accepted by the workflow.
 
 ### ITS analysis
-TRANA supports ITS rRNA gene analysis using the UNITE database prepared for EMU. Enable ITS analysis with `--its`. For Oxford Nanopore reads, the recommended length range is 300–900 bp.
+TRANA supports ITS rRNA gene analysis using the UNITE database prepared for EMU. Enable ITS analysis with `--krona_ktimporttext` and supply an ITS-specific database with `--emu_db`. For Oxford Nanopore reads, the recommended length range is 300–900 bp.
 
 Alternatively, use the `its` profile, which provides the ITS-specific settings.
 
@@ -136,7 +136,8 @@ nextflow run genomic-medicine-sweden/TRANA \
     --outdir results_its \
     --emu_db /data/unite_database \
     --seqtype map-ont \
-    --its \
+    --krona_ktimporttext \
+    --emuse_analysis_type "its" \
     --emuse_config /data/emuse_config.toml \
     --longread_qc_qualityfilter_minlength 300 \
     --longread_qc_qualityfilter_maxlength 900 \
@@ -159,7 +160,7 @@ The ITS profile provides the recommended length settings, includes quality filte
 
 The UNITE database must be prepared for EMU and contain `species_taxid.fasta` and `taxonomy.tsv`. See the Databases section for information about the bundled database.
 
-Emuse reports are by default used with a bundled configuration file defining 16S-specific spike-in species. Supply a custom configuration file to define ITS-specific spike-in species, using `--emuse_config`.
+Emuse reports are by default used with a bundled configuration file defining 16S-specific spike-in species, and includes 16S Emuse report as a title. Supply a custom configuration file to define ITS-specific spike-in species, using `--emuse_config`, and change the title to specify ITS with `--emuse_analysis_type "its"`
 
 ### Long-read preprocessing
 

@@ -159,7 +159,7 @@ workflow TRANA {
         file(emu_db, checkIfExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
-    if (params.run_krona && !params.its) {
+    if (params.run_krona && !params.krona_ktimporttext) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(
             EMU_ABUNDANCE.out.report,
@@ -167,7 +167,7 @@ workflow TRANA {
         )
         ch_versions = ch_versions.mix(KRONA_KTIMPORTTAXONOMY.out.versions.first())
     }
-    if (params.run_krona && params.its) {
+    if (params.run_krona && params.krona_ktimporttext) {
         // MODULE: Run krona plot with text input
         REORDER_FOR_KRONA(
             EMU_ABUNDANCE.out.report
