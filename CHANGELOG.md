@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The default `--emu_db` now resolves relative to the pipeline directory instead of the launch directory
 - All local modules now find their conda environment file when the pipeline is launched from another directory
 - `CTRL_COMPARISON` now uses its own conda environment instead of the one for `ASSIGNMENT_HEATMAP`, which lacks packages it needs
+- NanoPlot and Emu no longer crash with `-profile conda`, where the newest plotly and pandas were installed. Their conda environments now pin plotly 6.3.0 and pandas 2.3.3, the versions in the containers
 - The Emu database and Krona taxonomy paths are now checked at start-up, since `file()` was given `checkExists` instead of `checkIfExists`
 - `--output_unclassified` now publishes the unmapped and unclassified reads, which Emu writes as `.fastq` while the module expected `.fasta` ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - The `test` profile now uses the bundled Emu database, since Emu cannot read the `emu.tar.gz` archive it pointed to ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
