@@ -5,7 +5,7 @@ process CTRL_COMPARISON {
 
     //               Software MUST be pinned to channel (i.e. "bioconda"), version (i.e. "1.10").
     //               For Conda, the build (i.e. "h9402c20_2") must be EXCLUDED to support installation on different operating systems.
-    conda 'modules/local/assignment_heatmap/env.yaml'
+    conda "${moduleDir}/env.yaml"
 
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1a/1a94b01372cfbee2a5cf338385cf4532a8492dbc6ac3d7b927b8f5891c1b926d/data':
