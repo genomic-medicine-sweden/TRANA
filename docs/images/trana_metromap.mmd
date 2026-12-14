@@ -1,0 +1,104 @@
+%% Source for docs/images/trana_metromap.svg, built with nf-metro (https://github.com/seqeralabs/nf-metro).
+%% Rebuild with docs/images/render_metromap.sh, which validates, renders and then shades each section
+%% (nf-metro has a single section colour, so the per-section fills are added to the SVG's stylesheet).
+%% The white background comes from trana_metromap_theme.yaml, which overrides the default theme's light grey
+%% background_fill so the map stays readable in GitHub dark mode.
+%% Stations follow workflows/trana.nf. Hidden _pad stations line the profiling output files up in one column.
+
+%%metro title: genomic-medicine-sweden/TRANA
+%%metro mode: light
+%%metro theme: default, trana_metromap_theme.yaml
+%%metro output: trana_metromap.svg
+%%metro line: nanopore | Nanopore (map-ont, lr:hq) | #24B064
+%%metro line: shortread | Short reads (sr) | #0570B0
+%%metro line: qc | QC reports | #6B7280
+%%metro legend: bl
+%%metro x_spacing: 65
+
+%%metro file: reads_in | FASTQ
+%%metro file: sample_tsv | TSV | Per-sample abundance and read assignments
+%%metro file: krona_out | HTML | Krona charts
+%%metro file: heatmap_out | PNG | Heatmaps
+%%metro file: ctrl_out | PNG | Control plots
+%%metro file: phyloseq_out | RData | Phyloseq object
+%%metro files: qc_in | QC | Read QC logs
+%%metro file: multiqc_out | HTML | MultiQC report
+%%metro file: emuse_out | HTML | emuse reports
+%%metro file: yaml_out | YAML | Eyrie config
+
+graph LR
+    reads_in[ ]
+
+    subgraph preprocessing [Read QC and preprocessing]
+        fastqc[FastQC]
+        nanoplot_raw[NanoPlot]
+        porechop_abi[Porechop_ABI]
+        filtlong[Filtlong]
+        cutadapt[Cutadapt]
+        seqtk_sample[seqtk sample]
+        nanoplot_processed[NanoPlot]
+    end
+
+    subgraph profiling [Taxonomic profiling]
+        emu_abundance[Emu abundance]
+        emu_combine[Emu combine-outputs]
+        ctrl_comparison[Control comparison]
+        krona[Krona]
+        translate_taxids[Translate taxids]
+        assignment_heatmap[Assignment heatmap]
+        phyloseq[Phyloseq]
+        _sample_pad1[ ]
+        _sample_pad2[ ]
+        _krona_pad[ ]
+        _phyloseq_pad[ ]
+        sample_tsv[ ]
+        ctrl_out[ ]
+        krona_out[ ]
+        heatmap_out[ ]
+        phyloseq_out[ ]
+    end
+
+    subgraph reporting [Reporting]
+        qc_in[ ]
+        multiqc[MultiQC]
+        emuse[emuse]
+        generate_yaml[Results YAML]
+        multiqc_out[ ]
+        emuse_out[ ]
+        yaml_out[ ]
+    end
+
+    reads_in -->|nanopore,shortread| fastqc
+    fastqc -->|nanopore| nanoplot_raw
+    nanoplot_raw -->|nanopore| porechop_abi
+    porechop_abi -->|nanopore| filtlong
+    filtlong -->|nanopore| seqtk_sample
+    fastqc -->|shortread| cutadapt
+    cutadapt -->|shortread| seqtk_sample
+    seqtk_sample -->|nanopore| nanoplot_processed
+    nanoplot_processed -->|nanopore| emu_abundance
+    seqtk_sample -->|shortread| emu_abundance
+
+    emu_abundance -->|nanopore,shortread| emu_combine
+    emu_combine -->|nanopore,shortread| ctrl_comparison
+    ctrl_comparison -->|nanopore,shortread| ctrl_out
+    emu_abundance -->|nanopore,shortread| krona
+    krona -->|nanopore,shortread| _krona_pad
+    _krona_pad -->|nanopore,shortread| krona_out
+    emu_abundance -->|nanopore,shortread| translate_taxids
+    translate_taxids -->|nanopore,shortread| assignment_heatmap
+    assignment_heatmap -->|nanopore,shortread| heatmap_out
+    emu_abundance -->|nanopore,shortread| phyloseq
+    phyloseq -->|nanopore,shortread| _phyloseq_pad
+    _phyloseq_pad -->|nanopore,shortread| phyloseq_out
+    emu_abundance -->|nanopore,shortread| _sample_pad1
+    _sample_pad1 -->|nanopore,shortread| _sample_pad2
+    _sample_pad2 -->|nanopore,shortread| sample_tsv
+    sample_tsv -->|nanopore| emuse
+
+    qc_in -->|qc| multiqc
+    multiqc -->|qc| multiqc_out
+    multiqc -->|qc| emuse
+    emuse -->|nanopore,qc| emuse_out
+    multiqc -->|qc| generate_yaml
+    generate_yaml -->|qc| yaml_out

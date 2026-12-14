@@ -28,6 +28,11 @@
                     "format": "directory-path",
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
+                },
+                "master_template": {
+                    "type": "string",
+                    "description": "Deprecated and ignored: the master HTML report has been removed",
+                    "hidden": true
                 }
             }
         },
@@ -166,10 +171,15 @@
             "description": "Options for EMU",
             "default": "",
             "properties": {
+                "emu_db": {
+                    "type": "string",
+                    "description": "Path to the Emu database directory",
+                    "default": "assets/databases/emu_database/"
+                },
                 "db": {
                     "type": "string",
-                    "description": "Real path to the database used by emu",
-                    "default": "assets/databases/emu_database/"
+                    "description": "Deprecated: use --emu_db",
+                    "hidden": true
                 },
                 "seqtype": {
                     "type": "string",
@@ -200,6 +210,11 @@
                     "type": "boolean",
                     "description": "Keep sam file"
                 },
+                "emuse_alignment_metrics": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Include alignment identity and coverage in the emuse reports"
+                },
                 "output_unclassified": {
                     "type": "boolean",
                     "default": true,
@@ -212,15 +227,15 @@
                 },
                 "combine_counts": {
                     "type": "boolean",
-                    "description": "Estimated read counts instead of relative abundance",
-                    "default": true
+                    "description": "Deprecated and ignored: both the abundance and the count tables are always written",
+                    "hidden": true
                 },
                 "combine_split_tables": {
                     "type": "boolean",
                     "description": "Two output tables:abundances and taxonomy lineages"
                 }
             },
-            "required": ["db"]
+            "required": ["emu_db"]
         },
         "short_read_options": {
             "title": "short read options",
@@ -268,11 +283,11 @@
             "properties": {
                 "merge_fastq_pass": {
                     "type": "string",
-                    "description": "Path to a directory containing barcode directories. For nanopore data. This option merges the fastq-files in the barcode directories for each barcode folder. Use the flag in combination with \"--barcodes_samplesheet\" to get correct sample ids for each result file. If  merge_barcodes_samplesheet is not defined, the result files will have the prefix according to respective barcode derectory."
+                    "description": "Path to a directory containing barcode directories. For nanopore data. This option merges the fastq-files in each barcode directory. Use this flag in combination with \"--barcodes_samplesheet\" to name result files after sample ids. If barcodes_samplesheet is not defined, result files are named after the respective barcode directories."
                 },
                 "barcodes_samplesheet": {
                     "type": "string",
-                    "description": "Path to barcode samplesheet. Tab separated samplesheet where column1 hold the barcode directory e.g., barcode01, and column2 holds the sample id. Headers: barcode sample_id.  Flag is used in combination with \"merge_fastq_pass\".  With this flag , the results files are named after sample id and not barcode directory."
+                    "description": "Path to a comma-separated barcode samplesheet. Column 1 holds the barcode directory, e.g. barcode01, column 2 the sample id and the optional column 3 the control type. Headers: barcode,sample_id,control_type. Used together with \"--merge_fastq_pass\" to name results after the sample id instead of the barcode directory."
                 },
                 "quality_filtering": {
                     "type": "boolean",
@@ -310,6 +325,35 @@
                 }
             }
         },
+        "porechop_abi_options": {
+            "title": "porechop_abi options",
+            "type": "object",
+            "description": "Adapter trimming of long reads with porechop_abi, using the Porechop adapter database and any custom adapters.",
+            "default": "",
+            "properties": {
+                "adapter_trimming": {
+                    "type": "boolean",
+                    "description": "Trim adapters from long reads with porechop_abi."
+                },
+                "custom_adapters": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to a custom adapter file: one adapter name per line, followed by its start sequence and end sequence on the next two lines."
+                },
+                "adapter_threshold": {
+                    "type": "number",
+                    "description": "Minimum percent identity for an adapter set to be considered present and trimmed (0 to 100).",
+                    "default": 90,
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "discard_database": {
+                    "type": "boolean",
+                    "description": "Ignore the Porechop adapter database and only trim the custom adapters. Requires --custom_adapters."
+                }
+            }
+        },
         "krona_options": {
             "title": "krona options",
             "type": "object",
@@ -325,18 +369,6 @@
                     "type": "string",
                     "default": "assets/databases/krona/taxonomy/taxonomy.tab",
                     "description": "Path to the taxonomy.tab used by Krona"
-                }
-            }
-        },
-        "porechop_abi_options": {
-            "title": "porechop_abi options",
-            "type": "object",
-            "description": "Adapter trimming for long read data",
-            "default": "",
-            "properties": {
-                "adapter_trimming": {
-                    "type": "boolean",
-                    "description": "Adapter trimming for long read data. Requires a list with adapters to trim"
                 }
             }
         },
@@ -360,7 +392,7 @@
             "properties": {
                 "downsample_n_reads": {
                     "type": "integer",
-                    "description": "Subsample reads to this size"
+                    "description": "Number of reads to randomly subsample each sample to"
                 }
             }
         },
@@ -450,10 +482,10 @@
             "$ref": "#/$defs/preprocessing_long_reads"
         },
         {
-            "$ref": "#/$defs/krona_options"
+            "$ref": "#/$defs/porechop_abi_options"
         },
         {
-            "$ref": "#/$defs/porechop_abi_options"
+            "$ref": "#/$defs/krona_options"
         },
         {
             "$ref": "#/$defs/phyloseq_options"
@@ -471,11 +503,6 @@
     "properties": {
         "fasta": {
             "type": "string",
-            "hidden": true
-        },
-        "master_template": {
-            "type": "string",
-            "default": "assets/master_template.html",
             "hidden": true
         },
         "igenomes_ignore": {

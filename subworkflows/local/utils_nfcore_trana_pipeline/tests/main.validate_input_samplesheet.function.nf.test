@@ -1,0 +1,140 @@
+nextflow_function {
+
+    name "Test samplesheet control-type validation"
+    script "../main.nf"
+    function "validateInputSamplesheet"
+
+    test("Accept matching control types") {
+        when {
+            function {
+                """
+                input[0] = [
+                    'SAMPLE_01',
+                    [
+                        [id: 'SAMPLE_01', single_end: true, control_type: 'negative'],
+                        [id: 'SAMPLE_01', single_end: true, control_type: 'negative']
+                    ],
+                    [['run_1.fastq.gz'], ['run_2.fastq.gz']]
+                ]
+                """
+            }
+        }
+        then {
+            assert function.success
+            assert function.result[1] == ['run_1.fastq.gz', 'run_2.fastq.gz']
+            assert function.result[0].control_type == 'negative'
+        }
+    }
+
+    test("Reject mixed control types") {
+        when {
+            function {
+                """
+                input[0] = [
+                    'SAMPLE_01',
+                    [
+                        [id: 'SAMPLE_01', single_end: true, control_type: ''],
+                        [id: 'SAMPLE_01', single_end: true, control_type: 'negative']
+                    ],
+                    [['run_1.fastq.gz'], ['run_2.fastq.gz']]
+                ]
+                """
+            }
+        }
+        then {
+            assert function.failed
+            assert function.stdout.join('\n').contains('Multiple runs of a sample must have the same control type: SAMPLE_01')
+        }
+    }
+
+    test("Accept missing control types in legacy samplesheets") {
+        when {
+            function {
+                """
+                input[0] = [
+                    'SAMPLE_01',
+                    [
+                        [id: 'SAMPLE_01', single_end: true],
+                        [id: 'SAMPLE_01', single_end: true]
+                    ],
+                    [['run_1.fastq.gz'], ['run_2.fastq.gz']]
+                ]
+                """
+            }
+        }
+        then {
+            assert function.success
+            assert function.result[1] == ['run_1.fastq.gz', 'run_2.fastq.gz']
+        }
+    }
+
+    test("Treat missing, blank and unset control types as equivalent") {
+        when {
+            function {
+                """
+                input[0] = [
+                    'SAMPLE_01',
+                    [
+                        [id: 'SAMPLE_01', single_end: true],
+                        [id: 'SAMPLE_01', single_end: true, control_type: []]
+                    ],
+                    [['run_1.fastq.gz'], ['run_2.fastq.gz']]
+                ]
+                """
+            }
+        }
+        then {
+            assert function.success
+            assert function.result[1] == ['run_1.fastq.gz', 'run_2.fastq.gz']
+        }
+    }
+
+    test("Accept a negative control in the barcodes samplesheet") {
+        function "validateControlType"
+
+        when {
+            function {
+                """
+                input[0] = [sample_id: 'SAMPLE_01', control_type: 'negative']
+                """
+            }
+        }
+        then {
+            assert function.success
+            assert function.result == 'negative'
+        }
+    }
+
+    test("Accept a barcodes samplesheet without control types") {
+        function "validateControlType"
+
+        when {
+            function {
+                """
+                input[0] = [sample_id: 'SAMPLE_01', control_type: null]
+                """
+            }
+        }
+        then {
+            assert function.success
+            assert function.result == ''
+        }
+    }
+
+    test("Reject unknown control types in the barcodes samplesheet") {
+        function "validateControlType"
+
+        when {
+            function {
+                """
+                input[0] = [sample_id: 'SAMPLE_01', control_type: 'negativ']
+                """
+            }
+        }
+        then {
+            assert function.failed
+            assert function.stdout.join('\n').contains("Control type must be 'negative', or empty for all other samples: SAMPLE_01")
+        }
+    }
+
+}

@@ -30,13 +30,14 @@ process EMU_ABUNDANCE {
     //  Where applicable please provide/convert compressed files as input/output
     //               e.g. "*.fastq.gz" and NOT "*.fastq", "*.bam" and NOT "*.sam" etc.
     tuple val(meta), path(reads)
+    path db
 
     output:
     tuple val(meta), path("*abundance.tsv")                     , emit: report
     tuple val(meta), path("*read-assignment-distributions.tsv") , emit: assignment_report, optional:true
     tuple val(meta), path("*.sam")                              , emit: samfile, optional:true
-    tuple val(meta), path("*.fastq_unclassified_mapped.fasta")  , emit: unclassified_mapped_fa , optional:true
-    tuple val(meta), path("*.fastq_unmapped.fasta")             , emit: unclassified_unmapped_fa , optional:true
+    tuple val(meta), path("*_unclassified_mapped.fastq")        , emit: unclassified_mapped_fq , optional:true
+    tuple val(meta), path("*_unmapped.fastq")                   , emit: unclassified_unmapped_fq , optional:true
     path "versions.yml"                                         , emit: versions
     path "*_emu_log.log"                                        , emit: emu_log
 
@@ -53,6 +54,7 @@ process EMU_ABUNDANCE {
     emu \\
         abundance \\
         $args \\
+        --db $db \\
         --threads $task.cpus \\
         $reads
     } > "${prefix}_emu_log.log" 2>&1
@@ -69,8 +71,8 @@ process EMU_ABUNDANCE {
     touch ${prefix}.abundance.tsv
     touch ${prefix}.read-assignment-distributions.tsv
     touch ${prefix}.sam
-    touch ${prefix}.fastq_unclassified_mapped.fasta
-    touch ${prefix}.fastq_unmapped.fasta
+    touch ${prefix}_unclassified_mapped.fastq
+    touch ${prefix}_unmapped.fastq
     touch ${prefix}_emu_log.log
 
     cat <<-END_VERSIONS > versions.yml
@@ -79,4 +81,3 @@ process EMU_ABUNDANCE {
     END_VERSIONS
     """
 }
-
