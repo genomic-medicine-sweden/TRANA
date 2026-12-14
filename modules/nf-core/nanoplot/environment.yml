@@ -5,3 +5,4 @@ channels:
   - bioconda
 dependencies:
   - bioconda::nanoplot=1.46.1
+  - conda-forge::plotly=6.3.0
