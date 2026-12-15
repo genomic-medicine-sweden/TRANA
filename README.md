@@ -318,7 +318,7 @@ with [`sh_general_release_dynamic_19.02.2025_dev`](https://doi.plutof.ut.ee/doi/
 from UNITE, and built using `emu build-database`.
 
 Please note that this UNITE release contains misannotations and should be used
-with caution. 
+with caution.
 
 ## Credits
 

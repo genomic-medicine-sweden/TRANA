@@ -124,6 +124,7 @@ nextflow run main.nf -profile test,docker --outdir results_test
 Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximately 1%. See [this preset comparison](https://mbhall88.github.io/post/minimap2-lrhq-preset-testing/) and the [minimap2 release notes](https://github.com/lh3/minimap2/releases/tag/v2.27). Other values, including `map-pb`, are not currently accepted by the workflow.
 
 ### ITS analysis
+
 TRANA supports ITS rRNA gene analysis using the UNITE database prepared for EMU. Enable ITS analysis with `--krona_ktimporttext` and supply an ITS-specific database with `--emu_db`. For Oxford Nanopore reads, the recommended length range is 300–900 bp.
 
 Alternatively, use the `its` profile, which provides the ITS-specific settings.
