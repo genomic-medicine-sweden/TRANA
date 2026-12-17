@@ -19,7 +19,7 @@ ensures portability and reproducibility across different computational
 infrastructures. It has been tested on Linux and on mac M1 (not recommended,
 quite slow). FastQC and Nanoplot performs quality control, Porechop_ABI trims
 adapters (optional), Filtlong filters the fastq-files such that only reads close to
-the target length are used (optional, which is 1500 bp for 16S and 500 bp for ITS,
+the target length (which is ~1500 bp for 16S and ~500 bp for ITS) are used (optional),
 EMU assigns taxonomic classifications, and Krona visualises the result table from EMU.
 The pipeline enables microbial community analysis, offering insights into the
 diversity in samples.
@@ -237,12 +237,12 @@ Use `--save_preprocessed_reads` to publish the trimmed reads to
 
 The pipeline has been extended to support analysis of ITS rRNA reads.
 
-To analyse ITS, run with the param `--krona_ktimporttext` and preferably use
-minimum length 300 bp and maximum length 900 bp. To render an emuse report
-explicitly stating ITS, set `--emuse_analysis_type = "its"` Alternatively,
-use the ITS profile, with these settings predefined. To define ITS specific
-spike-in species for the emuse report, supply a custom emuse config with
-`--emuse_config`.
+To analyse full-length ITS sequences, run with the param `--krona_ktimporttext`
+and preferably use minimum length 300 bp and maximum length 900 bp. To render
+an emuse report explicitly stating ITS, set `--emuse_analysis_type its`.
+Alternatively, use the ITS profile, with these settings predefined. To define
+ITS specific spike-in species for the emuse report, supply a custom emuse
+config with `--emuse_config`.
 
 Run without barcode sample sheet and without ITS profile:
 
@@ -257,7 +257,7 @@ nextflow run main.nf \
   --longread_qc_qualityfilter_maxlength 900 \
   --merge_fastq_pass /absolute/path/trana/fastq_pass/ \
   --krona_ktimporttext \
-  --emuse_analysis_type "its" \
+  --emuse_analysis_type its \
   --emuse_config /absolute/path/emuse_config.toml
 ```
 
@@ -313,12 +313,12 @@ The bundled EMU database at `assets/databases/emu_database` is intended for
 analysis of 16S. It is prebuilt by EMU.
 
 The bundled UNITE database at `assets/databases/unite_database` is intended for
-ITS analysis. It is prepared for EMU compatibility using [`prep_Unite_for_Emu.py`](https://osf.io/56uf7/files/rgu9p)
-with [`sh_general_release_dynamic_19.02.2025_dev`](https://doi.plutof.ut.ee/doi/10.15156/BIO/3301229)
+ITS analysis. It is prepared for EMU compatibility using the [`prep_Unite_for_Emu.py` script](https://osf.io/56uf7/files/rgu9p)
+from the EMU authors with [`sh_general_release_dynamic_19.02.2025_dev`](https://doi.plutof.ut.ee/doi/10.15156/BIO/3301229)
 from UNITE, and built using `emu build-database`.
 
 Please note that this UNITE release contains misannotations and should be used
-with caution.
+with careful attention to possible misclassifications.
 
 ## Credits
 
