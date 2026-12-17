@@ -12,7 +12,7 @@ include { GENERATE_YAML                          } from '../modules/local/genera
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { KRONA_KTIMPORTTEXT                     } from '../modules/nf-core/krona/ktimporttext/main.nf'
-include { REORDER_FOR_KRONA                      } from '../modules/local/reorder_for_krona/main.nf'
+include { REORDER_COLS_FOR_KRONA                 } from '../modules/local/reorder_cols_for_krona/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
 include { MULTIQC                                } from '../modules/nf-core/multiqc/main.nf'
 include { FASTQC                                 } from '../modules/nf-core/fastqc/main.nf'
@@ -169,11 +169,11 @@ workflow TRANA {
     }
     if (params.run_krona && params.krona_ktimporttext) {
         // MODULE: Run krona plot with text input
-        REORDER_FOR_KRONA(
+        REORDER_COLS_FOR_KRONA(
             EMU_ABUNDANCE.out.report
         )
         KRONA_KTIMPORTTEXT(
-            REORDER_FOR_KRONA.out.reordered
+            REORDER_COLS_FOR_KRONA.out.reordered
         )
         ch_versions = ch_versions.mix(KRONA_KTIMPORTTEXT.out.versions.first())
     }
