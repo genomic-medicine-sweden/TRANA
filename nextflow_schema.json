@@ -218,7 +218,8 @@
                 "emuse_analysis_type": {
                     "type": "string",
                     "default": "16s",
-                    "description": "Analysis type for emuse. Default is '16s'. Use 'its' for ITS analysis."
+                    "description": "Analysis type for emuse. Default is '16s'. Use 'its' for ITS analysis.",
+                    "enum": ["16s", "its"]
                 },
                 "emuse_config": {
                     "type": "string",
