@@ -315,7 +315,9 @@ analysis of 16S. It is prebuilt by EMU.
 The bundled UNITE database at `assets/databases/unite_database` is intended for
 ITS analysis. It is prepared for EMU compatibility using the [`prep_Unite_for_Emu.py` script](https://osf.io/56uf7/files/rgu9p)
 from the EMU authors with [`sh_general_release_dynamic_20.11.2026_dev`](https://doi.plutof.ut.ee/doi/10.15156/BIO/3671841)
-from UNITE, and built using `emu build-database`.
+from UNITE, and built using `emu build-database`. This database is currently
+incompatible with `--phyloseq`. A future release aims to add support for this
+functionality.
 
 Please note that this is a general UNITE release not specifically adapted to
 clinical samples, and may contain misannotations.

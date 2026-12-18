@@ -218,7 +218,7 @@ Only made when `--ctrl_1` is set, optionally together with `--ctrl_2`, to the sa
 
 </details>
 
-Only made with `--phyloseq`, which needs at least two samples.
+Only made with `--phyloseq`, which needs at least two samples. Note that it is limited to results produced with the bundled `emu_database` or similar structured databases, and cannot produce results with a database that does not contain the same columns.
 
 ### emuse
 
