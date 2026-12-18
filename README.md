@@ -249,7 +249,7 @@ Run without barcode sample sheet and without ITS profile:
 ```bash
 nextflow run main.nf \
   --outdir /absolute/path/trana/results \
-  --emu_db /absolute/path/trana/assets/databases/<its_database> \
+  --emu_db /absolute/path/trana/assets/databases/unite_database \
   --seqtype map-ont \
    -profile singularity \
   --quality_filtering \
@@ -266,7 +266,7 @@ Run with barcode sample sheet and ITS profile:
 ```bash
 nextflow run main.nf \
   --outdir /absolute/path/trana/results \
-  --emu_db /absolute/path/trana/assets/databases/<its_database> \
+  --emu_db /absolute/path/trana/assets/databases/unite_database \
   --seqtype map-ont \
    -profile singularity,its \
   --merge_fastq_pass /absolute/path/fastq_pass/ \
@@ -314,11 +314,11 @@ analysis of 16S. It is prebuilt by EMU.
 
 The bundled UNITE database at `assets/databases/unite_database` is intended for
 ITS analysis. It is prepared for EMU compatibility using the [`prep_Unite_for_Emu.py` script](https://osf.io/56uf7/files/rgu9p)
-from the EMU authors with [`sh_general_release_dynamic_19.02.2025_dev`](https://doi.plutof.ut.ee/doi/10.15156/BIO/3301229)
+from the EMU authors with [`sh_general_release_dynamic_20.11.2026_dev`](https://doi.plutof.ut.ee/doi/10.15156/BIO/3671841)
 from UNITE, and built using `emu build-database`.
 
-Please note that this UNITE release contains misannotations and should be used
-with careful attention to possible misclassifications.
+Please note that this is a general UNITE release not specifically adapted to
+clinical samples, and may contain misannotations.
 
 ## Credits
 
@@ -400,9 +400,9 @@ community, reused here under the [MIT license](https://github.com/nf-core/tools/
 
 - [UNITE](https://unite.ut.ee/)
   > Abarenkov, Kessy; Zirk, Allan; Piirmann, Timo; Pöhönen, Raivo; Ivanov,
-  > Filipp; Nilsson, R. Henrik; Kõljalg, Urmas (2025): UNITE general FASTA
-  > release for Fungi. Version 19.02.2025. UNITE Community.
-  > https://doi.org/10.15156/BIO/3301229
+  > Filipp; Nilsson, R. Henrik; Kõljalg, Urmas (2026): UNITE general FASTA
+  > release for Fungi. Version 20.11.2026. UNITE Community.
+  > https://doi.org/10.15156/BIO/3671841
 
 ## Citations
 
