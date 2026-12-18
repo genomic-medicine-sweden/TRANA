@@ -42,7 +42,8 @@
                     "krona/ktimporttext": {
                         "branch": "master",
                         "git_sha": "4789f43ab82b70a6719890d2ffe43685979960bd",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/krona/ktimporttext/krona-ktimporttext.diff"
                     },
                     "multiqc": {
                         "branch": "master",
