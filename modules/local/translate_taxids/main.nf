@@ -5,7 +5,7 @@ process TRANSLATE_TAXIDS {
 
     //               Software MUST be pinned to channel (i.e. "bioconda"), version (i.e. "1.10").
     //               For Conda, the build (i.e. "h9402c20_2") must be EXCLUDED to support installation on different operating systems.
-    conda 'modules/local/translate_taxids/env.yaml'
+    conda "${moduleDir}/env.yaml"
 
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/63/6325e0e1cde97907c30be26d33a170477cca271da36267bf0679965d1b08f0d2/data':
@@ -19,6 +19,7 @@ process TRANSLATE_TAXIDS {
     //  Where applicable please provide/convert compressed files as input/output
     //               e.g. "*.fastq.gz" and NOT "*.fastq", "*.bam" and NOT "*.sam" etc.
     tuple val(meta), path(assignment_report)
+    path db
 
 
     output:
@@ -34,7 +35,7 @@ process TRANSLATE_TAXIDS {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     {
-    translate_taxids.py $assignment_report  "${params.db}/taxonomy.tsv" ${prefix}_read-assignment-distributions_translated.tsv
+    translate_taxids.py $assignment_report  "${db}/taxonomy.tsv" ${prefix}_read-assignment-distributions_translated.tsv
     } > translate_taxids_log.log 2>&1
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
@@ -54,6 +55,3 @@ process TRANSLATE_TAXIDS {
     END_VERSIONS
     """
 }
-
-
-

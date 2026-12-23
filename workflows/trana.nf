@@ -9,7 +9,6 @@ include { softwareVersionsToYAML                 } from '../subworkflows/nf-core
 include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
-include { GENERATE_MASTER_HTML                   } from '../modules/local/generate_master_html/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
@@ -22,6 +21,7 @@ include { PORECHOP_ABI                           } from '../modules/nf-core/pore
 include { SEQTK_SAMPLE                           } from '../modules/nf-core/seqtk/sample/main.nf'
 include { FILTLONG                               } from '../modules/nf-core/filtlong/main.nf'
 include { EMU_COMBINE_OUTPUTS                    } from '../modules/local/emu/combine_outputs/main.nf'
+include { EMUSE                                  } from '../modules/local/emuse/main.nf'
 include { COMBINE_REPORTS                        } from '../modules/local/phyloseq/main.nf'
 include { PHYLOSEQ_OBJECT                        } from '../modules/local/phyloseq/main.nf'
 include { ASSIGNMENT_HEATMAP                     } from '../modules/local/assignment_heatmap/main.nf'
@@ -37,11 +37,21 @@ include { TRANSLATE_TAXIDS                       } from '../modules/local/transl
 workflow TRANA {
 
     take:
-    ch_samplesheet  // channel: samplesheet read in from --input
     ch_reads        // channel: reads from PIPELINE_INITIALISATION
     outdir
 
     main:
+
+    if (params.db) {
+        log.warn("--db is deprecated and will be removed in a future release, use --emu_db instead")
+    }
+    def emu_db = params.db ?: params.emu_db
+    if (params.combine_counts != null) {
+        log.warn("--combine_counts is deprecated and ignored, since both the abundance and the count tables are always written. It will be removed in a future release")
+    }
+    if (params.master_template) {
+        log.warn("--master_template is deprecated and ignored, since the master HTML report has been removed. It will be removed in a future release")
+    }
 
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
@@ -65,7 +75,10 @@ workflow TRANA {
         // Optional adapter trimming
         if (params.adapter_trimming) {
             // MODULE: Run Porechop to trim ONT adapters
-            PORECHOP_ABI(ch_reads, [])
+            PORECHOP_ABI(
+                ch_reads,
+                params.custom_adapters ? file(params.custom_adapters) : []
+            )
 
             PORECHOP_ABI.out.reads.map {
                 meta, reads -> [meta + [single_end: 1], reads]
@@ -139,20 +152,26 @@ workflow TRANA {
     }
 
     // MODULE: run EMU abundance calculation
-    EMU_ABUNDANCE(ch_processed_optionally_sampled_reads)
+    EMU_ABUNDANCE(
+        ch_processed_optionally_sampled_reads,
+        file(emu_db, checkIfExists: true)
+    )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
     if (params.run_krona) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(
             EMU_ABUNDANCE.out.report,
-            file(params.krona_taxonomy_tab, checkExists: true)
+            file(params.krona_taxonomy_tab, checkIfExists: true)
         )
         ch_versions = ch_versions.mix(KRONA_KTIMPORTTAXONOMY.out.versions.first())
     }
 
     // MODULE: run translate_taxids
     if (params.make_heatmap) {
-        TRANSLATE_TAXIDS(EMU_ABUNDANCE.out.assignment_report)
+        TRANSLATE_TAXIDS(
+            EMU_ABUNDANCE.out.assignment_report,
+            file(emu_db, checkIfExists: true)
+        )
         ch_versions = ch_versions.mix(TRANSLATE_TAXIDS.out.versions)
 
         // Module: run assignment_heatmap
@@ -176,7 +195,6 @@ workflow TRANA {
     }
     // MODULE: Generate PHYLOSEQ object
     if (params.phyloseq) {
-        ch_tax_file = channel.fromPath("$projectDir/assets/databases/emu_database/taxonomy.tsv", checkIfExists: true)
         report_ch = EMU_ABUNDANCE.out.report
         all_reports_ch = report_ch
             .map { meta, path -> path }
@@ -185,13 +203,9 @@ workflow TRANA {
             all_reports_ch
         )
 
-        ch_tax_file = channel.fromPath(
-            "$projectDir/assets/databases/emu_database/taxonomy.tsv",
-            checkIfExists: true
-        )
         PHYLOSEQ_OBJECT (
             COMBINE_REPORTS.out.combinedreport,
-            ch_tax_file
+            file("${emu_db}/taxonomy.tsv", checkIfExists: true)
         )
 
         ch_versions = ch_versions.mix(PHYLOSEQ_OBJECT.out.versions)
@@ -232,26 +246,52 @@ workflow TRANA {
     )
     multiqc_report = MULTIQC.out.report.toList()
 
-    // MODULE: Generate master.html from reports
-
-    ch_reads
-        .map {
-            meta, reads -> meta
-        }
-        .first()
-        .set { ch_meta }
-    GENERATE_MASTER_HTML(ch_meta, ch_samplesheet)
-    ch_versions = ch_versions.mix(GENERATE_MASTER_HTML.out.versions)
-
-    ASSIGNMENT_HEATMAP.out.assignment_heatmap // Use last process so that GENERATE_YAML runs after everything is finished running
-        .map {
-            meta, assignment_heatmap -> [ meta, file(outdir).toAbsolutePath().toString() ]
-        }
+    // MultiQC waits for the versions of every other process, so GENERATE_YAML runs once the results are complete
+    EMU_ABUNDANCE.out.report
+        .combine(MULTIQC.out.report)
+        .map { meta, _report, _multiqc_report -> [ meta, file(outdir).toAbsolutePath() ] }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
 
+    // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    ch_emuse_html = channel.empty()
+    if (
+        params.keep_read_assignments
+        && params.seqtype in ["map-ont", "lr:hq"]
+        && (params.quality_filtering || params.downsample_n_reads)
+    ) {
+        ch_emuse_tables = EMU_ABUNDANCE.out.report.join(EMU_ABUNDANCE.out.assignment_report)
+        ch_emuse_results = params.emuse_alignment_metrics ? ch_emuse_tables.join(EMU_ABUNDANCE.out.samfile) : ch_emuse_tables
+        ch_emuse_samples = ch_emuse_results.map { row -> [ row[0], row.drop(1) ] }
+
+        ch_emuse_samples
+            .branch { meta, _emu_files ->
+                negative_control: meta.control_type == 'negative'
+                other: true
+            }
+            .set { ch_emuse_branched }
+
+        ch_emuse_branched.negative_control
+            .toSortedList { a, b -> a[0].id <=> b[0].id }
+            .map { controls -> [ controls.collect { control -> control[0].id }, controls.collectMany { control -> control[1] } ] }
+            .set { ch_negative_controls }
+
+        ch_emuse_branched.other
+            .combine(ch_negative_controls)
+            .mix(ch_emuse_branched.negative_control.map { meta, emu_files -> [ meta, emu_files, [], [] ] })
+            .set { ch_emuse_input }
+
+        EMUSE(
+            ch_emuse_input,
+            MULTIQC.out.data.first(),
+            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
+        )
+        ch_emuse_html = EMUSE.out.html
+        ch_versions = ch_versions.mix(EMUSE.out.versions.first())
+    }
+
     emit:
-    master_html             = GENERATE_MASTER_HTML.out.html      // channel: [ path(master.html) ]
+    emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
     nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]
