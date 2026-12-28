@@ -24,6 +24,23 @@ nextflow_pipeline {
                 assert path("${params.outdir}/results/barcode02_filtered.fastq_rel-abundance.tsv").exists()
                 assert path("${params.outdir}/emuse/barcode01_emuse_report.html").exists()
                 assert path("${params.outdir}/emuse/barcode02_emuse_report.html").exists()
+
+                ["barcode01", "barcode02"].each { id ->
+                    def config = path("${params.outdir}/yaml/${id}.yaml").yaml
+                    assert config.sample.sample_id == id
+                    assert file(config.analysis_output_dirpath).canonicalPath == file(params.outdir).canonicalPath
+                    assert config.results.rel_abundance_file == "${id}_filtered.fastq_rel-abundance.tsv"
+                    [
+                        [config.results, [config.results.rel_abundance_file, config.results.read_assignment_file]],
+                        [config.fastqc, [config.fastqc.file]],
+                        [config.krona, [config.krona.file]],
+                        [config.multiqc, [config.multiqc.report_file, config.multiqc.data_file]],
+                        [config.nanoplot.unprocessed, config.nanoplot.unprocessed.html_files + config.nanoplot.unprocessed.stats_file],
+                        [config.nanoplot.processed, config.nanoplot.processed.html_files + config.nanoplot.processed.stats_file]
+                    ].each { section, names ->
+                        names.each { name -> assert path("${params.outdir}/${section.directory}/${name}").exists() }
+                    }
+                }
             }
         }
     }
