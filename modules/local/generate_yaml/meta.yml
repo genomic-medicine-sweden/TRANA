@@ -1,15 +1,13 @@
 name: "generate_yaml"
-description: A python script that utilises eyrie-popup to generate a configuration yaml file for uploading samples to Eyrie.
+description: Write a YAML file with the location of a sample's results, for uploading the sample to Eyrie.
 keywords:
   - Upload
   - yaml
 
 tools:
-  - "eyrie-popup":
-      description: "Generates upload yaml file"
+  - "generate_yaml":
+      description: "Script in this pipeline (bin/generate_yaml.py) that writes the YAML file Eyrie reads a sample's results from."
       homepage: "https://github.com/SMD-Bioinformatics-Lund/eyrie"
-      documentation: "https://github.com/SMD-Bioinformatics-Lund/eyrie/blob/master/tools/eyrie-popup/README.md"
-      tool_dev_url: "https://github.com/SMD-Bioinformatics-Lund/eyrie/blob/master/tools/eyrie-popup"
       doi: "None"
       licence: "MIT"
 
@@ -19,11 +17,49 @@ input:
       description: |
         Groovy Map containing sample information
         e.g. [ id:'test', single_end:false ]
-  - input_dir:
+  - rel_abundance:
+      type: file
+      description: Emu relative abundance table
+      pattern: "*rel-abundance.tsv"
+  - read_assignment:
+      type: file
+      description: Emu read assignment distributions, or [] if not kept
+      pattern: "*read-assignment-distributions.tsv"
+  - fastqc:
+      type: file
+      description: FastQC reports, or []
+      pattern: "*.html"
+  - krona:
+      type: file
+      description: Krona plot, or []
+      pattern: "*.html"
+  - nanoplot_unprocessed_html:
+      type: file
+      description: NanoPlot plots of the unprocessed reads, or []
+      pattern: "*.html"
+  - nanoplot_unprocessed_stats:
+      type: file
+      description: NanoPlot statistics of the unprocessed reads, or []
+      pattern: "*.txt"
+  - nanoplot_processed_html:
+      type: file
+      description: NanoPlot plots of the processed reads, or []
+      pattern: "*.html"
+  - nanoplot_processed_stats:
+      type: file
+      description: NanoPlot statistics of the processed reads, or []
+      pattern: "*.txt"
+  - multiqc_report:
+      type: file
+      description: MultiQC report
+      pattern: "*.html"
+  - multiqc_data:
       type: directory
-      description: |
-        Trana `params.outdir` path containing TRANA's output directories such as `fastqc/`, `filtlong/`, `krona/`, `multiqc/`, `nanoplot_processed/`, `nanoplot_unprocessed/`, `pipeline_info/`, `results/`.
-        e.g. "/path/to/outdir/"
+      description: MultiQC data directory
+      pattern: "*_data"
+  - outdir:
+      type: string
+      description: Absolute path of the directory the results are published to
 
 output:
   - meta:
@@ -31,14 +67,14 @@ output:
       description: |
         Groovy Map containing sample information
         e.g. [ id:'test', single_end:false ]
+  - yaml:
+      type: file
+      description: YAML file with the location of the sample's results
+      pattern: "*.yaml"
   - versions:
       type: file
       description: File containing software versions
       pattern: "versions.yml"
-  - yam:
-      type: file
-      description: yaml file containing paths to to sample outputs
-      pattern: "*{.yaml}"
 
 authors:
   - "@ryanjameskennedy"

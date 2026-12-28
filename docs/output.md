@@ -242,7 +242,7 @@ Only made with `--phyloseq`, which needs at least two samples.
 
 </details>
 
-These files are used to load a sample's results into [eyrie](https://github.com/SMD-Bioinformatics-Lund/eyrie). They contain the absolute path of the output directory, so they need to be regenerated if the results are moved.
+These files are used to load a sample's results into [eyrie](https://github.com/SMD-Bioinformatics-Lund/eyrie). They only list results that the run produced, and for paired-end reads the FastQC report of read 1. They contain the absolute path of the output directory, so they need to be regenerated if the results are moved.
 
 ### MultiQC
 

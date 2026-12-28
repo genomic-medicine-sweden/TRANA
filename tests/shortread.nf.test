@@ -17,6 +17,12 @@ nextflow_pipeline {
             assert workflow.success
             assert path("${params.outdir}/results/SAMPLE_1.trimmed_1.trim.fastq-SAMPLE_1.trimmed_2.trim.fastq_rel-abundance.tsv").exists()
             assert path("${params.outdir}/results/SAMPLE_2.trimmed_1.trim.fastq-SAMPLE_2.trimmed_2.trim.fastq_rel-abundance.tsv").exists()
+
+            def config = path("${params.outdir}/yaml/SAMPLE_1.yaml").yaml
+            assert config.results.rel_abundance_file == "SAMPLE_1.trimmed_1.trim.fastq-SAMPLE_1.trimmed_2.trim.fastq_rel-abundance.tsv"
+            assert config.fastqc.file == "SAMPLE_1_1_fastqc.html"
+            assert path("${params.outdir}/fastqc/${config.fastqc.file}").exists()
+            assert !config.nanoplot
         }
     }
 }

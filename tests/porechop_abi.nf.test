@@ -34,6 +34,11 @@ nextflow_pipeline {
                 assert trimmed.group(1).replace(',', '').toInteger() > 0
                 assert porechop_log.contains('16S_barcode01_Top')
                 assert !porechop_log.contains('SQK-NSK007')
+
+                def config = path("${params.outdir}/yaml/${sample}.yaml").yaml
+                assert config.fastqc.file == "${sample}_fastqc.html"
+                assert config.nanoplot.unprocessed.stats_file == "${sample}_nanoplot_unprocessed_NanoStats.txt"
+                assert config.nanoplot.processed.stats_file == "${sample}_nanoplot_processed_NanoStats.txt"
             }
         }
     }

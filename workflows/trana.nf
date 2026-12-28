@@ -81,9 +81,7 @@ workflow TRANA {
                 params.custom_adapters ? file(params.custom_adapters) : []
             )
 
-            PORECHOP_ABI.out.reads.map {
-                meta, reads -> [meta + [single_end: 1], reads]
-            }.set{ ch_optionally_trimmed_reads }
+            PORECHOP_ABI.out.reads.set{ ch_optionally_trimmed_reads }
 
             ch_versions = ch_versions.mix(PORECHOP_ABI.out.versions.first())
             ch_multiqc_files = ch_multiqc_files.mix(
@@ -248,12 +246,30 @@ workflow TRANA {
     multiqc_report = MULTIQC.out.report.toList()
     ch_versions = ch_versions.mix(MULTIQC.out.versions)
 
-    // MultiQC waits for the versions of every other process, so GENERATE_YAML runs once the results are complete
+    // MODULE: Write the location of each sample's results for Eyrie
+    def has_nanoplot_unprocessed = params.seqtype in ["map-ont", "lr:hq"]
+    def has_nanoplot_processed   = has_nanoplot_unprocessed && (params.quality_filtering || params.downsample_n_reads)
+
+    ch_meta                       = EMU_ABUNDANCE.out.report.map { meta, _report -> [ meta, [] ] }
+    ch_read_assignment            = params.keep_read_assignments ? EMU_ABUNDANCE.out.assignment_report : ch_meta
+    ch_krona                      = params.run_krona ? KRONA_KTIMPORTTAXONOMY.out.html : ch_meta
+    ch_nanoplot_unprocessed_html  = has_nanoplot_unprocessed ? NANOPLOT_UNPROCESSED_READS.out.html : ch_meta
+    ch_nanoplot_unprocessed_stats = has_nanoplot_unprocessed ? NANOPLOT_UNPROCESSED_READS.out.txt : ch_meta
+    ch_nanoplot_processed_html    = has_nanoplot_processed ? NANOPLOT_PROCESSED_READS.out.html : ch_meta
+    ch_nanoplot_processed_stats   = has_nanoplot_processed ? NANOPLOT_PROCESSED_READS.out.txt : ch_meta
+
     EMU_ABUNDANCE.out.report
+        .join(ch_read_assignment)
+        .join(FASTQC.out.html)
+        .join(ch_krona)
+        .join(ch_nanoplot_unprocessed_html)
+        .join(ch_nanoplot_unprocessed_stats)
+        .join(ch_nanoplot_processed_html)
+        .join(ch_nanoplot_processed_stats)
         .combine(MULTIQC.out.report)
-        .map { meta, _report, _multiqc_report -> [ meta, file(outdir).toAbsolutePath() ] }
+        .combine(MULTIQC.out.data)
         .set { generate_yaml_input }
-    GENERATE_YAML(generate_yaml_input)
+    GENERATE_YAML(generate_yaml_input, file(outdir).toAbsolutePath().toString())
     ch_versions = ch_versions.mix(GENERATE_YAML.out.versions.first())
 
     // MODULE: Generate Emuse reports, which require read assignments and NanoPlot statistics for processed reads

@@ -23,7 +23,7 @@ nextflow_pipeline {
 
             def software_versions = path("${params.outdir}/pipeline_info/software_versions.yml").yaml
             assert software_versions.EMUSE.emuse
-            assert software_versions.GENERATE_YAML['eyrie-popup']
+            assert software_versions.GENERATE_YAML.generate_yaml
             assert software_versions.MULTIQC.multiqc
         }
     }
