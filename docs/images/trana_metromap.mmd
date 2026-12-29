@@ -23,7 +23,7 @@
 %%metro file: phyloseq_out | RData | Phyloseq object
 %%metro files: qc_in | QC | Read QC logs
 %%metro file: multiqc_out | HTML | MultiQC report
-%%metro file: emuse_out | HTML | emuse reports
+%%metro file: emuse_out | HTML | Emuse reports
 %%metro file: yaml_out | YAML | Eyrie config
 
 graph LR
@@ -61,7 +61,7 @@ graph LR
     subgraph reporting [Reporting]
         qc_in[ ]
         multiqc[MultiQC]
-        emuse[emuse]
+        emuse[Emuse]
         generate_yaml[Results YAML]
         multiqc_out[ ]
         emuse_out[ ]

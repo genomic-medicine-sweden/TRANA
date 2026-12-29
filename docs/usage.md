@@ -2,7 +2,7 @@
 
 ## Introduction
 
-TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, Krona and emuse report the results, and MultiQC summarises quality-control results.
+TRANA is a Nextflow pipeline for taxonomic profiling of 16S rRNA gene sequences with EMU. FastQC performs read quality control. For Oxford Nanopore reads, NanoPlot provides additional quality reports, optional Porechop_ABI processing trims adapters, and Filtlong filters reads by length and quality. For short reads, Cutadapt trims primers unless disabled. EMU estimates taxonomic abundances, Krona and Emuse report the results, and MultiQC summarises quality-control results.
 
 ## Samplesheet input
 
@@ -55,6 +55,8 @@ An [example samplesheet](../assets/examples/samplesheet_medium.csv) has been pro
 
 Set `control_type` to `negative` for each negative control and leave it empty for all other samples, including positive controls. Each samplesheet must contain a single sequencing run, since every other sample is compared against all negative controls in the samplesheet. If multiple fastq files are present for the same sample (multiple rows), the `control_type` has to be the same on each of the rows. Samplesheets without the column are still accepted.
 
+An example of a valid samplesheet is shown below:
+
 ```csv
 sample,fastq_1,fastq_2,control_type
 SAMPLE_01,/data/sample_01.fastq.gz,,
@@ -82,9 +84,9 @@ barcode02,SAMPLE_02,
 barcode12,NEG_01,negative
 ```
 
-### emuse reports
+### Emuse reports
 
-An emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
+An Emuse report, `<sample>_emuse_report.html`, is written to `<OUTDIR>/emuse` for each sample, including negative controls. Every other sample is compared against all negative controls, while negative control reports have no comparison. Negative controls with no reads left after filtering get no report and are not included in the comparison.
 
 Reports are made for Nanopore reads only and require `--keep_read_assignments` together with `--quality_filtering` or `--downsample_n_reads`. Use `--emuse_alignment_metrics` to include alignment identity and coverage.
 
@@ -129,7 +131,7 @@ Use `lr:hq` for high-accuracy ONT reads with error levels at or below approximat
 | ---------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
 | `--adapter_trimming`                     | `false` | Enable ONT adapter trimming with Porechop_ABI.                                                       |
 | `--custom_adapters`                      |         | File of extra adapters for Porechop_ABI to trim.                                                     |
-| `--discard_database`                     | `false` | Only trim the custom adapters, ignoring the Porechop adapter database.                               |
+| `--discard_adapter_database`             | `false` | Only trim the custom adapters, ignoring the Porechop adapter database.                               |
 | `--adapter_threshold`                    | `90`    | Minimum percent identity for an adapter to be trimmed.                                               |
 | `--quality_filtering`                    | `true`  | Enable Filtlong length and quality filtering. Set to `false` to bypass filtering.                    |
 | `--longread_qc_qualityfilter_minlength`  | `1200`  | Minimum read length in bases.                                                                        |
@@ -141,7 +143,7 @@ Use `--downsample_n_reads N` to subsample after preprocessing for either long or
 
 ### Short-read primer trimming
 
-For short reads, set `--seqtype sr` and provide primers through `--FW_primer` and `--RV_primer`, or through the corresponding samplesheet columns. Nonempty samplesheet values override the parameter for that sample; blank values fall back to the parameter.
+For short reads, set `--seqtype sr` and provide primers through `--FW_primer` and `--RV_primer`, or through the corresponding samplesheet columns. Nonempty samplesheet values override the parameter for that sample; blank values fall back to the parameter. See an example below:
 
 ```bash
 nextflow run main.nf \
@@ -163,7 +165,7 @@ Replace these example primers with those used for your assay. For already primer
 | -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
 | `--min_abundance`          | `0.0001` | Minimum relative abundance for a taxon to be reported.                                                       |
 | `--minimap_max_alignments` | `50`     | Maximum number of minimap2 alignments per read.                                                              |
-| `--keep_read_assignments`  | `true`   | Write the likelihood of each read belonging to each taxon. Needed for the heatmap and emuse reports.         |
+| `--keep_read_assignments`  | `true`   | Write the likelihood of each read belonging to each taxon. Needed for the heatmap and Emuse reports.         |
 | `--keep_files`             | `false`  | Publish the minimap2 alignments as SAM files.                                                                |
 | `--combine_levels`         | `family` | Taxonomic rank of the tables combining all samples.                                                          |
 | `--combine_split_tables`   | `false`  | Write the abundances and lineages of the combined tables to separate files.                                  |

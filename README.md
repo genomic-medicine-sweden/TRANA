@@ -215,7 +215,7 @@ default, the Porechop adapter database is used, which includes the ONT 16S
 barcoding kit adapters. To change this:
 
 - `--custom_adapters <file>` adds your own adapters, e.g. for in-house kits.
-- `--discard_database` ignores the Porechop adapter database and only trims the
+- `--discard_adapter_database` ignores the Porechop adapter database and only trims the
   custom adapters.
 - `--adapter_threshold` sets the minimum percent identity for an adapter to be
   trimmed (default 90).
@@ -306,7 +306,7 @@ community, reused here under the [MIT license](https://github.com/nf-core/tools/
   > results for multiple tools and samples in a single report. Bioinformatics.
   > 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354.>
 
-- [emuse](https://github.com/kclinmicro/emuse)
+- [Emuse](https://github.com/kclinmicro/emuse)
 
 ### Software packaging/containerisation tools
 

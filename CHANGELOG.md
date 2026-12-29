@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added optional `control_type` column to the samplesheet and barcodes samplesheet to mark negative controls. Existing samplesheets without the column remain valid.
 - Added samplesheet validation requiring the same control type across all rows of a sample.
 - Added the `EMUSE` module to generate a per-sample HTML report for Nanopore reads, including negative controls. Every other sample is compared against all negative controls in the samplesheet.
-- Added `--emuse_alignment_metrics` to include alignment identity and coverage in the emuse reports.
-- Added porechop_abi options `--custom_adapters`, `--discard_database` and `--adapter_threshold`
+- Added `--emuse_alignment_metrics` to include alignment identity and coverage in the Emuse reports.
+- Added porechop_abi options `--custom_adapters`, `--discard_adapter_database` and `--adapter_threshold`
 - `--save_preprocessed_reads` now also publishes the porechop_abi trimmed reads ([#17](https://github.com/genomic-medicine-sweden/TRANA/issues/17))
 - Added a timestamped copy of `software_versions.yml` to `pipeline_info`, alongside the existing file ([#142](https://github.com/genomic-medicine-sweden/TRANA/issues/142))
 
@@ -22,7 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Renamed `--db` to `--emu_db`. `--db` still works but is deprecated ([#163](https://github.com/genomic-medicine-sweden/TRANA/issues/163))
 - Deprecated `--master_template` and `--combine_counts`. Both are ignored with a warning: the master HTML report has been removed, and both the abundance and the count tables are always written ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - Replaced `MERGE_BARCODES` and `MERGE_BARCODES_SAMPLESHEET` with the nf-core `CAT_FASTQ` module to merge fastq files from barcode directories and/or multiple sequencing runs of the same sample
-- Replaced the `GENERATE_INPUT` module and `bin/generate_input.sh` script with a `collectFile` operator to build the merged samplesheet directly in Nextflow
 - `EMU_ABUNDANCE` now receives the Emu database directory as an explicit path input and passes the staged directory to `--db`
 - Rebuilt the metro map with nf-metro, with the source in `docs/images/trana_metromap.mmd`, and moved seqtk downsampling before the second NanoPlot ([#161](https://github.com/genomic-medicine-sweden/TRANA/issues/161))
 - Pinned `GENERATE_YAML` to the eyrie-popup 0.3.0 release, for both the container and the conda environment
@@ -46,10 +45,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--make_heatmap false` no longer fails, since `GENERATE_YAML` now waits for MultiQC instead of `ASSIGNMENT_HEATMAP` ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - `--phyloseq` now uses the taxonomy of `--emu_db` instead of always the bundled database ([#174](https://github.com/genomic-medicine-sweden/TRANA/issues/174))
 - Rewrote `docs/output.md` to cover every output directory, and documented barcode directory input and the EMU and reporting options in `docs/usage.md` ([#164](https://github.com/genomic-medicine-sweden/TRANA/issues/164))
+- `software_versions.yml` now also has the versions of `EMUSE`, `GENERATE_YAML` and `MULTIQC`
+- `--merge_fastq_pass` now stops with an error if the directory has no `barcode*` directories, instead of finishing without results
 
 ### Removed
 
-- Removed `GENERATE_MASTER_HTML` and its `*_master.html` run overview. Eyrie and the emuse reports cover what it linked to
+- Removed `GENERATE_MASTER_HTML` and its `*_master.html` run overview. Eyrie and the Emuse reports cover what it linked to
 - Removed the `ch_samplesheet`/`ch_samplesheet_path` channel, since it was only used to feed `GENERATE_MASTER_HTML`
 - Removed the unused `MERGE_BARCODES`, `MERGE_BARCODES_SAMPLESHEET`, and `GENERATE_INPUT` modules and their helper scripts
 - Removed the unused nf-core `falco` and `porechop/porechop` modules
