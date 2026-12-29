@@ -202,7 +202,7 @@ Only made when `--ctrl_1` is set, optionally together with `--ctrl_2`, to the sa
 
 </details>
 
-[Krona](https://github.com/marbl/Krona) plots are made by default from the EMU abundance tables and `--krona_taxonomy_tab`. Use `--run_krona false` to skip them.
+[Krona](https://github.com/marbl/Krona) plots are made by default using `ktimporttaxonomy` from the EMU abundance tables and `--krona_taxonomy_tab`. Use `--krona_ktimporttext` to generate the Krona plots with `ktimporttext` instead. Use `--run_krona false` to skip them.
 
 ![Krona plot](images/krona_example_data_.svg)
 
@@ -218,7 +218,7 @@ Only made when `--ctrl_1` is set, optionally together with `--ctrl_2`, to the sa
 
 </details>
 
-Only made with `--phyloseq`, which needs at least two samples.
+Only made with `--phyloseq`, which needs at least two samples. Note that it is limited to results produced with the bundled `emu_database` or similar structured databases, and cannot produce results with a database that does not contain the same columns.
 
 ### emuse
 

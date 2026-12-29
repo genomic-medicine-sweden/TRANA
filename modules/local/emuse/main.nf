@@ -11,6 +11,7 @@ process EMUSE {
     tuple val(meta), path(emu_files, stageAs: 'trana/results/*'), val(neg_controls), path(neg_control_files, stageAs: 'trana/results/*')
     path multiqc_data, stageAs: 'trana/multiqc/multiqc_data'
     path software_versions, stageAs: 'trana/pipeline_info/software_versions.yml'
+    path emuse_config, stageAs: 'trana/emuse_config.toml'
 
     output:
     tuple val(meta), path("*_emuse_report.html"), emit: html
@@ -23,6 +24,7 @@ process EMUSE {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     def neg_control_args = neg_controls ? "--neg-control ${neg_controls.join(' ')}" : ''
+    def config_args = emuse_config ? "--config ${emuse_config}" : ''
 
     """
     emuse \\
@@ -30,7 +32,8 @@ process EMUSE {
         --input-dir trana \\
         --output-file "${prefix}_emuse_report.html" \\
         --sample-name "${meta.id}" \\
-        ${neg_control_args}
+        ${neg_control_args} \\
+        ${config_args}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

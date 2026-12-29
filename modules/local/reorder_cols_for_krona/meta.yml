@@ -1,0 +1,40 @@
+name: "reorder_cols_for_krona"
+description: Reorder EMU abundance table columns into the format required by Krona ktImportText.
+keywords:
+  - reorder
+  - krona
+  - abundance
+tools:
+  - mawk:
+      description: Pattern scanning and text processing language
+      homepage: https://invisible-island.net/mawk/
+      documentation: https://invisible-island.net/mawk/manpage/mawk.html
+      licence: ["GPL-2.0-or-later"]
+      identifier: biotools:mawk
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information. Requires `id`.
+    - abundance_file:
+        type: file
+        description: Tab-delimited EMU abundance table containing estimated counts and taxonomic ranks.
+        pattern: "*.{tsv}"
+output:
+  - reordered:
+      - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information.
+      - "*-reordered.tsv":
+          type: file
+          description: Tab-delimited abundance file with columns reordered for Krona ktImportText.
+          pattern: "*-reordered.tsv"
+  - versions:
+      - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+authors:
+  - "@AnnaNoren"
+maintainers:
+  - "@AnnaNoren"

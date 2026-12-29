@@ -1,0 +1,7 @@
+name: reorder_cols_for_krona_env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bioconda::krona=2.8.1
+  - bioconda::mawk=1.3.4
