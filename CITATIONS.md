@@ -25,7 +25,7 @@ This pipeline uses code and infrastructure developed and maintained by the [nf-c
 
   > Marcel, M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet. journal 17.1 (2011): pp-10. doi: 10.14806/ej.17.1.200.
 
-- [emuse](https://github.com/kclinmicro/emuse)
+- [Emuse](https://github.com/kclinmicro/emuse)
 
 ## Software packaging/containerisation tools
 

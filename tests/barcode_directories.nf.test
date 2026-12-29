@@ -1,0 +1,19 @@
+nextflow_pipeline {
+    name "Test input from barcode directories"
+    script "main.nf"
+
+    test("Should stop if there are no barcode directories") {
+        when {
+            params {
+                emu_db = "$projectDir/assets/databases/emu_database"
+                merge_fastq_pass = "$projectDir/assets/test_assets"
+                pipelines_testdata_base_path = "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/refs/heads/16s/"
+                outdir = outputDir
+            }
+        }
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("No barcode directories found in") }
+        }
+    }
+}
