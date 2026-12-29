@@ -13,7 +13,7 @@ nextflow_pipeline {
         }
         then {
             assert workflow.failed
-            assert workflow.stdout.any { it.contains("No barcode directories found in") }
+            assert (workflow.stdout + workflow.stderr).any { it.contains("No barcode directories found in") }
         }
     }
 }
