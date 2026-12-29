@@ -12,6 +12,7 @@ include { GENERATE_YAML                          } from '../modules/local/genera
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
+include { CUSTOM_DUMPSOFTWAREVERSIONS as DUMPSOFTWAREVERSIONS_REPORTS } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
 include { MULTIQC                                } from '../modules/nf-core/multiqc/main.nf'
 include { FASTQC                                 } from '../modules/nf-core/fastqc/main.nf'
 include { CUTADAPT                               } from '../modules/nf-core/cutadapt/main.nf'
@@ -211,9 +212,9 @@ workflow TRANA {
         ch_versions = ch_versions.mix(PHYLOSEQ_OBJECT.out.versions)
     }
 
-    // collect tool versions.
-    CUSTOM_DUMPSOFTWAREVERSIONS(
-        ch_versions.unique().collectFile(name: 'collated_versions.yml')
+    // MODULE: Collect the tool versions shown in the MultiQC and Emuse reports
+    DUMPSOFTWAREVERSIONS_REPORTS(
+        ch_versions.unique().collectFile(name: 'collated_versions_reports.yml')
     )
 
 /*
@@ -234,7 +235,7 @@ workflow TRANA {
 
     ch_multiqc_files = ch_multiqc_files.mix(ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
     ch_multiqc_files = ch_multiqc_files.mix(ch_methods_description.collectFile(name: 'methods_description_mqc.yaml'))
-    ch_multiqc_files = ch_multiqc_files.mix(CUSTOM_DUMPSOFTWAREVERSIONS.out.mqc_yml.collect())
+    ch_multiqc_files = ch_multiqc_files.mix(DUMPSOFTWAREVERSIONS_REPORTS.out.mqc_yml.collect())
 
     MULTIQC (
         ch_multiqc_files.collect(),
@@ -245,6 +246,7 @@ workflow TRANA {
         []
     )
     multiqc_report = MULTIQC.out.report.toList()
+    ch_versions = ch_versions.mix(MULTIQC.out.versions)
 
     // MultiQC waits for the versions of every other process, so GENERATE_YAML runs once the results are complete
     EMU_ABUNDANCE.out.report
@@ -252,8 +254,9 @@ workflow TRANA {
         .map { meta, _report, _multiqc_report -> [ meta, file(outdir).toAbsolutePath() ] }
         .set { generate_yaml_input }
     GENERATE_YAML(generate_yaml_input)
+    ch_versions = ch_versions.mix(GENERATE_YAML.out.versions.first())
 
-    // MODULE: Generate emuse reports, which require read assignments and NanoPlot statistics for processed reads
+    // MODULE: Generate Emuse reports, which require read assignments and NanoPlot statistics for processed reads
     ch_emuse_html = channel.empty()
     if (
         params.keep_read_assignments
@@ -284,11 +287,16 @@ workflow TRANA {
         EMUSE(
             ch_emuse_input,
             MULTIQC.out.data.first(),
-            CUSTOM_DUMPSOFTWAREVERSIONS.out.yml.first()
+            DUMPSOFTWAREVERSIONS_REPORTS.out.yml.first()
         )
         ch_emuse_html = EMUSE.out.html
         ch_versions = ch_versions.mix(EMUSE.out.versions.first())
     }
+
+    // MODULE: Publish the versions of all tools, including those that run after MultiQC
+    CUSTOM_DUMPSOFTWAREVERSIONS(
+        ch_versions.unique().collectFile(name: 'collated_versions.yml')
+    )
 
     emit:
     emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]

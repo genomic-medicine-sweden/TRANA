@@ -213,7 +213,7 @@
                 "emuse_alignment_metrics": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Include alignment identity and coverage in the emuse reports"
+                    "description": "Include alignment identity and coverage in the Emuse reports"
                 },
                 "output_unclassified": {
                     "type": "boolean",
@@ -348,7 +348,7 @@
                     "minimum": 0,
                     "maximum": 100
                 },
-                "discard_database": {
+                "discard_adapter_database": {
                     "type": "boolean",
                     "description": "Ignore the Porechop adapter database and only trim the custom adapters. Requires --custom_adapters."
                 }

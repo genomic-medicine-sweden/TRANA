@@ -1,8 +1,8 @@
 nextflow_pipeline {
-    name "Test emuse reports with a negative control"
+    name "Test Emuse reports with a negative control"
     script "main.nf"
 
-    test("Should make emuse reports for samples and negative controls") {
+    test("Should make Emuse reports for samples and negative controls") {
         when {
             params {
                 emu_db = "$projectDir/assets/databases/emu_database"
@@ -20,6 +20,11 @@ nextflow_pipeline {
             assert workflow.success
             assert path("${params.outdir}/emuse/SAMPLE_01_emuse_report.html").text.contains("NEG_01")
             assert path("${params.outdir}/emuse/NEG_01_emuse_report.html").exists()
+
+            def software_versions = path("${params.outdir}/pipeline_info/software_versions.yml").yaml
+            assert software_versions.EMUSE.emuse
+            assert software_versions.GENERATE_YAML['eyrie-popup']
+            assert software_versions.MULTIQC.multiqc
         }
     }
 }

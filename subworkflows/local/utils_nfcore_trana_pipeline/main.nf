@@ -78,8 +78,8 @@ workflow PIPELINE_INITIALISATION {
         }
     }
 
-    if (params.adapter_trimming && params.discard_database && !params.custom_adapters) {
-        error("--discard_database requires --custom_adapters")
+    if (params.adapter_trimming && params.discard_adapter_database && !params.custom_adapters) {
+        error("--discard_adapter_database requires --custom_adapters")
     }
 
     //
@@ -90,6 +90,7 @@ workflow PIPELINE_INITIALISATION {
         // one sample per barcode directory, named after the barcode
         Channel
             .fromPath("${merge_fastq_pass}/barcode*", type: 'dir')
+            .ifEmpty { error "No barcode directories found in ${merge_fastq_pass}" }
             .map { barcode_dir -> [ [ id: barcode_dir.name, single_end: true ], file("${barcode_dir}/*.fastq.gz") ] }
             .set { ch_cat_fastq_input }
 
@@ -278,33 +279,4 @@ def methodsDescriptionText(mqc_methods_yaml) {
     def description_html = engine.createTemplate(methods_text).make(meta)
 
     return description_html.toString()
-}
-
-// Function to get list of [ meta, [ fastq_1, fastq_2 ] ]
-def create_fastq_channel(LinkedHashMap row) {
-
-    println "ROW: ${row}"
-
-    // Create meta map
-    def meta = [:]
-    meta.id                 = row.sample
-    meta.sequencing_run     = row.sequencing_run
-    meta.single_end         = row.single_end.toBoolean()
-    meta.fw_primer          = row.FW_primer
-    meta.rv_primer          = row.RV_primer
-
-    // Add path(s) of the fastq file(s) to the meta map
-    def fastq_meta = []
-    if (!file(row.fastq_1).exists()) {
-        exit 1, "ERROR: Please check input samplesheet -> Read 1 FastQ file does not exist!\n${row.fastq_1}"
-    }
-    if (meta.single_end) {
-        fastq_meta = [ meta, [ file(row.fastq_1) ] ]
-    } else {
-        if (!file(row.fastq_2).exists()) {
-            exit 1, "ERROR: Please check input samplesheet -> Read 2 FastQ file does not exist!\n${row.fastq_2}"
-        }
-        fastq_meta = [ meta, [ file(row.fastq_1), file(row.fastq_2) ] ]
-    }
-    return fastq_meta
 }
