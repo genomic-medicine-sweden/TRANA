@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `GENERATE_YAML` writes the YAML for Eyrie with `bin/generate_yaml.py` instead of eyrie-popup. It gets each sample's own files instead of the whole output directory, and leaves out results the run didn't produce ([#172](https://github.com/genomic-medicine-sweden/TRANA/issues/172))
+- Removed the deprecated `--master_template` and `--combine_counts` parameters, which were already ignored ([#175](https://github.com/genomic-medicine-sweden/TRANA/issues/175), [#176](https://github.com/genomic-medicine-sweden/TRANA/issues/176))
 
 ## [v1.2.0]
 
