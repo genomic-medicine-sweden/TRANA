@@ -1,0 +1,44 @@
+Changes in component 'nf-core/emu/abundance'
+Changes in 'emu/abundance/environment.yml':
+--- modules/nf-core/emu/abundance/environment.yml
++++ modules/nf-core/emu/abundance/environment.yml
+@@ -5,3 +5,4 @@
+   - bioconda
+ dependencies:
+   - bioconda::emu=3.6.2
++  - conda-forge::pandas=2.3.3
+
+'modules/nf-core/emu/abundance/meta.yml' is unchanged
+Changes in 'emu/abundance/main.nf':
+--- modules/nf-core/emu/abundance/main.nf
++++ modules/nf-core/emu/abundance/main.nf
+@@ -20,6 +20,7 @@
+     tuple val(meta), path("${prefix}_emu_alignments.sam")               , emit: samfile          , optional: true
+     tuple val(meta), path("${prefix}_unclassified_mapped.*")            , emit: unclassified     , optional: true
+     tuple val(meta), path("${prefix}_unmapped.*")                       , emit: unmapped         , optional: true
++    path "${meta.id}_emu_log.log"                                       , emit: log
+     tuple val("${task.process}"), val('emu'), eval('emu --version 2>&1 | sed "s/^.*emu //; s/Using.*$//"'), topic: versions, emit: versions_emu
+ 
+     when:
+@@ -35,7 +36,8 @@
+         --threads ${task.cpus} \\
+         --db ${db} \\
+         --output-basename ${prefix} \\
+-        ${reads}
++        ${reads} \\
++        > ${meta.id}_emu_log.log 2>&1
+ 
+     if [ -d results ]; then
+         mv results/* .
+@@ -52,5 +54,6 @@
+     touch ${prefix}_emu_alignments.sam
+     touch ${prefix}_unclassified_mapped.fasta
+     touch ${prefix}_unmapped.fasta
++    touch ${meta.id}_emu_log.log
+     """
+ }
+
+'modules/nf-core/emu/abundance/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/emu/abundance/tests/nextflow.config' is unchanged
+'modules/nf-core/emu/abundance/tests/main.nf.test' is unchanged
+************************************************************
