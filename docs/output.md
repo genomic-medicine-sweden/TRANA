@@ -238,11 +238,13 @@ Only made with `--phyloseq`, which needs at least two samples.
 <summary>Output files</summary>
 
 - `yaml/`
-  - `<sample>.yaml`: the location of each of the sample's results in the output directory.
+  - `<sample>.yaml`: the location of each of the sample's results in the output directory, and the versions of TRANA, the tools and the databases they were made with.
 
 </details>
 
 These files are used to load a sample's results into [eyrie](https://github.com/SMD-Bioinformatics-Lund/eyrie). They only list results that the run produced, and for paired-end reads the FastQC report of read 1. They contain the absolute path of the output directory, so they need to be regenerated if the results are moved.
+
+The versions of the Emu database and the Krona taxonomy are listed under `database_info`. See [database versions](usage.md#database-versions) for what they mean and how to give the version of your own databases.
 
 ### MultiQC
 

@@ -176,6 +176,10 @@
                     "description": "Path to the Emu database directory",
                     "default": "assets/databases/emu_database/"
                 },
+                "emu_db_version": {
+                    "type": "string",
+                    "description": "Version of a custom Emu database, written to the YAML for Eyrie. The version of the bundled database is known"
+                },
                 "db": {
                     "type": "string",
                     "description": "Deprecated: use --emu_db",
@@ -369,6 +373,10 @@
                     "type": "string",
                     "default": "assets/databases/krona/taxonomy/taxonomy.tab",
                     "description": "Path to the taxonomy.tab used by Krona"
+                },
+                "krona_taxonomy_version": {
+                    "type": "string",
+                    "description": "Version of a custom Krona taxonomy, written to the YAML for Eyrie. The version of the bundled taxonomy is known"
                 }
             }
         },

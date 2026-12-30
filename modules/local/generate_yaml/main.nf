@@ -22,6 +22,8 @@ process GENERATE_YAML {
         path(multiqc_report, stageAs: 'multiqc/*'),
         path(multiqc_data, stageAs: 'multiqc/*')
     val outdir
+    path versions, stageAs: 'versions/*'
+    val databases
 
     output:
     tuple val(meta), path(output), emit: yaml
@@ -39,12 +41,16 @@ process GENERATE_YAML {
         '--multiqc-report': multiqc_report,
         '--multiqc-data': multiqc_data
     ].findAll { _option, files -> files }.collect { option, files -> "${option} ${files}" }.join(' ')
+    def database_options = databases.collect { database -> "--database '${database.software}' '${database.name}' '${database.version}'" }.join(' ')
     """
     generate_yaml.py \\
         --sample-id "${prefix}" \\
         --outdir "${outdir}" \\
         --output "${output}" \\
+        --pipeline-version "${workflow.manifest.version}" \\
+        --versions ${versions} \\
         --rel-abundance ${rel_abundance} \\
+        ${database_options} \\
         ${optional_files}
 
     cat <<-END_VERSIONS > versions.yml
