@@ -1,6 +1,6 @@
 # TRANA
 
-[![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A522.10.1-23aa62.svg)](https://www.nextflow.io/)
+[![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A525.10.4-23aa62.svg)](https://www.nextflow.io/)
 [![Run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
 [![Run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
 [![Run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
@@ -60,7 +60,7 @@ Relative abundance comparison to controls
 
 ## Quick Start
 
-1. Install [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=22.10.1`)
+1. Install [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=25.10.4`)
 2. Install any of [Docker](https://docs.docker.com/engine/installation/),
    [Singularity](https://www.sylabs.io/guides/3.0/user-guide/) (you can follow
    [this tutorial](https://singularity-tutorial.github.io/01-installation/)),

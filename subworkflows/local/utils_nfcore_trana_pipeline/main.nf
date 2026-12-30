@@ -43,6 +43,11 @@ workflow PIPELINE_INITIALISATION {
 
     ch_versions = channel.empty()
 
+    // nf-schema prints the help message, but doesn't stop the pipeline
+    if (params.help || params.help_full) {
+        System.exit(0)
+    }
+
     //
     // Print version and exit if required and dump pipeline parameters to JSON file
     //

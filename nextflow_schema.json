@@ -527,8 +527,7 @@
             "hidden": true
         },
         "genomes": {
-            "type": "string",
-            "default": "[]",
+            "type": "object",
             "hidden": true
         },
         "pipelines_testdata_base_path": {
