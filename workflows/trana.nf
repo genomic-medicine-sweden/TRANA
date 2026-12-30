@@ -55,7 +55,8 @@ workflow TRANA {
         log.warn("--master_template is deprecated and ignored, since the master HTML report has been removed. It will be removed in a future release")
     }
 
-    ch_versions = channel.empty()
+    ch_versions = channel.topic('versions')
+        .map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n".toString() }
     ch_multiqc_files = channel.empty()
 
     summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
