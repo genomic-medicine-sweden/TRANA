@@ -78,7 +78,7 @@ workflow PIPELINE_INITIALISATION {
         }
     }
 
-    if (params.adapter_trimming && params.discard_adapter_database && !params.custom_adapters) {
+    if (isEnabled(params.adapter_trimming) && isEnabled(params.discard_adapter_database) && !params.custom_adapters) {
         error("--discard_adapter_database requires --custom_adapters")
     }
 
@@ -190,6 +190,13 @@ workflow PIPELINE_COMPLETION {
 */
 
 //
+// Whether a yes/no parameter is on. From Nextflow 26.04, its value is text if it's given on the command line
+//
+def isEnabled(param) {
+    return param.toString().toBoolean()
+}
+
+//
 // Validate channels from input samplesheet
 //
 def validateControlType(row) {
@@ -239,7 +246,7 @@ def databasesUsed(emu_db) {
     if (emu_db_version) {
         databases << [software: 'emu', name: 'emu_database', version: emu_db_version]
     }
-    if (params.run_krona && krona_taxonomy_version) {
+    if (isEnabled(params.run_krona) && krona_taxonomy_version) {
         databases << [software: 'krona', name: 'ncbi_taxonomy', version: krona_taxonomy_version]
     }
     return databases

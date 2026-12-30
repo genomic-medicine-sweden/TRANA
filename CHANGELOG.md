@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `GENERATE_YAML` writes the YAML for Eyrie with `bin/generate_yaml.py` instead of eyrie-popup. It gets each sample's own files instead of the whole output directory, and leaves out results the run didn't produce ([#172](https://github.com/genomic-medicine-sweden/TRANA/issues/172))
 
+### Fixed
+
+- `false` on the command line now turns off yes/no parameters with Nextflow 26.04 and later, which pass it as text ([#187](https://github.com/genomic-medicine-sweden/TRANA/issues/187))
+
 ## [v1.2.0]
 
 ### Added
