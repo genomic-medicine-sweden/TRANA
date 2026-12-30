@@ -9,6 +9,7 @@ include { softwareVersionsToYAML                 } from '../subworkflows/nf-core
 include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { databasesUsed                          } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
+include { isEnabled                              } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
@@ -48,6 +49,7 @@ workflow TRANA {
         log.warn("--db is deprecated and will be removed in a future release, use --emu_db instead")
     }
     def emu_db = params.db ?: params.emu_db
+    def downsample_n_reads = params.downsample_n_reads as Integer
     if (params.combine_counts != null) {
         log.warn("--combine_counts is deprecated and ignored, since both the abundance and the count tables are always written. It will be removed in a future release")
     }
@@ -75,7 +77,7 @@ workflow TRANA {
         )
 
         // Optional adapter trimming
-        if (params.adapter_trimming) {
+        if (isEnabled(params.adapter_trimming)) {
             // MODULE: Run Porechop to trim ONT adapters
             PORECHOP_ABI(
                 ch_reads,
@@ -93,7 +95,7 @@ workflow TRANA {
         }
 
         // Optional quality filtering
-        if (params.quality_filtering) {
+        if (isEnabled(params.quality_filtering)) {
             // MODULE: Run filtlong to filter on read length
             FILTLONG(ch_optionally_trimmed_reads.map {
                 meta, reads -> [meta, [], reads]
@@ -119,7 +121,7 @@ workflow TRANA {
     } else if (params.seqtype == "sr") {
 
         // MODULE: Run cutadapt to trim short-reads adapters
-        if (!params.skip_cutadapt) {
+        if (!isEnabled(params.skip_cutadapt)) {
             CUTADAPT(ch_reads)
             CUTADAPT.out.reads.set { ch_processed_passed_reads }
             ch_versions = ch_versions.mix(CUTADAPT.out.versions.first())
@@ -133,16 +135,16 @@ workflow TRANA {
         error "Invalid seqtype. Please specify either 'map-ont', 'lr:hq' or 'sr'."
     }
 
-    if ( params.downsample_n_reads ) {
+    if ( downsample_n_reads ) {
         // MODULE: Downsample reads
         SEQTK_SAMPLE(
-            ch_processed_passed_reads.map { meta, reads -> tuple(meta, reads, params.downsample_n_reads) }
+            ch_processed_passed_reads.map { meta, reads -> tuple(meta, reads, downsample_n_reads) }
             ).reads.set { ch_processed_optionally_sampled_reads }
         ch_versions = ch_versions.mix(SEQTK_SAMPLE.out.versions)
     } else {
         ch_processed_passed_reads.set{ ch_processed_optionally_sampled_reads }
     }
-    if ( params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) {
+    if ( params.seqtype in ["map-ont", "lr:hq"] && (isEnabled(params.quality_filtering) || downsample_n_reads)) {
         // MODULE: run NANOPLOT_PROCESSED_READS
         NANOPLOT_PROCESSED_READS(ch_processed_optionally_sampled_reads)
         ch_versions = ch_versions.mix(NANOPLOT_PROCESSED_READS.out.versions)
@@ -157,7 +159,7 @@ workflow TRANA {
         file(emu_db, checkIfExists: true)
     )
     ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
-    if (params.run_krona) {
+    if (isEnabled(params.run_krona)) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(
             EMU_ABUNDANCE.out.report,
@@ -167,7 +169,7 @@ workflow TRANA {
     }
 
     // MODULE: run translate_taxids
-    if (params.make_heatmap) {
+    if (isEnabled(params.make_heatmap)) {
         TRANSLATE_TAXIDS(
             EMU_ABUNDANCE.out.assignment_report,
             file(emu_db, checkIfExists: true)
@@ -194,7 +196,7 @@ workflow TRANA {
         ch_versions = ch_versions.mix(CTRL_COMPARISON.out.versions)
     }
     // MODULE: Generate PHYLOSEQ object
-    if (params.phyloseq) {
+    if (isEnabled(params.phyloseq)) {
         report_ch = EMU_ABUNDANCE.out.report
         all_reports_ch = report_ch
             .map { meta, path -> path }
@@ -249,11 +251,11 @@ workflow TRANA {
 
     // MODULE: Write the location of each sample's results for Eyrie
     def has_nanoplot_unprocessed = params.seqtype in ["map-ont", "lr:hq"]
-    def has_nanoplot_processed   = has_nanoplot_unprocessed && (params.quality_filtering || params.downsample_n_reads)
+    def has_nanoplot_processed   = has_nanoplot_unprocessed && (isEnabled(params.quality_filtering) || downsample_n_reads)
 
     ch_meta                       = EMU_ABUNDANCE.out.report.map { meta, _report -> [ meta, [] ] }
-    ch_read_assignment            = params.keep_read_assignments ? EMU_ABUNDANCE.out.assignment_report : ch_meta
-    ch_krona                      = params.run_krona ? KRONA_KTIMPORTTAXONOMY.out.html : ch_meta
+    ch_read_assignment            = isEnabled(params.keep_read_assignments) ? EMU_ABUNDANCE.out.assignment_report : ch_meta
+    ch_krona                      = isEnabled(params.run_krona) ? KRONA_KTIMPORTTAXONOMY.out.html : ch_meta
     ch_nanoplot_unprocessed_html  = has_nanoplot_unprocessed ? NANOPLOT_UNPROCESSED_READS.out.html : ch_meta
     ch_nanoplot_unprocessed_stats = has_nanoplot_unprocessed ? NANOPLOT_UNPROCESSED_READS.out.txt : ch_meta
     ch_nanoplot_processed_html    = has_nanoplot_processed ? NANOPLOT_PROCESSED_READS.out.html : ch_meta
@@ -282,12 +284,12 @@ workflow TRANA {
     // MODULE: Generate Emuse reports, which require read assignments and NanoPlot statistics for processed reads
     ch_emuse_html = channel.empty()
     if (
-        params.keep_read_assignments
+        isEnabled(params.keep_read_assignments)
         && params.seqtype in ["map-ont", "lr:hq"]
-        && (params.quality_filtering || params.downsample_n_reads)
+        && (isEnabled(params.quality_filtering) || downsample_n_reads)
     ) {
         ch_emuse_tables = EMU_ABUNDANCE.out.report.join(EMU_ABUNDANCE.out.assignment_report)
-        ch_emuse_results = params.emuse_alignment_metrics ? ch_emuse_tables.join(EMU_ABUNDANCE.out.samfile) : ch_emuse_tables
+        ch_emuse_results = isEnabled(params.emuse_alignment_metrics) ? ch_emuse_tables.join(EMU_ABUNDANCE.out.samfile) : ch_emuse_tables
         ch_emuse_samples = ch_emuse_results.map { row -> [ row[0], row.drop(1) ] }
 
         ch_emuse_samples
@@ -325,7 +327,7 @@ workflow TRANA {
     emuse_html              = ch_emuse_html                      // channel: [ meta, path(*_emuse_report.html) ]
     versions                = ch_versions                        // channel: [ path(versions.yml) ]
     nanostats_unprocessed   = (params.seqtype in ["map-ont", "lr:hq"]) ? NANOPLOT_UNPROCESSED_READS.out.txt : channel.empty()  // channel: [ path(master.html) ]
-    nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (params.quality_filtering || params.downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]
+    nanostats_processed     = (params.seqtype in ["map-ont", "lr:hq"] && (isEnabled(params.quality_filtering) || downsample_n_reads)) ? NANOPLOT_PROCESSED_READS.out.txt   : channel.empty()  // channel: [ path(master.html) ]
     multiqc_report          = multiqc_report
 }
 

@@ -27,6 +27,7 @@ params.fasta = getGenomeAttribute('fasta')
 
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
+include { isEnabled               } from './subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { TRANA                   } from './workflows/trana.nf'
 
 //
@@ -66,10 +67,10 @@ workflow {
     // SUBWORKFLOW: Run initialisation tasks
     //
     PIPELINE_INITIALISATION (
-        params.version,
-        params.validate_params,
+        isEnabled(params.version),
+        isEnabled(params.validate_params),
         params.parameters_schema,
-        params.monochrome_logs,
+        isEnabled(params.monochrome_logs),
         args,
         params.outdir,
         params.input,
@@ -88,9 +89,9 @@ workflow {
     PIPELINE_COMPLETION (
         params.email,
         params.email_on_fail,
-        params.plaintext_email,
+        isEnabled(params.plaintext_email),
         params.outdir,
-        params.monochrome_logs,
+        isEnabled(params.monochrome_logs),
         params.hook_url,
         GMS_TRANA.out.multiqc_report
     )
