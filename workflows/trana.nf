@@ -10,7 +10,7 @@ include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { databasesUsed                          } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
-include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
+include { EMU_ABUNDANCE                          } from '../modules/nf-core/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS            } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
 include { CUSTOM_DUMPSOFTWAREVERSIONS as DUMPSOFTWAREVERSIONS_REPORTS } from '../modules/nf-core/custom/dumpsoftwareversions/main.nf'
@@ -157,7 +157,6 @@ workflow TRANA {
         ch_processed_optionally_sampled_reads,
         file(emu_db, checkIfExists: true)
     )
-    ch_versions = ch_versions.mix(EMU_ABUNDANCE.out.versions)
     if (params.run_krona) {
         // MODULE: Run krona plot
         KRONA_KTIMPORTTAXONOMY(

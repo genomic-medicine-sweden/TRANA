@@ -21,6 +21,12 @@
                         "git_sha": "4c4eacf68c420ce477e945c04c16f4338ddaca36",
                         "installed_by": ["modules"]
                     },
+                    "emu/abundance": {
+                        "branch": "master",
+                        "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/emu/abundance/emu-abundance.diff"
+                    },
                     "fastqc": {
                         "branch": "master",
                         "git_sha": "b1966f36ec9de31927b2603d8f499960b2a4c294",
