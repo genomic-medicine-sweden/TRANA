@@ -60,6 +60,15 @@ input:
   - outdir:
       type: string
       description: Absolute path of the directory the results are published to
+  - versions:
+      type: file
+      description: YAML files with the versions of the tools, listed by process
+      pattern: "*versions.yml"
+  - databases:
+      type: list
+      description: |
+        Databases used by the tools, as maps with the software, name and version
+        e.g. [ [ software:'emu', name:'emu_database', version:'2020-09-17' ] ]
 
 output:
   - meta:

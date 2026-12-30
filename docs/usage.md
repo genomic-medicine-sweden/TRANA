@@ -115,6 +115,30 @@ make install
 nextflow run main.nf -profile test,docker --outdir results_test
 ```
 
+### Database versions
+
+The versions of the Emu database and the Krona taxonomy are written to the [YAML files for Eyrie](output.md#yaml-files), since the species names in the results depend on them.
+
+Neither database has a version number of its own, and their files don't say which version they are. TRANA therefore uses dates as versions for the bundled databases:
+
+| Database       | Version      | What it is                                                                                                                 | Where the date comes from                                                                                                                |
+| -------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Emu database   | `2020-09-17` | [Emu's default database](https://github.com/treangenlab/emu#1-download-database), made from rrnDB v5.6 and NCBI 16S RefSeq | The date Emu gives for RefSeq and the taxonomy                                                                                           |
+| Krona taxonomy | `2023-06`    | `taxonomy.tab`, the NCBI taxonomy in Krona's format                                                                        | The download date wasn't recorded. The newest taxon in it was added to NCBI on 2023-06-15, and the file was added to TRANA on 2023-06-19 |
+
+TRANA doesn't read these versions from the files. It uses them when `--emu_db` and `--krona_taxonomy_tab` point to the databases in `assets/databases` of the TRANA installation that is running.
+
+For any other path, including a copy of the bundled databases, give the version yourself. Otherwise the database is left out of `database_info`:
+
+```bash
+  --emu_db /data/emu_database \
+  --emu_db_version 2020-09-17 \
+  --krona_taxonomy_tab /data/krona/taxonomy.tab \
+  --krona_taxonomy_version 2023-06
+```
+
+When the bundled databases are updated, their versions have to be changed too, in `databasesUsed` in `subworkflows/local/utils_nfcore_trana_pipeline/main.nf` and in the table above.
+
 ### Sequencing type
 
 | `--seqtype` | Input                             | Processing                                                                                 |

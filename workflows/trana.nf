@@ -8,6 +8,7 @@ include { paramsSummaryMap                       } from 'plugin/nf-schema'
 include { softwareVersionsToYAML                 } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { paramsSummaryMultiqc                   } from '../subworkflows/nf-core/utils_nfcore_pipeline/main.nf'
 include { methodsDescriptionText                 } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
+include { databasesUsed                          } from '../subworkflows/local/utils_nfcore_trana_pipeline/main.nf'
 include { GENERATE_YAML                          } from '../modules/local/generate_yaml/main.nf'
 include { EMU_ABUNDANCE                          } from '../modules/local/emu/abundance/main.nf'
 include { KRONA_KTIMPORTTAXONOMY                 } from '../modules/nf-core/krona/ktimporttaxonomy/main.nf'
@@ -269,7 +270,13 @@ workflow TRANA {
         .combine(MULTIQC.out.report)
         .combine(MULTIQC.out.data)
         .set { generate_yaml_input }
-    GENERATE_YAML(generate_yaml_input, file(outdir).toAbsolutePath().toString())
+
+    GENERATE_YAML(
+        generate_yaml_input,
+        file(outdir).toAbsolutePath().toString(),
+        DUMPSOFTWAREVERSIONS_REPORTS.out.yml.mix(MULTIQC.out.versions).collect(),
+        databasesUsed(emu_db)
+    )
     ch_versions = ch_versions.mix(GENERATE_YAML.out.versions.first())
 
     // MODULE: Generate Emuse reports, which require read assignments and NanoPlot statistics for processed reads
