@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added the versions of TRANA, the tools and the databases to the YAML for Eyrie, and the parameters `--emu_db_version` and `--krona_taxonomy_version` for the versions of custom databases
+- Added the versions of TRANA, the tools and the databases to the YAML for Eyrie. The database versions are read from a `version.txt` beside each database or given with `--emu_db_version` and `--krona_taxonomy_version`
 
 ### Changed
 

@@ -219,28 +219,27 @@ def validateInputSamplesheet(input) {
 }
 
 //
-// List the databases with a known version: the ones bundled with TRANA, and custom ones if the user gives their version
+// Read the version of a database from the version.txt beside its files
+//
+def readDatabaseVersion(database_directory) {
+    def version_file = file("${database_directory}/version.txt")
+    return version_file.exists() ? version_file.text.trim() : null
+}
+
+//
+// List the databases with a known version, from their version.txt or the version parameters
 //
 def databasesUsed(emu_db) {
-    def bundled_databases = "${projectDir}/assets/databases"
-    def bundled_emu_db_version = '2020-09-17'
-    def bundled_krona_taxonomy_version = '2023-06'
-
-    def emu_db_version = params.emu_db_version
-    if (!emu_db_version && file(emu_db) == file("${bundled_databases}/emu_database")) {
-        emu_db_version = bundled_emu_db_version
-    }
-    def krona_taxonomy_version = params.krona_taxonomy_version
-    if (!krona_taxonomy_version && file(params.krona_taxonomy_tab) == file("${bundled_databases}/krona/taxonomy/taxonomy.tab")) {
-        krona_taxonomy_version = bundled_krona_taxonomy_version
-    }
-
     def databases = []
+    def emu_db_version = params.emu_db_version ?: readDatabaseVersion(emu_db)
     if (emu_db_version) {
         databases << [software: 'emu', name: 'emu_database', version: emu_db_version]
     }
-    if (params.run_krona && krona_taxonomy_version) {
-        databases << [software: 'krona', name: 'ncbi_taxonomy', version: krona_taxonomy_version]
+    if (params.run_krona) {
+        def krona_taxonomy_version = params.krona_taxonomy_version ?: readDatabaseVersion(file(params.krona_taxonomy_tab).parent)
+        if (krona_taxonomy_version) {
+            databases << [software: 'krona', name: 'ncbi_taxonomy', version: krona_taxonomy_version]
+        }
     }
     return databases
 }
