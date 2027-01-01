@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added the versions of TRANA, the tools and the databases to the YAML for Eyrie. The database versions are read from a `version.txt` beside each database or given with `--emu_db_version` and `--krona_taxonomy_version`
+- Added `assets/databases/similar_species.tsv`, which lists the species in the bundled Emu database that 16S can't separate ([#165](https://github.com/genomic-medicine-sweden/TRANA/issues/165))
 
 ### Changed
 
