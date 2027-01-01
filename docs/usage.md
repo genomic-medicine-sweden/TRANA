@@ -179,6 +179,14 @@ In simulated full-length Nanopore reads, species were mixed up when their sequen
 
 The list has to be made again when the Emu database changes. To make one for your own database, use `list_similar_species.py` from the [repository that builds the databases](#updating-the-bundled-databases).
 
+#### Bacteria on the Approved List of biological agents
+
+[`biological_agents_in_database.tsv`](../assets/databases/biological_agents_in_database.tsv) shows how the bacteria on HSE's [Approved List of biological agents](https://www.hse.gov.uk/pubns/misc208.htm) (sixth edition, 2026) are represented in the bundled database: how many species and distinct sequences there are, the name that TRANA reports, and the species that 16S can't separate them from, with the differing bases. Strains, serovars and subspecies are reported as their species. For genera, all species of the genus are counted.
+
+208 of the 209 entries are in the database. The other one is _Treponema carateum_, which has no sequences at NCBI.
+
+The entries and their NCBI tax ids are in `biological_agents.tsv` in the [repository that builds the databases](#updating-the-bundled-databases).
+
 #### Updating the bundled databases
 
 The files in `assets/databases` are built in the repository `16s-its-dbs`, with the scripts and lists of sequences in [`16s-trana`](https://github.com/genomic-medicine-sweden/16s-its-dbs/tree/ea250a57c616c3c5ffbf6982d4324ddb8232dc4a/16s-trana). The link goes to the version that made them.

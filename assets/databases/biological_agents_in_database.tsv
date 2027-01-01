@@ -1,0 +1,210 @@
+agent	hazard_group	tax_id	in_database	species	sequences	similar_species	reported_as	current_name
+Acinetobacter baumannii	2	470	yes	1	309		Acinetobacter baumannii	Acinetobacter baumannii
+Actinomadura madurae	2	1993	yes	1	13		Actinomadura madurae	Actinomadura madurae
+Actinomadura pelletieri	2	111805	yes	1	2		Actinomadura pelletieri	Actinomadura pelletieri
+Actinomyces gerencseriae	2	52769	yes	1	1		Actinomyces gerencseriae	Actinomyces gerencseriae
+Actinomyces israelii	2	1659	yes	1	3		Actinomyces israelii	Actinomyces israelii
+Actinomyces spp.	2	1654	yes	54	111			Actinomyces
+Aggregatibacter actinomycetemcomitans	2	714	yes	1	18		Aggregatibacter actinomycetemcomitans	Aggregatibacter actinomycetemcomitans
+Alcaligenes spp.	2	507	yes	10	29			Alcaligenes
+Anaplasma spp.	2	768	yes	5	10			Anaplasma
+Arcanobacterium haemolyticum	2	28264	yes	1	7		Arcanobacterium haemolyticum	Arcanobacterium haemolyticum
+Arcobacter butzleri	2	28197	yes	1	6	Arcobacter lacus (1)	Aliarcobacter butzleri	Aliarcobacter butzleri
+Bacillus anthracis	3	1392	yes	1	217	Bacillus albus (0); Bacillus cereus (0); Bacillus luti (0); Bacillus nitratireducens (0); Bacillus pacificus (0); Bacillus paramycoides (0); Bacillus paranthracis (0); Bacillus thuringiensis (0); Bacillus tropicus (0); Bacillus bombysepticus (1); Bacillus paramobilis (2); Bacillus proteolyticus (2); Bacillus sanguinis (2); Bacillus toyonensis (2); Bacillus wiedmannii (2)	Bacillus anthracis	Bacillus anthracis
+Bacillus cereus	2	1396	yes	1	474	Bacillus albus (0); Bacillus anthracis (0); Bacillus bombysepticus (0); Bacillus luti (0); Bacillus mobilis (0); Bacillus mycoides (0); Bacillus nitratireducens (0); Bacillus pacificus (0); Bacillus paramobilis (0); Bacillus paramycoides (0); Bacillus paranthracis (0); Bacillus proteolyticus (0); Bacillus sanguinis (0); Bacillus thuringiensis (0); Bacillus toyonensis (0); Bacillus tropicus (0); Bacillus wiedmannii (0); Bacillus fungorum (1); Bacillus hominis (2)	Bacillus cereus	Bacillus cereus
+Bacillus cereus biovar anthracis	3	637380	yes	1	217	Bacillus albus (0); Bacillus cereus (0); Bacillus luti (0); Bacillus nitratireducens (0); Bacillus pacificus (0); Bacillus paramycoides (0); Bacillus paranthracis (0); Bacillus thuringiensis (0); Bacillus tropicus (0); Bacillus bombysepticus (1); Bacillus paramobilis (2); Bacillus proteolyticus (2); Bacillus sanguinis (2); Bacillus toyonensis (2); Bacillus wiedmannii (2)	Bacillus anthracis	Bacillus cereus biovar anthracis str. CI
+Bacteroides fragilis	2	817	yes	1	90	Bacteroides hominis (0); Bacteroides sp. PHL 2737 (1)	Bacteroides fragilis	Bacteroides fragilis
+Bacteroides spp.	2	816	yes	59	410			Bacteroides
+Bartonella bacilliformis	2	774	yes	1	4		Bartonella bacilliformis	Bartonella bacilliformis
+Bartonella quintana	2	803	yes	1	3		Bartonella quintana	Bartonella quintana
+Bartonella spp.	2	773	yes	59	93			Bartonella
+Bordetella bronchiseptica	2	518	yes	1	12	Bordetella parapertussis (0)	Bordetella bronchiseptica	Bordetella bronchiseptica
+Bordetella parapertussis	2	519	yes	1	17	Bordetella bronchiseptica (0)	Bordetella parapertussis	Bordetella parapertussis
+Bordetella pertussis	2	520	yes	1	90		Bordetella pertussis	Bordetella pertussis
+Bordetella spp.	2	517	yes	20	166			Bordetella
+Borrelia burgdorferi	2	139	yes	1	5		Borreliella burgdorferi	Borreliella burgdorferi
+Borrelia duttonii	2	40834	yes	1	1		Borrelia duttonii	Borrelia duttonii
+Borrelia recurrentis	2	44449	yes	1	1		Borrelia recurrentis	Borrelia recurrentis
+Borrelia spp.	2	138	yes	16	29			Borrelia
+Brachyspira spp.	2	29521	yes	9	27			Brachyspira
+Brucella abortus	3	235	yes	1	11	Brucella canis (0); Brucella ceti (0); Brucella melitensis (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella pinnipedialis (0); Brucella suis (0); Brucella papionis (2)	Brucella abortus	Brucella abortus
+Brucella canis	3	36855	yes	1	3	Brucella abortus (0); Brucella ceti (0); Brucella melitensis (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella pinnipedialis (0); Brucella suis (0); Brucella papionis (2)	Brucella canis	Brucella canis
+Brucella ceti	3	120577	yes	1	4	Brucella abortus (0); Brucella canis (0); Brucella melitensis (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella pinnipedialis (0); Brucella suis (0); Brucella papionis (2)	Brucella ceti	Brucella ceti
+Brucella inopinata	3	1218315	yes	1	3	Brucella sp. 09RB8910 (0); Brucella sp. 10RB9215 (0); Brucella sp. 1315 (0); Brucella sp. 2594 (0); Brucella sp. 2716 (0); Brucella sp. BO2 (0); Brucella sp. BO3 (0); Brucella sp. 458 (1)	Brucella inopinata	Brucella inopinata
+Brucella melitensis	3	29459	yes	1	11	Brucella abortus (0); Brucella canis (0); Brucella ceti (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella pinnipedialis (0); Brucella suis (0); Brucella papionis (2)	Brucella melitensis	Brucella melitensis
+Brucella pinnipedialis	3	120576	yes	1	3	Brucella abortus (0); Brucella canis (0); Brucella ceti (0); Brucella melitensis (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella suis (0); Brucella papionis (2)	Brucella pinnipedialis	Brucella pinnipedialis
+Brucella suis	3	29461	yes	1	5	Brucella abortus (0); Brucella canis (0); Brucella ceti (0); Brucella melitensis (0); Brucella microti (0); Brucella neotomae (0); Brucella ovis (0); Brucella pinnipedialis (0); Brucella papionis (2)	Brucella suis	Brucella suis
+Burkholderia cepacia	2	292	yes	1	54	Burkholderia aenigmatica (0); Burkholderia anthina (0); Burkholderia cenocepacia (0); Burkholderia contaminans (0); Burkholderia semiarida (0); Burkholderia seminalis (0); Burkholderia territorii (0); Burkholderia theae (0); Burkholderia ubonensis (0); Burkholderia ambifaria (1); Burkholderia arboris (1); Burkholderia lata (1); Burkholderia metallica (1); Burkholderia orbicola (1); Burkholderia sp. MS389 (1); Burkholderia paludis (2); Burkholderia pyrrocinia (2); Burkholderia sp. LA-2-3-30-S1-D2 (2); Burkholderia sp. NRF60-BP8 (2)	Burkholderia cepacia	Burkholderia cepacia
+Burkholderia mallei	3	13373	yes	1	15	Burkholderia pseudomallei (1)	Burkholderia mallei	Burkholderia mallei
+Burkholderia pseudomallei	3	28450	yes	1	76	Burkholderia mallei (1)	Burkholderia pseudomallei	Burkholderia pseudomallei
+Campylobacter fetus	2	196	yes	1	12		Campylobacter fetus	Campylobacter fetus
+Campylobacter jejuni	2	197	yes	1	88	Campylobacter coli (0)	Campylobacter jejuni	Campylobacter jejuni
+Campylobacter spp.	2	194	yes	55	309			Campylobacter
+Cardiobacterium hominis	2	2718	yes	1	3		Cardiobacterium hominis	Cardiobacterium hominis
+Cardiobacterium valvarum	2	194702	yes	1	1		Cardiobacterium valvarum	Cardiobacterium valvarum
+Chlamydia abortus	2	83555	yes	1	7		Chlamydia abortus	Chlamydia abortus
+Chlamydia caviae	2	83557	yes	1	3		Chlamydia caviae	Chlamydia caviae
+Chlamydia felis	2	83556	yes	1	2		Chlamydia felis	Chlamydia felis
+Chlamydophila pneumoniae	2	83558	yes	1	5		Chlamydia pneumoniae	Chlamydia pneumoniae
+Chlamydophila psittaci (avian strains)	3	83554	yes	1	13	Chlamydophila parapsittaci (0)	Chlamydia psittaci	Chlamydia psittaci
+Chlamydophila psittaci (non-avian strains)	2	83554	yes	1	13	Chlamydophila parapsittaci (0)	Chlamydia psittaci	Chlamydia psittaci
+Chlamydophila trachomatis	2	813	yes	1	28	Chlamydia muridarum (0); Chlamydia suis (0)	Chlamydia trachomatis	Chlamydia trachomatis
+Clostridium botulinum	2	1491	yes	1	185	Clostridium caccae (0); Clostridium combesii (0); Clostridium novyi (0); Clostridium sporogenes (0); Clostridium haemolyticum (1)	Clostridium botulinum	Clostridium botulinum
+Clostridium perfringens	2	1502	yes	1	439		Clostridium perfringens	Clostridium perfringens
+Clostridium spp.	2	1485	yes	166	1496			Clostridium
+Clostridium tetani	2	1513	yes	1	23		Clostridium tetani	Clostridium tetani
+Clostridioides difficile	2	1496	yes	1	252	Clostridioides sp. ES-S-0054-01 (1)	Clostridioides difficile	Clostridioides difficile
+Corynebacterium diphtheriae	2	1717	yes	1	48		Corynebacterium diphtheriae	Corynebacterium diphtheriae
+Corynebacterium minutissimum	2	38301	yes	1	7	Corynebacterium sp. FDAARGOS 1242 (1)	Corynebacterium minutissimum	Corynebacterium minutissimum
+Corynebacterium pseudotuberculosis	2	1719	yes	1	31		Corynebacterium pseudotuberculosis	Corynebacterium pseudotuberculosis
+Corynebacterium spp.	2	1716	yes	174	774			Corynebacterium
+Corynebacterium ulcerans	2	65058	yes	1	24		Corynebacterium ulcerans	Corynebacterium ulcerans
+Coxiella burnetti	3	777	yes	1	8		Coxiella burnetii	Coxiella burnetii
+Edwardsiella tarda	2	636	yes	1	154	Edwardsiella hoshinae (1)	Edwardsiella tarda	Edwardsiella tarda
+Ehrlichia spp.	2	943	yes	9	21			Ehrlichia
+Eikenella corrodens	2	539	yes	1	6		Eikenella corrodens	Eikenella corrodens
+Elizabethkingia meningoseptica	2	238	yes	1	7		Elizabethkingia meningoseptica	Elizabethkingia meningoseptica
+Enterobacter aerogenes	2	548	yes	1	137		Klebsiella aerogenes	Klebsiella aerogenes
+Enterobacter cloacae	2	550	yes	1	111	Enterobacter cancerogenus (0); Enterobacter hormaechei (0); Enterobacter kobei (0); Leclercia adecarboxylata (0); Enterobacter cloacae complex sp. ECL112 (1); Enterobacter ludwigii (1); Enterobacter adelaidei (2); Enterobacter asburiae (2); Enterobacter roggenkampii (2); Enterobacter sichuanensis (2); Pantoea agglomerans (2)	Enterobacter cloacae	Enterobacter cloacae
+Enterobacter spp.	2	547	yes	35	1119			Enterobacter
+Enterococcus spp.	2	1350	yes	66	785			Enterococcus
+Erysipelothrix rhusiopathiae	2	1648	yes	1	23	Erysipelothrix amsterdamensis (0); Erysipelothrix enhydrae (0)	Erysipelothrix rhusiopathiae	Erysipelothrix rhusiopathiae
+Escherichia coli (except for non-pathogenic strains)	2	562	yes	1	3162	Escherichia albertii (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella dysenteriae (0); Shigella flexneri (0); Shigella sonnei (0); Escherichia sp. E4742 (1); Klebsiella pneumoniae (1)	Escherichia coli	Escherichia coli
+Escherichia coli, verocytotoxigenic strains	3*	562	yes	1	3162	Escherichia albertii (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella dysenteriae (0); Shigella flexneri (0); Shigella sonnei (0); Escherichia sp. E4742 (1); Klebsiella pneumoniae (1)	Escherichia coli	Escherichia coli
+Fluoribacter bozemanae	2	447	yes	1	1		Legionella bozemanae	Legionella bozemanae
+Francisella hispaniensis	2	622488	yes	1	5	Francisella tularensis (2)	Francisella hispaniensis	Francisella hispaniensis
+Francisella tularensis subsp. holarctica	2	119857	yes	1	29	Francisella hispaniensis (2)	Francisella tularensis	Francisella tularensis subsp. holarctica
+Francisella tularensis subsp. mediasiatica	2	135248	yes	1	29	Francisella hispaniensis (2)	Francisella tularensis	Francisella tularensis subsp. mediasiatica
+Francisella tularensis subsp. novicida	2	264	yes	1	29	Francisella hispaniensis (2)	Francisella tularensis	Francisella tularensis subsp. novicida
+Francisella tularensis subsp. tularensis	3	119856	yes	1	29	Francisella hispaniensis (2)	Francisella tularensis	Francisella tularensis subsp. tularensis
+Fusobacterium necrophorum subsp. funduliforme	2	143387	yes	1	14		Fusobacterium necrophorum	Fusobacterium necrophorum subsp. funduliforme
+Fusobacterium necrophorum subsp. necrophorum	2	143388	yes	1	14		Fusobacterium necrophorum	Fusobacterium necrophorum subsp. necrophorum
+Fusobacterium spp.	2	848	yes	20	555			Fusobacterium
+Gardnerella vaginalis	2	2702	yes	1	11	Gardnerella leopoldii (0); Gardnerella piotii (1); Gardnerella swidsinskii (2)	Gardnerella vaginalis	Gardnerella vaginalis
+Haemophilus ducreyi	2	730	yes	1	10		Pseudactinobacillus ducreyi	Pseudactinobacillus ducreyi
+Haemophilus influenzae	2	727	yes	1	159	Haemophilus aegyptius (2)	Haemophilus influenzae	Haemophilus influenzae
+Haemophilus spp.	2	724	yes	6	189			Haemophilus
+Helicobacter pylori	2	210	yes	1	244		Helicobacter pylori	Helicobacter pylori
+Helicobacter spp.	2	209	yes	54	348			Helicobacter
+Klebsiella oxytoca	2	571	yes	1	95	Klebsiella grimontii (2); Klebsiella michiganensis (2)	Klebsiella oxytoca	Klebsiella oxytoca
+Klebsiella pneumoniae subsp. ozaenae	2	574	yes	1	1943	Klebsiella quasipneumoniae (0); Klebsiella quasivariicola (0); Klebsiella variicola (0); Escherichia coli (1); Klebsiella sp. KPN54798 (1); Shigella flexneri (1); Klebsiella africana (2)	Klebsiella pneumoniae	Klebsiella pneumoniae subsp. ozaenae
+Klebsiella pneumoniae subsp. pneumoniae	2	72407	yes	1	1943	Klebsiella quasipneumoniae (0); Klebsiella quasivariicola (0); Klebsiella variicola (0); Escherichia coli (1); Klebsiella sp. KPN54798 (1); Shigella flexneri (1); Klebsiella africana (2)	Klebsiella pneumoniae	Klebsiella pneumoniae subsp. pneumoniae
+Klebsiella pneumoniae subsp. rhinoscleromatis	2	39831	yes	1	1943	Klebsiella quasipneumoniae (0); Klebsiella quasivariicola (0); Klebsiella variicola (0); Escherichia coli (1); Klebsiella sp. KPN54798 (1); Shigella flexneri (1); Klebsiella africana (2)	Klebsiella pneumoniae	Klebsiella pneumoniae subsp. rhinoscleromatis
+Klebsiella spp.	2	570	yes	24	3182			Klebsiella
+Legionella pneumophila subsp. fraseri	2	91892	yes	1	34		Legionella pneumophila	Legionella pneumophila subsp. fraseri
+Legionella pneumophila subsp. pascullei	2	91890	yes	1	34		Legionella pneumophila	Legionella pneumophila subsp. pascullei
+Legionella pneumophila subsp. pneumophila	2	91891	yes	1	34		Legionella pneumophila	Legionella pneumophila subsp. pneumophila
+Legionella spp.	2	445	yes	70	186			Legionella
+Leptospira spp.	2	171	yes	39	111			Leptospira
+Listeria ivanovii subsp. ivanovii	2	202751	yes	1	6	Listeria londonensis (2)	Listeria ivanovii	Listeria ivanovii subsp. ivanovii
+Listeria invanovii subsp. londoniensis	2	202752	yes	1	3	Listeria ivanovii (2)	Listeria londonensis	Listeria londonensis
+Listeria monocytogenes	2	1639	yes	1	190	Listeria cossartiae (0)	Listeria monocytogenes	Listeria monocytogenes
+Moraxella catarrhalis	2	480	yes	1	11		Moraxella catarrhalis	Moraxella catarrhalis
+Morganella morganii subsp. morganii	2	180434	yes	1	328		Morganella morganii	Morganella morganii subsp. morganii
+Morganella morganii subsp. sibonii	2	180435	yes	1	328		Morganella morganii	Morganella morganii subsp. sibonii
+Mycobacterium abscessus subsp. abscessus	2	1185650	yes	1	12	Mycobacteroides chelonae (1); Mycobacteroides saopaulense (1)	Mycobacteroides abscessus	Mycobacteroides abscessus subsp. abscessus
+Mycobacterium africanum	3	33894	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant africanum
+Mycobacterium avium subsp. avium	2	44454	yes	1	9		Mycobacterium avium	Mycobacterium avium subsp. avium
+Mycobacterium avium subsp. paratuberculosis	2	1770	yes	1	9		Mycobacterium avium	Mycobacterium avium subsp. paratuberculosis
+Mycobacterium avium subsp. silvaticum	2	44282	yes	1	9		Mycobacterium avium	Mycobacterium avium subsp. silvaticum
+Mycobacterium bovis	3	1765	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant bovis
+Mycobacterium bovis (BCG strain)	2	33892	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant bovis BCG
+Mycobacterium caprae	3	115862	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant caprae
+Mycobacterium chelonae	2	1774	yes	1	8	Mycobacteroides franklinii (0); Mycobacteroides saopaulense (0); Mycobacteroides abscessus (1); Mycobacteroides stephanolepidis (2)	Mycobacteroides chelonae	Mycobacteroides chelonae
+Mycobacterium chimaera	2	222805	yes	1	12	Mycobacterium marseillense (0); Mycobacterium paraintracellulare (0); Mycobacterium timonense (1); Mycobacterium sp. M23085 (2)	Mycobacterium intracellulare	Mycobacterium intracellulare subsp. chimaera
+Mycobacterium fortuitum	2	1766	yes	1	6		Mycolicibacterium fortuitum	Mycolicibacterium fortuitum
+Mycobacterium intracellulare	2	1767	yes	1	12	Mycobacterium marseillense (0); Mycobacterium paraintracellulare (0); Mycobacterium timonense (1); Mycobacterium sp. M23085 (2)	Mycobacterium intracellulare	Mycobacterium intracellulare
+Mycobacterium kansasii	2	1768	yes	1	3	Mycobacterium gastri (0); Mycobacterium ostraviense (0); Mycobacterium innocens (2)	Mycobacterium kansasii	Mycobacterium kansasii
+Mycobacterium leprae	3	1769	yes	1	2		Mycobacterium leprae	Mycobacterium leprae
+Mycobacterium malmoense	2	1780	yes	1	3		Mycobacterium malmoense	Mycobacterium malmoense
+Mycobacterium marinum	2	1781	yes	1	8	Mycobacterium ulcerans (2)	Mycobacterium marinum	Mycobacterium marinum
+Mycobacterium microti	3*	1806	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant microti
+Mycobacterium pinnipedii	3	194542	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis variant pinnipedii
+Mycobacterium scrofulaceum	2	1783	yes	1	4		Mycobacterium scrofulaceum	Mycobacterium scrofulaceum
+Mycobacterium simiae	2	1784	yes	1	4		Mycobacterium simiae	Mycobacterium simiae
+Mycobacterium szulgai	2	1787	yes	1	2	Mycobacterium angelicum (0)	Mycobacterium szulgai	Mycobacterium szulgai
+Mycobacterium tuberculosis	3	1773	yes	1	32	Mycobacterium canetti (0); Mycobacterium orygis (0)	Mycobacterium tuberculosis	Mycobacterium tuberculosis
+Mycobacterium ulcerans	3*	1809	yes	1	5	Mycobacterium liflandii (0); Mycobacterium marinum (2)	Mycobacterium ulcerans	Mycobacterium ulcerans
+Mycobacterium xenopi	2	1789	yes	1	4		Mycobacterium xenopi	Mycobacterium xenopi
+Mycoplasma hominis	2	2098	yes	1	16		Metamycoplasma hominis	Metamycoplasma hominis
+Mycoplasma pneumoniae	2	2104	yes	1	9		Mycoplasmoides pneumoniae	Mycoplasmoides pneumoniae
+Mycoplasma spp.	2	2093	yes	64	212			Mycoplasma
+Neisseria gonorrhoeae	2	485	yes	1	54		Neisseria gonorrhoeae	Neisseria gonorrhoeae
+Neisseria meningitidis	2	487	yes	1	83	Neisseria cinerea (1); Neisseria sp. Marseille-Q6792 (1)	Neisseria meningitidis	Neisseria meningitidis
+Neorickettsia sennetsu	3	951	yes	1	3		Ehrlichia sennetsu	Ehrlichia sennetsu
+Nocardia asteroids	2	1824	yes	1	10		Nocardia asteroides	Nocardia asteroides
+Nocardia brasiliensis	2	37326	yes	1	8	Nocardia iowensis (0); Nocardia suismassiliense (1)	Nocardia brasiliensis	Nocardia brasiliensis
+Nocardia farcinica	2	37329	yes	1	7	Nocardia kroppenstedtii (1)	Nocardia farcinica	Nocardia farcinica
+Nocardia nova	2	37330	yes	1	5		Nocardia nova	Nocardia nova
+Nocardia otitidiscaviarum	2	1823	yes	1	5		Nocardia otitidiscaviarum	Nocardia otitidiscaviarum
+Nocardia spp.	2	1817	yes	145	339			Nocardia
+Orientia tsutsugamushi	3	784	yes	1	12		Orientia tsutsugamushi	Orientia tsutsugamushi
+Pasteurella multocida subsp. gallicida	2	123812	yes	1	198		Pasteurella multocida	Pasteurella multocida subsp. gallicida
+Pasteurella multocida subsp. multocida	2	44283	yes	1	198		Pasteurella multocida	Pasteurella multocida subsp. multocida
+Pasteurella multocida subsp. septica	2	115545	yes	1	198		Pasteurella multocida	Pasteurella multocida subsp. septica
+Pasteurella spp.	2	745	yes	10	222			Pasteurella
+Peptostreptococcus anaerobius	2	1261	yes	1	3		Peptostreptococcus anaerobius	Peptostreptococcus anaerobius
+Peptostreptococcus spp.	2	1257	yes	7	9			Peptostreptococcus
+Plesiomonas shigelloides	2	703	yes	1	46		Plesiomonas shigelloides	Plesiomonas shigelloides
+Porphyromonas spp.	2	836	yes	20	97			Porphyromonas
+Prevotella spp.	2	838	yes	38	194			Prevotella
+Proteus mirabilis	2	584	yes	1	210		Proteus mirabilis	Proteus mirabilis
+Proteus penneri	2	102862	yes	1	13	Proteus faecis (1)	Proteus penneri	Proteus penneri
+Proteus vulgaris	2	585	yes	1	32	Proteus appendicitidis (1); Proteus cibi (1); Proteus sp. CD3 (1); Proteus sp. NMG38-2 (1); Proteus alimentorum (2); Proteus sp. ZN5 (2); Proteus terrae (2)	Proteus vulgaris	Proteus vulgaris
+Providencia alcalifaciens	2	126385	yes	1	25	Providencia zhijiangensis (0); Providencia rettgeri (1); Providencia rustigianii (2)	Providencia alcalifaciens	Providencia alcalifaciens
+Providencia rettgeri	2	587	yes	1	103	Providencia hangzhouensis (0); Providencia xihuensis (0); Providencia alcalifaciens (1); Providencia rustigianii (1); Providencia sp. PROV073 (1); Providencia sp. PROV081 (1); Providencia sp. PROV175 (1); Providencia zhijiangensis (1); Providencia sp. TYF-12 (2)	Providencia rettgeri	Providencia rettgeri
+Providencia spp.	2	586	yes	22	300			Providencia
+Pseudomonas aeruginosa	2	287	yes	1	286	Pseudomonas paraeruginosa (0)	Pseudomonas aeruginosa	Pseudomonas aeruginosa
+Rhodococcus hoagii	2	43767	yes	1	7	Rhodococcus parequi (0)	Rhodococcus (subgen. Prescottella) equi	Rhodococcus (subgen. Prescottella) equi
+Rickettsia africae	3	35788	yes	1	1		Rickettsia africae	Rickettsia africae
+Rickettsia akari	3*	786	yes	1	2		Rickettsia akari	Rickettsia akari
+Rickettsia australis	3	787	yes	1	2		Rickettsia australis	Rickettsia australis
+Rickettsia canadensis	3*	788	yes	1	3		Rickettsia canadensis	Rickettsia canadensis
+Rickettsia conorii	3	781	yes	1	9	Rickettsia japonica (1)	Rickettsia conorii	Rickettsia conorii
+Rickettsia heilongjiangensis	3*	226665	yes	1	9	Rickettsia japonica (1)	Rickettsia conorii	Rickettsia conorii subsp. heilongjiangensis
+Rickettsia japonica	3	35790	yes	1	3	Rickettsia conorii (1)	Rickettsia japonica	Rickettsia japonica
+Rickettsia montanensis	2	33991	yes	1	2		Rickettsia montanensis	Rickettsia montanensis
+Rickettsia prowazekii	3	782	yes	1	3		Rickettsia prowazekii	Rickettsia prowazekii
+Rickettsia rickettsii	3	783	yes	1	4	Rickettsia philipii (0); Rickettsia peacockii (2)	Rickettsia rickettsii	Rickettsia rickettsii
+Rickettsia sibirica	3	35793	yes	1	6		Rickettsia sibirica	Rickettsia sibirica
+Rickettsia spp.	2	780	yes	45	89			Rickettsia
+Rickettsia typhi	3	785	yes	1	3		Rickettsia typhi	Rickettsia typhi
+Rochalimaea spp.	2	773	yes	59	93			Bartonella
+Salmonella enterica subsp. arizonae	2	59203	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. arizonae
+Salmonella enterica subsp. enterica serovar enteritidis	2	149539	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Enteritidis
+Salmonella enterica subsp. enterica paratyphi A	3*	54388	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Paratyphi A
+Salmonella enterica subsp. enterica paratyphi B	3*	57045	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Paratyphi B
+Salmonella enterica subsp. enterica paratyphi C	3*	57046	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Paratyphi C
+Salmonella enterica subsp. enterica serovar typhi	3*	90370	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Typhi
+Salmonella enterica subsp. enterica serovar typhimurium	2	90371	yes	1	1784		Salmonella enterica	Salmonella enterica subsp. enterica serovar Typhimurium
+Salmonella spp.	2	590	yes	2	1825			Salmonella
+Shigella boydii	2	621	yes	1	45	Escherichia coli (0); Escherichia fergusonii (0); Shigella dysenteriae (0); Shigella flexneri (0); Shigella sonnei (0); Escherichia albertii (1)	Shigella boydii	Shigella boydii
+Shigella dysenteriae (other than Type 1)	2	622	yes	1	65	Escherichia albertii (0); Escherichia coli (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella flexneri (0); Shigella sonnei (0); Escherichia sp. E4742 (2)	Shigella dysenteriae	Shigella dysenteriae
+Shigella dysenteriae (Type 1)	3*	622	yes	1	65	Escherichia albertii (0); Escherichia coli (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella flexneri (0); Shigella sonnei (0); Escherichia sp. E4742 (2)	Shigella dysenteriae	Shigella dysenteriae
+Shigella flexneri	2	623	yes	1	171	Escherichia albertii (0); Escherichia coli (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella dysenteriae (0); Shigella sonnei (0); Escherichia sp. E4742 (1); Klebsiella pneumoniae (1)	Shigella flexneri	Shigella flexneri
+Shigella sonnei	2	624	yes	1	82	Escherichia coli (0); Escherichia fergusonii (0); Shigella boydii (0); Shigella dysenteriae (0); Shigella flexneri (0); Escherichia albertii (1); Escherichia sp. E4742 (2)	Shigella sonnei	Shigella sonnei
+Staphylococcus aureus	2	1280	yes	1	1118	Staphylococcus argenteus (0); Staphylococcus roterodami (0); Staphylococcus schweitzeri (0)	Staphylococcus aureus	Staphylococcus aureus
+Streptobacillus moniliformis	2	34105	yes	1	3		Streptobacillus moniliformis	Streptobacillus moniliformis
+Streptococcus agalactiae	2	1311	yes	1	73		Streptococcus agalactiae	Streptococcus agalactiae
+Streptococcus dysgalactiae subsp. equisimilis	2	119602	yes	1	38		Streptococcus dysgalactiae	Streptococcus dysgalactiae subsp. equisimilis
+Streptococcus pneumoniae	2	1313	yes	1	71		Streptococcus pneumoniae	Streptococcus pneumoniae
+Streptococcus pyogenes	2	1314	yes	1	98		Streptococcus pyogenes	Streptococcus pyogenes
+Streptococcus spp.	2	1301	yes	167	1147			Streptococcus
+Streptococcus suis	2	1307	yes	1	92	Streptococcus sp. HN38 (1)	Streptococcus suis	Streptococcus suis
+Streptomyces somaliensis	2	78355	yes	1	2		Streptomyces somaliensis	Streptomyces somaliensis
+Streptomyces sudanensis	2	436397	yes	1	1		Streptomyces sudanensis	Streptomyces sudanensis
+Treponema carateum	2	3712027	no	0	0			Treponema carateum
+Treponema pallidum	2	160	yes	1	3		Treponema pallidum	Treponema pallidum
+Treponema pertenue	2	168	yes	1	3		Treponema pallidum	Treponema pallidum subsp. pertenue
+Treponema spp.	2	157	yes	38	114			Treponema
+Trueperella pyogenes	2	1661	yes	1	28		Trueperella pyogenes	Trueperella pyogenes
+Ureaplasma parvum	2	134821	yes	1	6		Ureaplasma parvum	Ureaplasma parvum
+Ureaplasma urealyticum	2	2130	yes	1	5		Ureaplasma urealyticum	Ureaplasma urealyticum
+Vibrio cholerae	2	666	yes	1	221	Vibrio metoecus (0); Vibrio mimicus (0); Vibrio paracholerae (0); Vibrio tarriae (0)	Vibrio cholerae	Vibrio cholerae
+Vibrio parahaemolyticus	2	670	yes	1	380	Vibrio alginolyticus (0); Vibrio diabolicus (0); Vibrio antiquarius (1); Vibrio natriegens (1); Vibrio campbellii (2)	Vibrio parahaemolyticus	Vibrio parahaemolyticus
+Vibrio spp.	2	662	yes	177	2985			Vibrio
+Yersinia enterocolitica subsp. enterolitica	2	150052	yes	1	58	Yersinia fenwicki (1); Yersinia hibernica (2)	Yersinia enterocolitica	Yersinia enterocolitica subsp. enterocolitica
+Yersinia enterocolitica subsp. palearctica	2	150053	yes	1	58	Yersinia fenwicki (1); Yersinia hibernica (2)	Yersinia enterocolitica	Yersinia enterocolitica subsp. palearctica
+Yersinia pestis	3	632	yes	1	65	Yersinia pseudotuberculosis (0); Yersinia wautersii (2)	Yersinia pestis	Yersinia pestis
+Yersinia pseudotuberculosis	2	633	yes	1	47	Yersinia pestis (0); Yersinia wautersii (2)	Yersinia pseudotuberculosis	Yersinia pseudotuberculosis
+Yersinia spp.	2	629	yes	26	332			Yersinia
