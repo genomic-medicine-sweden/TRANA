@@ -153,6 +153,32 @@ Every change is listed in [`assets/databases/changes`](../assets/databases/chang
 | `previous_version.tsv` | What happened to each species in the database that TRANA used before                                        |
 | `files.tsv`            | The files that were used and made, with checksums                                                           |
 
+#### Species that 16S can't separate
+
+Some species have the same 16S sequence, so Emu can't tell which of them the reads come from. It can report the wrong one, or divide the reads between them. [`similar_species.tsv`](../assets/databases/similar_species.tsv) lists the 8,847 pairs of species in the bundled database whose nearest sequences differ by 2 bases or fewer. Examples:
+
+| Reported species             | Has sequences identical to                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| _Bacillus anthracis_         | _Bacillus cereus_, _Bacillus thuringiensis_ and other species of the _B. cereus_ group                                      |
+| _Escherichia coli_           | All four _Shigella_ species, _Escherichia albertii_ and _Escherichia fergusonii_                                            |
+| _Mycobacterium tuberculosis_ | _Mycobacterium canetti_ and _Mycobacterium orygis_. _M. bovis_, _M. africanum_ and others are reported as _M. tuberculosis_ |
+| _Brucella melitensis_        | _Brucella abortus_, _Brucella suis_, _Brucella canis_ and other _Brucella_ species                                          |
+| _Yersinia pestis_            | _Yersinia pseudotuberculosis_                                                                                               |
+| _Klebsiella pneumoniae_      | _Klebsiella variicola_, _Klebsiella quasipneumoniae_ and _Klebsiella quasivariicola_                                        |
+| _Staphylococcus aureus_      | _Staphylococcus argenteus_, _Staphylococcus roterodami_ and _Staphylococcus schweitzeri_                                    |
+| _Campylobacter jejuni_       | _Campylobacter coli_                                                                                                        |
+
+| Column                                       | Meaning                                                                                                                |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `fewest_differences`                         | Differing bases between the nearest sequences of the two species. Unknown bases such as `N` don't count as differences |
+| `identical_sequences`                        | Number of distinct sequences that both species have                                                                    |
+| `similar_sequences_1`, `similar_sequences_2` | Number of distinct sequences of each species that are within 2 bases of the other one                                  |
+| `all_sequences_1`, `all_sequences_2`         | Number of distinct sequences of each species in the database                                                           |
+
+In simulated full-length Nanopore reads, species were mixed up when their sequences had no differences. One differing base was enough to separate them in reads with about 98% accuracy. With about 92%, some reads were still given to the other species. A species that isn't in the list can also be reported wrongly, for example if the strain in the sample has a sequence that isn't in the database. 417 species are not compared because all their sequences have more than 4 unknown bases.
+
+The list has to be made again when the Emu database changes. To make one for your own database, use `list_similar_species.py` from the [repository that builds the databases](#updating-the-bundled-databases).
+
 #### Updating the bundled databases
 
 The files in `assets/databases` are built in the repository `16s-its-dbs`, with the scripts and lists of sequences in [`16s-trana`](https://github.com/genomic-medicine-sweden/16s-its-dbs/tree/ea250a57c616c3c5ffbf6982d4324ddb8232dc4a/16s-trana). The link goes to the version that made them.
