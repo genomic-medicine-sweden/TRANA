@@ -68,7 +68,7 @@ input:
       type: list
       description: |
         Databases used by the tools, as maps with the software, name and version
-        e.g. [ [ software:'emu', name:'emu_database', version:'2020-09-17' ] ]
+        e.g. [ [ software:'emu', name:'emu_database', version:'2026-03-trana1' ] ]
 
 output:
   - meta:

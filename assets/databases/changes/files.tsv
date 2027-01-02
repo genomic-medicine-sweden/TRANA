@@ -1,0 +1,7 @@
+role	file	source	bytes	sha256
+input	species_taxid.fasta	https://osf.io/32sh5	179604288	2bd41d572b60ef396dddd33e9141fc67c160b0ec0f98c7f6d66e8d55f39a19ae
+input	taxonomy.tsv	https://osf.io/32sh5	3066327	d34d7cc04f77527ea0b6e5ed4c374bd76cb2a2ce3aef23e65b58c535fa283bbf
+input	taxdump.tar.gz	https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz (2026-12-30)	89491899	6738fa16b7d5289dc76eb875cd97bf4c738260e88cef2f574ad7a9df0f900223
+output	species_taxid.fasta.gz	2026-03-trana1	21245406	7be5c388204083b8d883a93b8db1287b8b33417a5674bb6c587a7b1fe113a816
+output	taxonomy.tsv.gz	2026-03-trana1	497777	8fd6ad8ca595e060e493859c0b31846c872cf8f2420f4617014a3cc491c5a63c
+output	taxonomy.tab.gz	2026-12-30	39780337	3c05ffae1336c05ba3d28085793d346cac121b62acfda5f5492f32844094ba72

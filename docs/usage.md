@@ -119,25 +119,45 @@ nextflow run main.nf -profile test,docker --outdir results_test
 
 The versions of the Emu database and the Krona taxonomy are written to the [YAML files for Eyrie](output.md#yaml-files), since the species names in the results depend on them.
 
-Neither database has a version number of its own, and their files don't say which version they are. TRANA therefore uses dates as versions for the bundled databases:
+Neither database has a version number of its own, so TRANA reads the version from a `version.txt` file beside the database files. The bundled databases use dates as versions:
 
-| Database       | Version      | What it is                                                                                                                 | Where the date comes from                                                                                                                |
-| -------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Emu database   | `2020-09-17` | [Emu's default database](https://github.com/treangenlab/emu#1-download-database), made from rrnDB v5.6 and NCBI 16S RefSeq | The date Emu gives for RefSeq and the taxonomy                                                                                           |
-| Krona taxonomy | `2023-06`    | `taxonomy.tab`, the NCBI taxonomy in Krona's format                                                                        | The download date wasn't recorded. The newest taxon in it was added to NCBI on 2023-06-15, and the file was added to TRANA on 2023-06-19 |
+| Database       | Version          | What it is                                                                                                                                                                  |
+| -------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Emu database   | `2026-03-trana1` | [Emu's updated database from March 2026](https://osf.io/32sh5), made from rrnDB v5.10 and NCBI 16S RefSeq, with the changes below. `trana1` is the version of those changes |
+| Krona taxonomy | `2026-12-30`     | `taxonomy.tab`, the NCBI taxonomy from that date in Krona's format. Tax ids that NCBI has merged into others are included                                                   |
 
-TRANA doesn't read these versions from the files. It uses them when `--emu_db` and `--krona_taxonomy_tab` point to the databases in `assets/databases` of the TRANA installation that is running.
-
-For any other path, including a copy of the bundled databases, give the version yourself. Otherwise the database is left out of `database_info`:
+For your own databases, write the version in `version.txt` in the `--emu_db` directory, and in the directory of the `--krona_taxonomy_tab` file. You can also give the versions on the command line, which are then used instead of the files:
 
 ```bash
   --emu_db /data/emu_database \
-  --emu_db_version 2020-09-17 \
+  --emu_db_version 2026-03 \
   --krona_taxonomy_tab /data/krona/taxonomy.tab \
-  --krona_taxonomy_version 2023-06
+  --krona_taxonomy_version 2026-12-30
 ```
 
-When the bundled databases are updated, their versions have to be changed too, in `databasesUsed` in `subworkflows/local/utils_nfcore_trana_pipeline/main.nf` and in the table above.
+A database without a version is left out of `database_info`.
+
+#### Changes to the Emu database
+
+- 13 sequences are left out because they belong to another organism than the genome they come from, such as a _Streptococcus agalactiae_ sequence in _Klebsiella pneumoniae_ genomes.
+- 1,629 unnamed species, such as `Streptococcus sp. FDAARGOS_520`, are left out because a named species has at least one identical sequence. Emu can't tell them apart reliably, and would report some _Streptococcus agalactiae_ reads as the unnamed species.
+- The names, tax ids and lineages of all species are taken from the same NCBI taxonomy as the Krona taxonomy, so that Emu's tables and the Krona plots have the same names. Species that NCBI has merged are combined.
+- 14 sequences are moved to three species that NCBI has separated from the one they are filed under in Emu's database: _Arcobacter thermotolerans_, _Listeria londonensis_ and _Pseudoselenomonas lactilytica_. Three more sequences are found in both _Arcobacter thermotolerans_ and _Aliarcobacter cryaerophilus_, and are still filed under the latter.
+
+Every change is listed in [`assets/databases/changes`](../assets/databases/changes):
+
+| File                   | What it lists                                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `sequence_changes.tsv` | Sequences that were left out, or whose species got another name or tax id, with the reason                  |
+| `species_changes.tsv`  | Species whose name, tax id or lineage changed. The `superkingdom` column was empty and is filled in for all |
+| `previous_version.tsv` | What happened to each species in the database that TRANA used before                                        |
+| `files.tsv`            | The files that were used and made, with checksums                                                           |
+
+#### Updating the bundled databases
+
+The files in `assets/databases` are built in the repository `16s-its-dbs`, with the scripts and lists of sequences in [`16s-trana`](https://github.com/genomic-medicine-sweden/16s-its-dbs/tree/ea250a57c616c3c5ffbf6982d4324ddb8232dc4a/16s-trana). The link goes to the version that made them.
+
+To update the databases, follow the README there and copy the files to `assets/databases`. Then update the link, tables and numbers on this page.
 
 ### Sequencing type
 

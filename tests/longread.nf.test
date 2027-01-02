@@ -33,7 +33,7 @@ nextflow_pipeline {
                     [config.results, config.fastqc, config.krona, config.multiqc, config.nanoplot.unprocessed, config.nanoplot.processed].each { section ->
                         assert section.software_version ==~ /\d+\.\d.*/
                     }
-                    assert config.database_info == [[software: 'emu', name: 'emu_database', version: '2020-09-17']]
+                    assert config.database_info == [[software: 'emu', name: 'emu_database', version: '2026-03-trana1']]
                     assert config.results.rel_abundance_file == "${id}_filtered.fastq_rel-abundance.tsv"
                     [
                         [config.results, [config.results.rel_abundance_file, config.results.read_assignment_file]],
